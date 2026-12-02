@@ -14,7 +14,16 @@ func _enter_tree() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-	if Global.player.velocity.length() > 0.2 and not dismissed:
+	visible = (
+		not Global.in_ui
+		and Global.camera_mode == Global.CameraMode.PLAYER
+	)
+
+	if (
+		Global.player.velocity.length() > 0.2
+		and Input.is_action_just_pressed("sprint")
+		and not dismissed
+	):
 		dismissed = true
 
 		await get_tree().create_timer(1.5, false).timeout
