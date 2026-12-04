@@ -21,6 +21,8 @@ const MOVE_SPEED := 2.0
 
 @export var customer_dissatisfaction_vfx: AnimatedSprite3D
 
+@export var animation_player: AnimationPlayer
+
 var customer_sprite_resource: CustomerSpriteData:
 	set(new):
 		customer_sprite_resource = new
@@ -38,6 +40,8 @@ var override_material: StandardMaterial3D
 
 
 func _ready() -> void:
+	Events.air_horn_animation_just_blasted.connect(play_shocked_animation)
+	
 	# we use an override material to get rim lighting n stuff
 	override_material = full_body_sprite.material_override
 	full_body_sprite.material_override = override_material
@@ -183,3 +187,8 @@ func play_spill_dissatisfaction_vfx() ->void:
 	
 func hide_spill_dissatisfaction_vfx() -> void:
 	customer_dissatisfaction_vfx.hide();
+
+func play_shocked_animation() -> void:
+	animation_player.speed_scale = randf_range(1.3,1.5)
+	animation_player.play(&"shocked")
+	
