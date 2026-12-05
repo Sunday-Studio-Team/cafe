@@ -83,3 +83,29 @@ signal free_cam_set_speed(speed: float)
 # PC Cursor
 signal pc_state_change(using_pc: bool)
 signal rating_loss_blocked_by_lucky_charm
+
+
+# Gameplay domain events: emitted where something happens, so any system
+# (RunStatsTracker today; UI, achievements or Tippy callouts later) can react.
+# Machines
+signal machine_customer_queued(machine: Machine, customer: Customer)
+signal machine_customer_timed_out(machine: Machine)
+signal machine_ran_out_of_ingredients(machine: Machine)
+signal machine_refilled(machine: Machine)
+signal machine_broke_down(machine: Machine)
+signal machine_fixed(machine: Machine, by_hammer: bool)
+signal machine_spilled(machine: Machine)
+signal machine_spill_cleaned(machine: Machine)
+# Help desk
+signal help_desk_customer_queued
+signal help_desk_customer_helped
+signal help_desk_customer_timed_out
+# Security cameras (reason: &"sprinting" / &"remaking", method: &"whipped_cream" / &"minigame")
+signal camera_caught_player(camera: SecurityCam3D, reason: StringName)
+signal camera_disabled(camera: SecurityCam3D, method: StringName)
+# Emitted from Global.put_active_item_on_cooldown, the one place every active item passes through.
+# (Not `active_item_used`: commands.gd resets cooldowns whenever that one fires.)
+signal item_activated(item: Item)
+# Tutorial stages that wait for a player action (keyed by their first voice line id)
+signal tutorial_stage_started(stage_id: String)
+signal tutorial_stage_completed(stage_id: String)
