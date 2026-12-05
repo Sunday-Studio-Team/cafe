@@ -67,6 +67,8 @@ func customer_queue_size() -> int:
 
 
 func add_customer_to_queue(new_customer: Customer) -> void:
+	#Player Stat Tracker emit (cusomters added)
+	Events.help_desk_customer_queued.emit()
 	_queued_desk_customers.append(new_customer)
 	_customer_queue_update_visuals()
 
@@ -105,6 +107,8 @@ func _set_customer(new_customer: Customer) -> void:
 func _on_customer_wait_timed_out(timed_out_customer: Customer) -> void:
 	timed_out_customer.wait_timed_out.disconnect(_on_customer_wait_timed_out)
 	if _desk_customer == timed_out_customer:
+		# Player tracker emit (customer timed out at help desk)
+		Events.help_desk_customer_timed_out.emit()
 		var rating_loss: float = Stats.current.help_desk_customer_timed_out_rating_loss_each_day[Global.day]
 		if Global.lucky_charm_check():
 			Events.alert_posted.emit("Customer left!", UI.AlertType.HELP_DESK_CUSTOMER_LEFT, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
@@ -137,6 +141,8 @@ func _on_minigame_end() -> void:
 	Events.minigame_cancelled.disconnect(_on_minigame_cancelled)
 
 	Global.tutorial_day_2_help_desk_finished = true
+	# Player tracker emit (did the D2 tutorial finish)
+	Events.help_desk_customer_helped.emit()
 
 	var rating_gain: float = Stats.current.help_desk_customer_success_rating_gain_each_day[Global.day]
 	Events.alert_posted.emit("Customer happy!", UI.AlertType.HELP_DESK_CUSTOMER_CLEARED, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_GREEN, rating_gain)

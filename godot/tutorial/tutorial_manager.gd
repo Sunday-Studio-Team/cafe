@@ -612,7 +612,9 @@ func start_day() -> void:
 
 func _repeat_line_until_condition_met(voice_line_ids: Array[String], voice_line_locations: Array[VoiceLineSystem.VoiceLineLocationEnum], condition_callable: Callable) -> void:
 	const REPEAT_INSTRUCTION_TIMER_DURATION: float = 10.0
-
+	#Player Tracker emit (tutorial start)
+	var stage_id: String = voice_line_ids[0]
+	Events.tutorial_stage_started.emit(stage_id)
 	var repeat_instruction_timer: Timer = Timer.new()
 	repeat_instruction_timer.wait_time = REPEAT_INSTRUCTION_TIMER_DURATION
 	repeat_instruction_timer.autostart = false
@@ -646,6 +648,8 @@ func _repeat_line_until_condition_met(voice_line_ids: Array[String], voice_line_
 
 	repeat_instruction_timer.stop()
 	repeat_instruction_timer.queue_free()
+	#Player Tracker emit (end of tutorial)
+	Events.tutorial_stage_completed.emit(stage_id)
 
 func _run_skippable_tutorial_part(tutorial_part_enum: SkippableTutorialPart.TutorialPartEnum) -> void:
 	var skippable_tutorial_part: SkippableTutorialPart = SkippableTutorialPart.new()

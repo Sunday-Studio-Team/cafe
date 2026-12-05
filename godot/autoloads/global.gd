@@ -337,6 +337,8 @@ func refresh_active_items():
 func put_active_item_on_cooldown(target_item: Item):
 	target_item.active_item_remaining_cooldown = target_item.active_item_cooldown_at_levels[target_item.item_level]
 	target_item.can_be_used = false
+	# Player tracker emit (item activation)
+	Events.item_activated.emit(target_item)
 
 
 func day_to_string(d: int) -> String:

@@ -97,6 +97,8 @@ func _physics_process(_delta: float) -> void:
 					):
 						grace_timer.start()
 						Events.alert_posted.emit("Caught running!", UI.AlertType.BROKE_RULE_RUNNING)
+						# Player tracker emit (caught sprinting)
+						Events.camera_caught_player.emit(self, &"sprinting")
 						apply_slow = true
 						Global.tutorial_day_3_camera_stunned_player = true
 					elif Global.making_drink_manually:
@@ -105,6 +107,8 @@ func _physics_process(_delta: float) -> void:
 							"Caught remaking!",
 							UI.AlertType.BROKE_RULE_REMAKE,
 						)
+						# Player tracker emit (camera caught player)
+						Events.camera_caught_player.emit(self, &"remaking")
 						if Global.machine_in_use != null:
 							Global.machine_in_use.blast_player_from_using_machine()
 						apply_slow = true
@@ -230,6 +234,8 @@ func try_disable_camera() -> void:
 
 	tries_until_disabled -= 1
 	if tries_until_disabled <= 0:
+		#Player tracker emit (tracks camera minigame)
+		Events.camera_disabled.emit(self, &"minigame")
 		disarm_camera()
 		tries_until_disabled = NUM_OF_MINIGAMES_TO_DISABLE
 		disabled_timer.start()
@@ -274,6 +280,8 @@ func _on_requested_use_active_item():
 	await Events.whipped_cream_animation_shot
 	Global.put_active_item_on_cooldown(whipped_cream)
 	whipped_cream_sound.play()
+	#Player tracker emit (whipped cream)
+	Events.camera_disabled.emit(self, &"whipped_cream")
 	disarm_camera()
 	disabled_timer.wait_time = Stats.current.time_camera_disabled_after_sabotage
 	disabled_timer.start()

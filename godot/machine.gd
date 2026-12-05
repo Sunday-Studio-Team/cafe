@@ -281,6 +281,8 @@ func _physics_process(delta: float) -> void:
 
 func add_customer_to_queue(new_customer: Customer) -> void:
 	queued_customers.append(new_customer)
+	# Player Stat Tracker emit (order_served tracking)
+	Events.machine_customer_queued.emit(self, new_customer)
 	_customer_queue_update_visuals()
 
 
@@ -408,6 +410,8 @@ func _set_customer(new_customer: Customer) -> void:
 
 func _on_customer_wait_timed_out(timed_out_customer: Customer) -> void:
 	if customer == timed_out_customer:
+		# Player Stat Tracker emit (customer no longer at the machine)
+		Events.machine_customer_timed_out.emit(self)
 		var rating_loss: float = Stats.current.machine_customer_timed_out_rating_loss_each_day[Global.day]
 		if Global.lucky_charm_check():
 			Events.alert_posted.emit("Customer left!", UI.AlertType.CUSTOMER_NOT_SERVED, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
@@ -637,7 +641,8 @@ func spill() -> void:
 	Events.alert_posted.emit("Machine spilled!", UI.AlertType.MACHINE_SPILLED, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
 	Global.spills_this_shift += 1
 	spill_on_floor = true
-
+	# Player Stat Tracker emit (spill on floor exists)
+	Events.machine_spilled.emit(self)
 
 func display_drink_score() -> void:
 	# these all automatically set the icon, colour, and score of each icon
@@ -686,6 +691,8 @@ func display_drink_score() -> void:
 				accept_rating_arrow.texture = arrows[Arrow.DOWN3]
 
 func fix_machine(hammer: bool = false) -> void:
+	#Player Stat Tracker emit (hammer)
+	Events.machine_fixed.emit(self, hammer)
 	if hammer:
 		hammer_hit_sound.play()
 	fixed_sound.play()
@@ -722,6 +729,8 @@ func consume_ingredients() -> void:
 	ingredients -= Stats.current.ingredients_per_order
 	if ingredients < Stats.current.ingredients_per_order:
 		Events.alert_posted.emit("Machine out of ingredients!", UI.AlertType.MACHINE_RAN_OUT_OF_INGREDIENTS)
+		#Player Stat Tracker emit (out of ingredients)
+		Events.machine_ran_out_of_ingredients.emit(self)
 		no_ingredients_sound.play()
 
 
@@ -730,6 +739,8 @@ func clean_up_spill() -> void:
 	Events.minigame_cancelled.disconnect(cancel_clean_spill)
 	spill_interactable.hide()
 	spill_on_floor = false
+	#Player Stat Tracker emit (spill minigame success)
+	Events.machine_spill_cleaned.emit(self)
 	spill_clean_sound.play()
 	spill_clean_particles.restart()
 	if is_instance_valid(customer):
@@ -744,6 +755,8 @@ func clean_up_spill() -> void:
 func refill() -> void:
 	Global.holding_ingredients = false
 	Events.ingredients_bag_consumed.emit()
+	#Player Stat Tracker emit (bag was used on machine)
+	Events.machine_refilled.emit(self)
 
 	Events.minigame_active.emit(REFILL_MINIGAME)
 
@@ -868,7 +881,9 @@ func break_down(specific_repair_minigame_name: String="") -> void:
 			UI.ALERT_COLOR_RED
 	)
 	Global.breakdowns_this_shift += 1
-
+	# Player stat tracker emit (machine broke down)
+	Events.machine_broke_down.emit(self)
+	
 	timer.paused = true
 
 	hum_sound.stop()
