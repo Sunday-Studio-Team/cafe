@@ -25,6 +25,7 @@ extends Control
 @export var remake_drink_button: TextureButton
 @export var remake_drink_button_ready: Texture2D
 @export var remake_drink_button_not_ready: Texture2D
+@export var wrong_drink_notice: RichTextLabel
 
 enum SatoTippyFight {
 	Neutral = 0,
@@ -42,6 +43,7 @@ var drink_customer: Customer
 var previous_drink_wrong: bool = false
 var drop_finished: bool = true
 var notify_tween: Tween
+var _wrong_drink_notice_tween: Tween
 
 
 func _ready() -> void:
@@ -159,6 +161,7 @@ func get_ordered_drink(drink: Drink) -> void:
 func on_wrong():
 	sato.texture = sato_sprites[SatoTippyFight.Loss]
 	sato_tippy_fight.texture = sato_tippy_textures[SatoTippyFight.Loss]
+	_show_wrong_drink_notice()
 
 	var base_pos = customer_sprite.position
 	var jump_tween = create_tween()
@@ -187,7 +190,59 @@ func on_wrong():
 	sato_tippy_fight.texture = sato_tippy_textures[SatoTippyFight.Neutral]
 
 
+func _show_wrong_drink_notice() -> void:
+	if _wrong_drink_notice_tween and _wrong_drink_notice_tween.is_running():
+		_wrong_drink_notice_tween.kill()
+
+	wrong_drink_notice.visible = true
+	wrong_drink_notice.modulate = Color.WHITE
+	wrong_drink_notice.scale = Vector2.ZERO
+	wrong_drink_notice.rotation_degrees = -5.0
+
+	_wrong_drink_notice_tween = create_tween()
+	_wrong_drink_notice_tween.tween_property(
+		wrong_drink_notice,
+		"scale",
+		Vector2.ONE * 1.08,
+		0.18,
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_wrong_drink_notice_tween.parallel().tween_property(
+		wrong_drink_notice,
+		"rotation_degrees",
+		-2.0,
+		0.18,
+	)
+	_wrong_drink_notice_tween.tween_property(
+		wrong_drink_notice,
+		"scale",
+		Vector2.ONE,
+		0.08,
+	)
+	_wrong_drink_notice_tween.tween_interval(0.9)
+	_wrong_drink_notice_tween.tween_property(
+		wrong_drink_notice,
+		"modulate:a",
+		0.0,
+		0.2,
+	)
+	_wrong_drink_notice_tween.tween_callback(
+		func():
+			wrong_drink_notice.visible = false,
+	)
+
+
+func _hide_wrong_drink_notice() -> void:
+	if _wrong_drink_notice_tween and _wrong_drink_notice_tween.is_running():
+		_wrong_drink_notice_tween.kill()
+
+	wrong_drink_notice.visible = false
+	wrong_drink_notice.modulate = Color.WHITE
+	wrong_drink_notice.scale = Vector2.ONE
+	wrong_drink_notice.rotation_degrees = 0.0
+
+
 func on_right():
+	_hide_wrong_drink_notice()
 	req_and_sel.visible = false
 	captcha_vbox.visible = false
 	complete_sprite.visible = true
@@ -199,6 +254,7 @@ func on_right():
 
 
 func on_right_first_try():
+	_hide_wrong_drink_notice()
 	req_and_sel.visible = false
 	captcha_vbox.visible = false
 	complete_sprite.visible = true
