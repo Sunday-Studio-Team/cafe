@@ -15,12 +15,14 @@ const TIME_IN_JAIL: float = 10
 @export var sleep_timer: Timer
 @export var stun_timer: Timer
 @export var stamina_progress_bar: ProgressBar
+@export var animation_player: AnimationPlayer
 
 enum State {
 	IDLE,
 	CHASING,
 	TIRED,
 	ZAPPED,
+	GRABBING,
 }
 
 var shift_started := false
@@ -45,19 +47,26 @@ func set_state(new_state: State):
 	state = new_state
 
 	if new_state == State.CHASING:
+		animation_player.play("WalkCycle")
 		tired_timer.start()
 		await tired_timer.timeout
 		set_state(State.TIRED)
 	elif new_state == State.TIRED:
+		animation_player.play("TiredTippy_Idle")
 		tired_indicator.text = "😴"
 		sleep_timer.start()
 		await sleep_timer.timeout
 		set_state(State.CHASING)
 	elif new_state == State.ZAPPED:
+		animation_player.play("TiredTippy_Idle")
 		tired_indicator.text = "⚡️"
 		stun_timer.start()
 		await stun_timer.timeout
 		set_state(State.CHASING)
+	elif new_state == State.GRABBING:
+		animation_player.play("TippyGrabKath")
+		await animation_player.animation_finished
+		set_state(State.IDLE)
 
 
 # Called when the node enters the scene tree for the first time.
@@ -93,9 +102,11 @@ func _physics_process(delta: float) -> void:
 			set_state(State.CHASING)
 
 	if state == State.CHASING:
+		look_at(nav_agent.target_position, Vector3.UP, true)
+
 		if global_position.distance_to(player.global_position) < GRAB_RANGE:
-			# stop moving + block detection of duplicate grabs
-			set_state(State.IDLE)
+			# play animation + stop moving + block detection of duplicate grabs
+			set_state(State.GRABBING)
 
 			# force quit minigame if we're in one
 			if Global.minigame_active:
