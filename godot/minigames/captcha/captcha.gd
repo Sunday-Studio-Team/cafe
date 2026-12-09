@@ -25,7 +25,7 @@ extends Control
 @export var remake_drink_button: TextureButton
 @export var remake_drink_button_ready: Texture2D
 @export var remake_drink_button_not_ready: Texture2D
-@export var wrong_drink_notice: RichTextLabel
+@export var wrong_drink_notice: Control
 
 enum SatoTippyFight {
 	Neutral = 0,

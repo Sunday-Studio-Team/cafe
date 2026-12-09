@@ -34,6 +34,14 @@
 [ext_resource type="Shader" uid="uid://dkapfbwti6euw" path="res://minigames/captcha/action_comic.gdshader" id="26_b5rff"]
 [ext_resource type="Texture2D" uid="uid://mfd4a8i36yha" path="res://Assets/UI/crosshair.png" id="27_8dmmt"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+bg_color = Color(0.64705884, 0.16470589, 0.16470589, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ro432"]
 shader = ExtResource("21_g7068")
 shader_parameter/outline_color = Color(1, 1, 1, 1)
@@ -96,7 +104,7 @@ frozen_border = NodePath("FrozenBorder")
 remake_drink_button = NodePath("HBoxContainer/ReceiptCaptcha/CaptchaVBox/RemakeButtonContainer/RemakeButton")
 remake_drink_button_ready = ExtResource("17_y2juk")
 remake_drink_button_not_ready = ExtResource("16_g7068")
-wrong_drink_notice = NodePath("HBoxContainer/ReceiptCaptcha/WrongDrinkNotice")
+wrong_drink_notice = NodePath("HBoxContainer/ReceiptCaptcha/WrongDrinkNoticeContainer")
 sato_tippy_textures = Array[Texture2D]([ExtResource("2_y2juk"), ExtResource("3_g7068"), ExtResource("4_y2juk")])
 sato_sprites = Array[Texture2D]([ExtResource("10_1tgf3"), ExtResource("6_5chbx"), ExtResource("7_n4i3t"), ExtResource("8_1tgf3")])
 drink_name = NodePath("HBoxContainer/ReceiptCaptcha/CaptchaVBox/DrinkName")
@@ -320,21 +328,59 @@ grow_vertical = 2
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("11_v4kh0")
 
-[node name="WrongDrinkNotice" type="RichTextLabel" parent="HBoxContainer/ReceiptCaptcha" unique_id=445721733]
+[node name="WrongDrinkNoticeContainer" type="Control" parent="HBoxContainer/ReceiptCaptcha" unique_id=856864587]
 visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 549.0
+offset_top = 122.0
+offset_right = 549.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="HBoxContainer/ReceiptCaptcha/WrongDrinkNoticeContainer" unique_id=1357922295]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -233.0
+offset_top = -58.0
+offset_right = 233.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrivr")
+
+[node name="WrongDrinkNotice" type="RichTextLabel" parent="HBoxContainer/ReceiptCaptcha/WrongDrinkNoticeContainer" unique_id=445721733]
 z_index = 6
-layout_mode = 0
-offset_left = 692.0
-offset_top = 420.0
-offset_right = 1350.0
-offset_bottom = 580.0
-pivot_offset = Vector2(329, 80)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -227.0
+offset_top = -55.0
+offset_right = 227.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("11_x0a0u")
 bbcode_enabled = true
-text = "[font_size=96][color=#A52A2A][center]wrong drink"
+text = "[font_size=96]WRONG!"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CustomerContainer" type="CenterContainer" parent="HBoxContainer" unique_id=1101866638]
 layout_mode = 2
