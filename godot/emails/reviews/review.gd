@@ -8,5 +8,4 @@ class_name Review
 @export var numbers: int
 
 func _init() -> void:
-	#numbers = randi_range(2, 999)
-	pass
+	numbers = randi_range(2, 999)
