@@ -666,10 +666,6 @@ cam_spot = NodePath("CameraSpot")
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0.70000005)
 mesh = SubResource("QuadMesh_0ffxp")
 
-[node name="CustomerCameraRemoteTransform3D" type="RemoteTransform3D" parent="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen" unique_id=1736484949]
-transform = Transform3D(1, 0, 0, 0, 0.87461954, 0.48480943, 0, -0.48480952, 0.8746194, 0, 0.6, -2.022)
-remote_path = NodePath("../SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control2/CamFeedSubViewportContainer/CamFeedSubViewport/CustomerCamera3D")
-
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen" unique_id=379095341]
 transform = Transform3D(1.2075837, 0, 0, 0, 1.2075838, 3.2749806e-08, 0, -3.2749806e-08, 1.2075838, 0, 0, 0)
 layers = 4
@@ -889,6 +885,10 @@ script = ExtResource("205_t1qnq")
 _minus_rating_sprite_frames_uid = &"uid://jo5ne0q7p4te"
 _money_gain_sprite_frames_uid = &"uid://bwsoad0cvd0cn"
 metadata/_custom_type_script = "uid://c3yc3pfseqvgq"
+
+[node name="CustomerCameraRemoteTransform3D" type="RemoteTransform3D" parent="ParentSoWeCanAnimateWithLocalCoords" unique_id=1736484949]
+transform = Transform3D(0.90999997, 0, 0, 0, 0.79590374, 0.44117656, 0, -0.44117665, 0.7959036, 0, 1.7580936, -1.0812857)
+remote_path = NodePath("../3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control2/CamFeedSubViewportContainer/CamFeedSubViewport/CustomerCamera3D")
 
 [editable path="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI"]
 [editable path="ParentSoWeCanAnimateWithLocalCoords/Model/EmployeeSide"]
