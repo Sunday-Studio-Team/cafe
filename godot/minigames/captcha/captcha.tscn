@@ -65,7 +65,7 @@ stream_0/stream = ExtResource("4_juyqc")
 stream_1/stream = ExtResource("5_w8b1k")
 stream_2/stream = ExtResource("6_p8bru")
 
-[node name="DrinkRemakingMinigame" type="Control" unique_id=503615879 node_paths=PackedStringArray("main_ordered", "liquid_ordered", "extra_ordered", "captcha", "entire_panel", "order_reminder", "customer_sprite", "customer_arrival_notify", "remade_drink_sprite", "click_sound", "correct_sound", "wrong_sound", "ice_freezing_sound", "remake_button", "req_and_sel", "captcha_vbox", "sato_tippy_fight", "complete_sprite", "sato", "frozen_border", "remake_drink_button", "drink_name")]
+[node name="DrinkRemakingMinigame" type="Control" unique_id=503615879 node_paths=PackedStringArray("main_ordered", "liquid_ordered", "extra_ordered", "captcha", "entire_panel", "order_reminder", "customer_sprite", "customer_arrival_notify", "remade_drink_sprite", "click_sound", "correct_sound", "wrong_sound", "ice_freezing_sound", "remake_button", "req_and_sel", "captcha_vbox", "sato_tippy_fight", "complete_sprite", "sato", "frozen_border", "remake_drink_button", "wrong_drink_notice", "drink_name")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -96,6 +96,7 @@ frozen_border = NodePath("FrozenBorder")
 remake_drink_button = NodePath("HBoxContainer/ReceiptCaptcha/CaptchaVBox/RemakeButtonContainer/RemakeButton")
 remake_drink_button_ready = ExtResource("17_y2juk")
 remake_drink_button_not_ready = ExtResource("16_g7068")
+wrong_drink_notice = NodePath("HBoxContainer/ReceiptCaptcha/WrongDrinkNotice")
 sato_tippy_textures = Array[Texture2D]([ExtResource("2_y2juk"), ExtResource("3_g7068"), ExtResource("4_y2juk")])
 sato_sprites = Array[Texture2D]([ExtResource("10_1tgf3"), ExtResource("6_5chbx"), ExtResource("7_n4i3t"), ExtResource("8_1tgf3")])
 drink_name = NodePath("HBoxContainer/ReceiptCaptcha/CaptchaVBox/DrinkName")
@@ -318,6 +319,22 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("11_v4kh0")
+
+[node name="WrongDrinkNotice" type="RichTextLabel" parent="HBoxContainer/ReceiptCaptcha" unique_id=445721733]
+visible = false
+z_index = 6
+layout_mode = 0
+offset_left = 692.0
+offset_top = 420.0
+offset_right = 1350.0
+offset_bottom = 580.0
+pivot_offset = Vector2(329, 80)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("11_x0a0u")
+bbcode_enabled = true
+text = "[font_size=96][color=#A52A2A][center]wrong drink"
+fit_content = true
+scroll_active = false
 
 [node name="CustomerContainer" type="CenterContainer" parent="HBoxContainer" unique_id=1101866638]
 layout_mode = 2
