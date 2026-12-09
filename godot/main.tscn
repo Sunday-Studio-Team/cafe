@@ -1564,7 +1564,7 @@ money_sound = NodePath("MoneySound")
 gain_points_sound = NodePath("GainPointsSound")
 lose_points_sound = NodePath("LosePointsSound")
 low_time_sound = NodePath("LowTimeSound")
-alert_ui = NodePath("HUD/VBoxContainer/Alerts")
+alert_ui = NodePath("HUD/VBoxContainer/AlertsCanvasLayer/Alerts")
 day_indicator = NodePath("TabletSubViewport/TabletUI2D/MarginContainer/Screen/TopBar/HBoxContainer/DayIndicator")
 drop_button = NodePath("HUD/VBoxContainer/FloatingButtons/DropButton")
 exit_machine_button = NodePath("HUD/VBoxContainer/FloatingButtons/ExitMachineButton")
@@ -1743,8 +1743,14 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
-[node name="Alerts" type="VBoxContainer" parent="PlayerUiSubViewportContainer/SubViewport/UI/HUD/VBoxContainer" unique_id=1572896895]
-layout_mode = 2
+[node name="AlertsCanvasLayer" type="CanvasLayer" parent="PlayerUiSubViewportContainer/SubViewport/UI/HUD/VBoxContainer" unique_id=1568617337]
+layer = 2
+
+[node name="Alerts" type="VBoxContainer" parent="PlayerUiSubViewportContainer/SubViewport/UI/HUD/VBoxContainer/AlertsCanvasLayer" unique_id=1572896895]
+offset_left = 25.0
+offset_top = 329.0
+offset_right = 1895.0
+offset_bottom = 329.0
 
 [node name="Spacer" type="Control" parent="PlayerUiSubViewportContainer/SubViewport/UI/HUD/VBoxContainer" unique_id=1118819587]
 layout_mode = 2
