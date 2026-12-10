@@ -166,7 +166,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1.9465946, 1.9465946)]
+"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_xn8ny"]
@@ -301,7 +301,7 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.8, 0.9, 1),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(1e-05, 1e-05), Vector2(2.5, 2.5), Vector2(2, 2)]
+"values": [Vector2(0, 0), Vector2(1e-05, 1e-05), Vector2(1.25, 1.25), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7uao1"]
@@ -386,7 +386,6 @@ scale = Vector2(1.3523222, 1.3523222)
 texture = ExtResource("8_aklg3")
 
 [node name="BackgroundShard6" type="TextureRect" parent="BackgroundShards" unique_id=351549202]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 1220.0
 offset_top = 380.99997
@@ -396,7 +395,6 @@ scale = Vector2(1.3601189, 1.3601189)
 texture = ExtResource("9_mvkdo")
 
 [node name="BackgroundShard7" type="TextureRect" parent="BackgroundShards" unique_id=1194408376]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 1241.0
 offset_top = -7.999999
@@ -406,7 +404,6 @@ scale = Vector2(1.3749644, 1.3749644)
 texture = ExtResource("10_8qegi")
 
 [node name="BackgroundShard8" type="TextureRect" parent="BackgroundShards" unique_id=213617082]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 1038.0001
 offset_top = -25.0
@@ -416,7 +413,6 @@ scale = Vector2(1.4261065, 1.4261065)
 texture = ExtResource("11_fv4oi")
 
 [node name="BackgroundShard9" type="TextureRect" parent="BackgroundShards" unique_id=1142768764]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 109.0
 offset_top = -18.0
@@ -554,6 +550,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -25.0
+offset_right = 0.0031738281
 offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -561,11 +558,10 @@ mouse_filter = 2
 texture = ExtResource("29_mxs5a")
 
 [node name="Logo" type="TextureRect" parent="." unique_id=1661336326]
-offset_left = 297.0
-offset_top = 117.0
-offset_right = 809.0
-offset_bottom = 367.0
-scale = Vector2(1.9465946, 1.9465946)
+offset_left = 45.0
+offset_top = -5.0
+offset_right = 557.0
+offset_bottom = 452.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("22_racxt")
