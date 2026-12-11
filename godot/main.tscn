@@ -1224,7 +1224,7 @@ _data = {
 }
 point_count = 7
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_pmrog"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_f4177"]
 viewport_path = NodePath("DisabledTimerSprite/SubViewport")
 
 [sub_resource type="Curve3D" id="Curve3D_ovcoh"]
@@ -1235,7 +1235,7 @@ _data = {
 }
 point_count = 7
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_pbe4p"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_nckbc"]
 viewport_path = NodePath("DisabledTimerSprite/SubViewport")
 
 [sub_resource type="Curve3D" id="Curve3D_ppx11"]
@@ -1246,7 +1246,7 @@ _data = {
 }
 point_count = 8
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_8ldsf"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_043in"]
 viewport_path = NodePath("DisabledTimerSprite/SubViewport")
 
 [sub_resource type="Curve3D" id="Curve3D_g3y5b"]
@@ -1257,19 +1257,19 @@ _data = {
 }
 point_count = 8
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_f4177"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_r4j87"]
 viewport_path = NodePath("DisabledTimerSprite/SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_nckbc"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_mwre3"]
 viewport_path = NodePath("../../../../../../../PlayerUiSubViewportContainer/SubViewport/UI/TabletSubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_043in"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_qwf4s"]
 viewport_path = NodePath("../../../../../../../PlayerUiSubViewportContainer/SubViewport/UI/TabletAddonSubViewport")
 
 [node name="Main" type="Node3D" unique_id=1806237155 node_paths=PackedStringArray("_emails_manager", "_voice_line_system", "_tutorial_manager", "_world_environment", "_left_area_camera", "_middle_camera", "_right_area_camera", "_hallway_camera", "menu", "_right_area_left_machine", "_right_area_right_machine", "_left_area_left_machine", "_left_area_middle_machine", "_left_area_right_machine", "customer_help_desk", "customer_trash_spawn_timer", "spot_for_customer_entry", "customer_leaving_spot", "cafe_front_roller_shutters", "game_timer", "ui", "_trash_can", "_shift_end_screen_container", "_main_scene_loading_overlay", "_player_shift_start_position", "_shift_start_sequence_label", "_shift_start_countdown_sound", "_desk_container", "_whiteboard_container", "_locker_container", "_item_loadout_menu_container", "default_trash_spawn_spot", "day_containers_boxes")]
 process_mode = 1
 script = ExtResource("1_ig7tw")
-_emails_manager = NodePath("EmailsManager")
+_emails_manager = NodePath("Player/FreeCamVisualizer/EmailsManager")
 _voice_line_system = NodePath("VoiceLineSystem")
 _tutorial_manager = NodePath("TutorialManager")
 _world_environment = NodePath("CafeEnvironment/WorldEnvironment")
@@ -1309,11 +1309,6 @@ _item_loadout_menu_scene_uid = &"uid://d4bh0b3gyfbbd"
 _item_loadout_menu_container = NodePath("PlayerUiSubViewportContainer/SubViewport/ItemLoadoutMenuContainer")
 default_trash_spawn_spot = NodePath("DefaultTrashSpawnSpot")
 day_containers_boxes = [NodePath("CafeEnvironment/DayDecorations_0"), NodePath("CafeEnvironment/DayDecorations_1"), NodePath("CafeEnvironment/DayDecorations_2"), NodePath("CafeEnvironment/DayDecorations_3"), NodePath("CafeEnvironment/DayDecorations_4"), NodePath("CafeEnvironment/DayDecorations_5")]
-
-[node name="EmailsManager" type="Node" parent="." unique_id=1536857784]
-script = ExtResource("4_qsp4k")
-_intro_email = ExtResource("6_gttkg")
-_random_emails = Array[ExtResource("8_ip2l3")]([ExtResource("9_s14wm"), ExtResource("10_q4gy1"), ExtResource("11_cnw22")])
 
 [node name="LowFpsSubViewportsDelayer" type="Node" parent="." unique_id=708302988]
 script = ExtResource("12_jfyx3")
@@ -2411,7 +2406,7 @@ curve = SubResource("Curve3D_1yv1y")
 transform = Transform3D(-0.97212535, 0.018857265, -0.23369761, -9.313217e-10, 0.9967597, 0.080429345, 0.23445717, 0.078187525, -0.968976, 1.2787304, 0, -0.6934252)
 
 [node name="DisabledTimerSprite" parent="SecurityCams/LeftAreaSecurityCam" index="8" unique_id=1674333602]
-texture = SubResource("ViewportTexture_pmrog")
+texture = SubResource("ViewportTexture_f4177")
 
 [node name="MiddleSecurityCam" parent="SecurityCams" unique_id=557976636 instance=ExtResource("12_dg77c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.204384, 2.8413355, 5.391653)
@@ -2424,7 +2419,7 @@ curve = SubResource("Curve3D_ovcoh")
 transform = Transform3D(-0.9990931, 0, 0.042376798, 0, 0.99999136, 0, -0.042376723, 0, -0.99909484, 1.3646345, -0.14133549, -0.23825216)
 
 [node name="DisabledTimerSprite" parent="SecurityCams/MiddleSecurityCam" index="8" unique_id=1674333602]
-texture = SubResource("ViewportTexture_pbe4p")
+texture = SubResource("ViewportTexture_nckbc")
 
 [node name="RightAreaSecurityCam" parent="SecurityCams" unique_id=245896451 instance=ExtResource("12_dg77c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63835084, 2.841, 6.2617683)
@@ -2441,7 +2436,7 @@ curve = SubResource("Curve3D_ppx11")
 transform = Transform3D(-0.7366683, 0, -0.6762531, 0, 0.9999996, 0, 0.6762532, 0, -0.73666817, 0.9857298, -0.14100003, -1.25632)
 
 [node name="DisabledTimerSprite" parent="SecurityCams/RightAreaSecurityCam" index="8" unique_id=1674333602]
-texture = SubResource("ViewportTexture_8ldsf")
+texture = SubResource("ViewportTexture_043in")
 
 [node name="HallwaySecurityCam" parent="SecurityCams" unique_id=1382585707 instance=ExtResource("12_dg77c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1518054, 2.841, 6.2617683)
@@ -2458,7 +2453,7 @@ curve = SubResource("Curve3D_g3y5b")
 transform = Transform3D(-0.7366683, 0, -0.6762531, 0, 0.9999996, 0, 0.6762532, 0, -0.73666817, 0.9857298, -0.14100003, -1.25632)
 
 [node name="DisabledTimerSprite" parent="SecurityCams/HallwaySecurityCam" index="8" unique_id=1674333602]
-texture = SubResource("ViewportTexture_f4177")
+texture = SubResource("ViewportTexture_r4j87")
 
 [node name="CustomerSpawnTimer" type="Timer" parent="." unique_id=785760779]
 
@@ -2485,10 +2480,15 @@ metadata/_edit_group_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2908587, 1.6, 16.214787)
 
 [node name="ScreenSprite3D" parent="Player/CameraController/Camera3D/HoldingItemsSubViewport/HoldingItemsCamera/TabletNormalPositionRotation/TippyTablet3D/Scaler/Model/BaseModel" parent_id_path=PackedInt32Array(1025923804, 1761848473, 875200061) index="1" unique_id=2083645373]
-texture = SubResource("ViewportTexture_nckbc")
+texture = SubResource("ViewportTexture_mwre3")
 
 [node name="AddonScreenSprite3D" parent="Player/CameraController/Camera3D/HoldingItemsSubViewport/HoldingItemsCamera/TabletNormalPositionRotation/TippyTablet3D/Scaler/Model/AddonModel" parent_id_path=PackedInt32Array(1025923804, 1761848473, 1254854682) index="1" unique_id=831430551]
-texture = SubResource("ViewportTexture_043in")
+texture = SubResource("ViewportTexture_qwf4s")
+
+[node name="EmailsManager" type="Node" parent="Player/FreeCamVisualizer" parent_id_path=PackedInt32Array(1025923804, 1884043755) index="3" unique_id=1536857784]
+script = ExtResource("4_qsp4k")
+_intro_email = ExtResource("6_gttkg")
+_random_emails = Array[ExtResource("8_ip2l3")]([ExtResource("9_s14wm"), ExtResource("10_q4gy1"), ExtResource("11_cnw22")])
 
 [node name="SpawnPointForDebugBackRoomSpawn" type="Marker3D" parent="Player" unique_id=755128592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 6)
@@ -2520,28 +2520,28 @@ transform = Transform3D(0.6218793, 0, -0.7831131, 0, 1, 0, 0.7831131, 0, 0.62187
 stream = null
 
 [node name="IngredientSpawner" type="Node3D" parent="." unique_id=1312596977 node_paths=PackedStringArray("_ingredient_spawn_points")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.594318, 1.8985789, 26.78452)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.594318, 1.8985789, 26.201593)
 script = ExtResource("23_ppx11")
 _ingredient_spawn_points = [NodePath("IngredientSpawnMarker3D"), NodePath("IngredientSpawnMarker3D2"), NodePath("IngredientSpawnMarker3D3"), NodePath("IngredientSpawnMarker3D4"), NodePath("IngredientSpawnMarker3D5"), NodePath("IngredientSpawnMarker3D6")]
 _ingredients_bag_packed_scene = ExtResource("3_2cqfq")
 
 [node name="IngredientSpawnMarker3D" type="Marker3D" parent="IngredientSpawner" unique_id=1568223279]
-transform = Transform3D(0.9487802, 0, -0.31593695, 0, 1, 0, 0.31593695, 0, 0.9487802, 4.943459, -0.7501248, -13.604155)
+transform = Transform3D(0.9487802, 0, -0.31593695, 0, 1, 0, 0.31593695, 0, 0.9487802, 4.943459, -0.6267487, -12.948464)
 
 [node name="IngredientSpawnMarker3D2" type="Marker3D" parent="IngredientSpawner" unique_id=769091873]
-transform = Transform3D(0.3277469, 0, -0.9447655, 0, 1, 0, 0.9447655, 0, 0.3277469, 5.366172, -0.7501248, -13.604155)
+transform = Transform3D(0.3277469, 0, -0.9447655, 0, 1, 0, 0.9447655, 0, 0.3277469, 5.366172, -0.6267487, -12.948464)
 
 [node name="IngredientSpawnMarker3D3" type="Marker3D" parent="IngredientSpawner" unique_id=1791985955]
-transform = Transform3D(-0.778302, 0, -0.6278901, 0, 1, 0, 0.6278901, 0, -0.778302, 5.1639137, -0.7501248, -13.654996)
+transform = Transform3D(-0.778302, 0, -0.6278901, 0, 1, 0, 0.6278901, 0, -0.778302, 5.1639137, -0.6267487, -12.999306)
 
 [node name="IngredientSpawnMarker3D4" type="Marker3D" parent="IngredientSpawner" unique_id=677772387]
-transform = Transform3D(-0.9180558, 0, 0.39645162, 0, 1, 0, -0.39645162, 0, -0.9180558, 4.706724, -0.7501248, -13.666647)
+transform = Transform3D(-0.9180558, 0, 0.39645162, 0, 1, 0, -0.39645162, 0, -0.9180558, 4.706724, -0.6267487, -13.010957)
 
 [node name="IngredientSpawnMarker3D5" type="Marker3D" parent="IngredientSpawner" unique_id=2098485488]
-transform = Transform3D(-0.785986, 0, -0.61824423, 0, 1, 0, 0.61824423, 0, -0.785986, 4.452388, -0.7501248, -13.604155)
+transform = Transform3D(-0.785986, 0, -0.61824423, 0, 1, 0, 0.61824423, 0, -0.785986, 4.452388, -0.6267487, -12.948464)
 
 [node name="IngredientSpawnMarker3D6" type="Marker3D" parent="IngredientSpawner" unique_id=1211296652]
-transform = Transform3D(-0.5060448, 0, 0.86250716, 0, 1, 0, -0.86250716, 0, -0.5060448, 5.56843, -0.7501248, -13.627114)
+transform = Transform3D(-0.5060448, 0, 0.86250716, 0, 1, 0, -0.86250716, 0, -0.5060448, 5.56843, -0.6267487, -12.971424)
 
 [node name="Teleporters" type="Node3D" parent="." unique_id=1599442613]
 
@@ -2596,7 +2596,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0091028, -0.1386095, 3.956
 metadata/_edit_group_ = true
 
 [node name="PathFollow3D" parent="CafeEnvironment/ExteriorStreet/CarSpawner" parent_id_path=PackedInt32Array(672806017, 1294804828) index="0" unique_id=1082367862]
-transform = Transform3D(0.0005700929, -0.00016215755, -0.99992716, 1.02598115e-07, 1, -0.00016214573, 0.99992716, -1.01539825e-08, 0.0005700929, -4.11582, -1.4201379, 0.23234849)
+transform = Transform3D(0.00057009264, -0.00016215755, -0.9999267, 1.02598065e-07, 1, -0.00016214566, 0.9999267, -1.01539825e-08, 0.00057009264, -4.11582, -1.4201379, 0.23234849)
 
 [node name="OpenCloseSign" parent="." unique_id=1966668690 instance=ExtResource("227_kmrid")]
 transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, 2.1, 1.0067635, -3.6999998)

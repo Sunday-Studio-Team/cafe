@@ -16,7 +16,7 @@ func deliver_emails() -> void:
 	# Check current day
 	var current_day: int = Global.day
 	
-	if Global.last_email_day == current_day:
+	if current_day in Global.email_days_delivered:
 		return
 	
 	var emails_to_deliver: Array[EmailData]
@@ -53,7 +53,7 @@ func deliver_emails() -> void:
 		if current_day >= email_scheduled_day:
 			Global.received_emails.append(email_data)
 	
-	Global.last_email_day = current_day
+	Global.email_days_delivered.append(current_day)
 
 func has_unfinished_important_emails_to_date() -> bool:
 	# Check save data for finished important emails
