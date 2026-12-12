@@ -153,6 +153,7 @@
 [ext_resource type="AudioStream" uid="uid://b7lnt4jt1gruo" path="res://audio/machine_jump_thud.wav" id="119_gtm4j"]
 [ext_resource type="Texture2D" uid="uid://bqr01wblpa78c" path="res://sprites/machine_ui/coffee_bar_active/DM_CB_BREWING_0055.png" id="119_shodo"]
 [ext_resource type="Texture2D" uid="uid://c65bsgxpssidv" path="res://sprites/machine_ui/coffee_bar_active/DM_CB_BREWING_0056.png" id="120_4qffw"]
+[ext_resource type="Script" uid="uid://i404cc8nx8ra" path="res://scripts/editor_machine_cam_disabler.gd" id="138_5vek6"]
 [ext_resource type="Environment" uid="uid://cxysvt0hdbown" path="res://machine_environment.tres" id="139_0ief2"]
 [ext_resource type="AudioStream" uid="uid://d2m2kx6wcte3i" path="res://audio/order_done.wav" id="148_0ief2"]
 [ext_resource type="SphereMesh" uid="uid://cc8mu7ui65k8q" path="res://resources/misc_resources/roller_skates_smoke_mesh.tres" id="156_8bmd4"]
@@ -483,7 +484,7 @@ sub_emitter_amount_at_start = 1
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5vek6"]
 
-[node name="Machine" type="Node3D" unique_id=1346980836 node_paths=PackedStringArray("animation_player", "camera_low_fps_updater", "static_body", "gui_3d", "timer", "breakdown_timer", "fix_machine_button", "spill_interactable", "spill_clean_particles", "spot_for_player", "spot_for_customer", "start_of_customer_queue_marker", "end_of_customer_queue_marker", "item_aim_spot", "progress_indicator", "tippy_progress_sprite", "accept_button", "make_drink_button", "refill_button", "ordered_drink_name_label", "ingredients_bar", "ing_too_low_label", "spill_warning_container", "customer_wait_indicator", "customer_wait_bar", "no_ingredients_warning", "get_ingredients_prompt", "order_breakdown", "ordered_main_ingredient_icon", "ordered_liquid_icon", "ordered_extra_icon", "ordered_drink_icon", "ordered_text", "made_breakdown", "made_main_ingredient_panel", "made_liquid_panel", "made_extra_panel", "made_drink_icon", "made_text", "equal_sign", "timer_dial", "ingredient_coffeebar", "remake_money_arrow", "remake_money_icon", "remake_rating_arrow", "remake_rating_icon", "accept_money_arrow", "accept_money_icon", "accept_rating_arrow", "accept_rating_icon", "hum_sound", "done_sound", "spill_clean_sound", "fixed_sound", "spill_sound", "breakdown_sound", "hammer_hit_sound", "no_ingredients_sound", "airhorn_sound", "bomb_sound_player", "ingredients_warning_sound", "rating_vfx", "money_gain_vfx", "explosion_boom_particles") groups=["machines"]]
+[node name="Machine" type="Node3D" unique_id=1346980836 node_paths=PackedStringArray("animation_player", "camera_low_fps_updater", "static_body", "gui_3d", "timer", "breakdown_timer", "fix_machine_button", "spill_interactable", "spill_clean_particles", "spot_for_player", "spot_for_customer", "start_of_customer_queue_marker", "end_of_customer_queue_marker", "item_aim_spot", "progress_indicator", "tippy_progress_sprite", "accept_button", "make_drink_button", "refill_button", "refill_button_empty", "ordered_drink_name_label", "ingredients_bar", "ing_too_low_label", "spill_warning_container", "customer_wait_indicator", "customer_wait_bar", "no_ingredients_warning", "get_ingredients_prompt", "get_ingredients_prompt_refill_button_press", "order_breakdown", "ordered_main_ingredient_icon", "ordered_liquid_icon", "ordered_extra_icon", "ordered_drink_icon", "ordered_text", "made_breakdown", "made_main_ingredient_panel", "made_liquid_panel", "made_extra_panel", "made_drink_icon", "made_text", "equal_sign", "timer_dial", "ingredient_coffeebar", "remake_money_arrow", "remake_money_icon", "remake_rating_arrow", "remake_rating_icon", "accept_money_arrow", "accept_money_icon", "accept_rating_arrow", "accept_rating_icon", "blue_screen", "hum_sound", "done_sound", "spill_clean_sound", "fixed_sound", "spill_sound", "breakdown_sound", "hammer_hit_sound", "no_ingredients_sound", "airhorn_sound", "bomb_sound_player", "ingredients_warning_sound", "rating_vfx", "money_gain_vfx", "explosion_boom_particles") groups=["machines"]]
 script = ExtResource("1_6a4ke")
 animation_player = NodePath("ParentSoWeCanAnimateWithLocalCoords/AnimationPlayer")
 camera_low_fps_updater = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control2/CamFeedSubViewportContainer/CamFeedSubViewport/LowFpsSubViewportUpdater")
@@ -504,6 +505,7 @@ tippy_progress_sprite = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Scre
 accept_button = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/Buttons/AcceptButton")
 make_drink_button = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/Buttons/RemakeDrinkButton")
 refill_button = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/IngredientsUI/ButtonContainer/RefillButton")
+refill_button_empty = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/GetIngredientsPrompt/ButtonContainerRefillPrompt/RefillButtonPrompt")
 ordered_drink_name_label = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/OrderInfo/OrderedInfo/OrderedDrinkName")
 ingredients_bar = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/IngredientsUI/MarginContainer/ProgressBar")
 ing_too_low_label = NodePath("ParentSoWeCanAnimateWithLocalCoords/IngTooLow")
@@ -512,6 +514,7 @@ customer_wait_indicator = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Sc
 customer_wait_bar = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control/CustomerTimer/TextureProgressBar")
 no_ingredients_warning = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/NoIngredientsWarning")
 get_ingredients_prompt = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/GetIngredientsPrompt")
+get_ingredients_prompt_refill_button_press = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/GetIngredientsPromptRefillButtonPress")
 order_breakdown = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/OrderInfo/OrderedInfo/OrderBreakdown")
 ordered_main_ingredient_icon = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/OrderInfo/OrderedInfo/OrderBreakdown/Main/MainTexture")
 ordered_liquid_icon = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/OrderInfo/OrderedInfo/OrderBreakdown/Liquid/LiquidTexture")
@@ -540,6 +543,7 @@ accept_money_arrow = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/
 accept_money_icon = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MoneyRatingContainer/AcceptCounter/MarginContainer/HBoxContainer/AcceptMoneyIconContainer/AcceptMoneyIcon")
 accept_rating_arrow = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MoneyRatingContainer/AcceptCounter/MarginContainer/HBoxContainer/AcceptRatingIconContainer/AcceptRatingArrow")
 accept_rating_icon = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MoneyRatingContainer/AcceptCounter/MarginContainer/HBoxContainer/AcceptRatingIconContainer/AcceptRatingIcon")
+blue_screen = NodePath("ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/BlueScreen")
 hum_sound = NodePath("ParentSoWeCanAnimateWithLocalCoords/HumSound")
 done_sound = NodePath("ParentSoWeCanAnimateWithLocalCoords/DoneSound")
 spill_clean_sound = NodePath("ParentSoWeCanAnimateWithLocalCoords/SpillCleanSound")
@@ -583,8 +587,6 @@ one_shot = true
 [node name="IngTooLow" type="Label3D" parent="ParentSoWeCanAnimateWithLocalCoords" unique_id=1911355806]
 transform = Transform3D(0.62520164, -0.78046316, 0, 0.78046316, 0.62520164, 0, 0, 0, 1, 1.1170099, 1.5826433, 0.65213495)
 modulate = Color(1, 0.44705883, 0.44705883, 1)
-text = "❗️out of ingredients
-<- please refill!"
 
 [node name="SpotLight3D" type="SpotLight3D" parent="ParentSoWeCanAnimateWithLocalCoords/IngTooLow" unique_id=118984038]
 transform = Transform3D(0.6162804, -3.4423895e-08, 0.78752685, -0.78752685, -2.6938462e-08, 0.6162804, -5.930551e-15, -1, -4.371139e-08, -0.7936927, -0.09933591, 0.026648521)
@@ -663,10 +665,6 @@ cam_spot = NodePath("CameraSpot")
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0.70000005)
 mesh = SubResource("QuadMesh_0ffxp")
 
-[node name="CustomerCameraRemoteTransform3D" type="RemoteTransform3D" parent="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen" unique_id=1736484949]
-transform = Transform3D(1, 0, 0, 0, 0.87461954, 0.48480943, 0, -0.48480952, 0.8746194, 0, 0.6, -2.022)
-remote_path = NodePath("../SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control2/CamFeedSubViewportContainer/CamFeedSubViewport/CustomerCamera3D")
-
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen" unique_id=379095341]
 transform = Transform3D(1.2075837, 0, 0, 0, 1.2075838, 3.2749806e-08, 0, -3.2749806e-08, 1.2075838, 0, 0, 0)
 layers = 4
@@ -700,7 +698,11 @@ offset_bottom = -65.0
 handle_input_locally = false
 scaling_3d_scale = 0.5
 size = Vector2i(653, 270)
-render_target_update_mode = 4
+render_target_update_mode = 0
+
+[node name="EditorMachineCamDisabler" type="Node" parent="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control2/CamFeedSubViewportContainer/CamFeedSubViewport" unique_id=1949478116 node_paths=PackedStringArray("_sub_viewport")]
+script = ExtResource("138_5vek6")
+_sub_viewport = NodePath("..")
 
 [node name="LowFpsSubViewportUpdater" type="Node" parent="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control2/CamFeedSubViewportContainer/CamFeedSubViewport" unique_id=1366731145 node_paths=PackedStringArray("_sub_viewport")]
 script = ExtResource("18_0ne0o")
@@ -709,7 +711,7 @@ _target_frames_per_second = 1
 metadata/_custom_type_script = "uid://c4c77yw7tsv87"
 
 [node name="CustomerCamera3D" type="Camera3D" parent="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control2/CamFeedSubViewportContainer/CamFeedSubViewport" unique_id=2092847578]
-transform = Transform3D(0.90999997, 0, 0, 0, 0.79590374, 0.44117656, 0, -0.44117665, 0.7959036, 0, 1.7580936, -1.0812857)
+transform = Transform3D(1, 0, 0, 0, 0.8746197, 0.4848096, 0, -0.4848096, 0.8746197, 0, 1.7580936, -1.0812857)
 environment = ExtResource("139_0ief2")
 fov = 80.0
 
@@ -749,13 +751,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.35)
 [node name="EmployeeSide" parent="ParentSoWeCanAnimateWithLocalCoords/Model" unique_id=515903536 instance=ExtResource("17_jqdip")]
 transform = Transform3D(-5.8749322e-08, 0, -1.6221055, 0, 1.21, 0, 1.3440279, 0, -7.090448e-08, -0.013025522, 0, 0.45290476)
 
-[node name="ingr tank" parent="ParentSoWeCanAnimateWithLocalCoords/Model/EmployeeSide" index="0" unique_id=1531950467]
+[node name="ingr tank" parent="ParentSoWeCanAnimateWithLocalCoords/Model/EmployeeSide" index="0" unique_id=1509801371]
 transform = Transform3D(0.4426128, 0, 1.7763568e-15, 0, 1.7087489, 0, 0, 0, 0.39932978, 0.10855335, 0.39117616, -0.4770483)
 
 [node name="CustomerSide" parent="ParentSoWeCanAnimateWithLocalCoords/Model" unique_id=1316846637 instance=ExtResource("20_yl6qm")]
 transform = Transform3D(-0.72791165, 0, 0.03469649, 0, 0.7287381, 0, -0.03469649, 0, -0.72791165, -0.027284622, 0, -0.106841296)
 
-[node name="SM_Machine" parent="ParentSoWeCanAnimateWithLocalCoords/Model/CustomerSide/SM_Machine_Outlined" parent_id_path=PackedInt32Array(1316846637, 1145045213) index="0" unique_id=148677669]
+[node name="SM_Machine" parent="ParentSoWeCanAnimateWithLocalCoords/Model/CustomerSide/SM_Machine_Outlined" parent_id_path=PackedInt32Array(1316846637, 383664544) index="0" unique_id=710448039]
 mesh = SubResource("ArrayMesh_vaqkk")
 
 [node name="BreakdownSound" type="AudioStreamPlayer3D" parent="ParentSoWeCanAnimateWithLocalCoords" unique_id=1834188427]
@@ -882,6 +884,10 @@ script = ExtResource("205_t1qnq")
 _minus_rating_sprite_frames_uid = &"uid://jo5ne0q7p4te"
 _money_gain_sprite_frames_uid = &"uid://bwsoad0cvd0cn"
 metadata/_custom_type_script = "uid://c3yc3pfseqvgq"
+
+[node name="CustomerCameraRemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=1736484949]
+transform = Transform3D(1, 0, 0, 0, 0.8746197, 0.4848096, 0, -0.4848096, 0.8746197, 0, 1.7580936, -1.0812857)
+remote_path = NodePath("../ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/Control2/CamFeedSubViewportContainer/CamFeedSubViewport/CustomerCamera3D")
 
 [editable path="ParentSoWeCanAnimateWithLocalCoords/3DGui/Screen/SubViewport/MachineUI"]
 [editable path="ParentSoWeCanAnimateWithLocalCoords/Model/EmployeeSide"]

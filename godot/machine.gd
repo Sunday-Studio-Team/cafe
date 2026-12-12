@@ -33,6 +33,7 @@ const REFILL_MINIGAME := "Refill"
 @export var accept_button: TextureButton
 @export var make_drink_button: TextureButton
 @export var refill_button: TextureButton
+@export var refill_button_empty: TextureButton
 @export var ordered_drink_name_label: Label
 @export var ingredients_bar: TextureProgressBar
 @export var ing_too_low_label: Label3D
@@ -41,6 +42,7 @@ const REFILL_MINIGAME := "Refill"
 @export var customer_wait_bar: TextureProgressBar
 @export var no_ingredients_warning: Control
 @export var get_ingredients_prompt: Control
+@export var get_ingredients_prompt_refill_button_press: Control
 @export var order_breakdown: Control
 @export var ordered_main_ingredient_icon: TextureRect
 @export var ordered_liquid_icon: TextureRect
@@ -95,7 +97,7 @@ enum Icon {
 @export var accept_money_icon: TextureRect
 @export var accept_rating_arrow: TextureRect
 @export var accept_rating_icon: TextureRect
-
+@export var blue_screen: TextureRect
 @export_category("Audio")
 @export var hum_sound: AudioStreamPlayer3D
 @export var done_sound: AudioStreamPlayer3D
@@ -120,7 +122,10 @@ var customer: Customer
 var queued_customers: Array[Customer]
 var order: OrderData
 var waiting_for_response: bool = false
-var broken_down: bool = false
+var broken_down: bool = false:
+	set(value):
+		broken_down = value
+		blue_screen.visible = broken_down
 var tutorial_lock_remake_drink_button: bool = false
 var next_drink_forced_perfect: bool = false
 var tutorial_lock_accept_drink_button: bool = false
@@ -141,6 +146,8 @@ var next_repair_minigame: String
 var test_1: int = 0
 var test_2: int = 0
 var test_3: int = 0
+
+var hide_get_ingredients_ui_bool: bool = true
 
 
 func _ready() -> void:
@@ -167,14 +174,19 @@ func _ready() -> void:
 				refill()
 			else:
 				ingredients_warning_sound.play()
-				get_ingredients_prompt.show()
-				get_ingredients_prompt.offset_transform_enabled = true
+				get_ingredients_prompt_refill_button_press.show()
+				get_ingredients_prompt_refill_button_press.offset_transform_enabled = true
 				var t := create_tween()
-				t.tween_property(get_ingredients_prompt, "offset_transform_scale", Vector2.ONE * 1.1, 0.1)
-				t.tween_property(get_ingredients_prompt, "offset_transform_scale", Vector2.ONE * 0.9, 0.1)
+				t.tween_property(get_ingredients_prompt_refill_button_press, "offset_transform_scale", Vector2.ONE * 1.1, 0.1)
+				t.tween_property(get_ingredients_prompt_refill_button_press, "offset_transform_scale", Vector2.ONE * 0.9, 0.1)
 				await t.finished
 				await get_tree().create_timer(1, false).timeout
-				get_ingredients_prompt.hide()
+				get_ingredients_prompt_refill_button_press.hide()
+	)
+	refill_button_empty.pressed.connect(
+		func():
+			if Global.holding_ingredients:
+				refill()
 	)
 	fix_machine_button.interacted.connect(_on_fix_machine_button_pressed)
 	fix_machine_button.requested_use_active_item.connect(_on_requested_use_active_item_fix_machine)
@@ -236,8 +248,10 @@ func _physics_process(delta: float) -> void:
 	ingredients_bar.value = ingredients
 	if ingredients < Stats.current.ingredients_per_order:
 		ing_too_low_label.show()
+		get_ingredients_prompt.show()
 	else:
 		ing_too_low_label.hide()
+		get_ingredients_prompt.hide()
 
 	spill_warning_container.visible = spill_on_floor
 
@@ -268,7 +282,6 @@ func _physics_process(delta: float) -> void:
 		machine_make_drink()
 
 	_process_queued_customers()
-
 
 func add_customer_to_queue(new_customer: Customer) -> void:
 	queued_customers.append(new_customer)
@@ -310,10 +323,11 @@ func check_for_stepping_in_spill() -> void:
 	if spill_on_floor:
 		var rating_loss: float = Stats.current.customer_steps_on_spill_rating_loss_each_day[Global.day]
 		if Global.lucky_charm_check():
-			Events.alert_posted.emit("A customer stood in a spill!", UI.AlertIconType.RATING, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
+			Events.alert_posted.emit("Customer stood in spill!", UI.AlertType.CUSTOMER_STEPPED_IN_SPILL, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
 			#Events.alert_posted.emit("Lucky! Rating loss prevented!", UI.AlertIconType.RATING, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_NEUTRAL)
 		else:
-			Events.alert_posted.emit("-%s A customer stood in a spill!" % rating_loss, UI.AlertIconType.RATING, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
+			Events.alert_posted.emit("Customer stood in spill!", UI.AlertType.CUSTOMER_STEPPED_IN_SPILL, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED, -rating_loss)
+			customer.play_spill_dissatisfaction_vfx()
 			Global.employee_rating -= rating_loss
 
 
@@ -400,10 +414,10 @@ func _on_customer_wait_timed_out(timed_out_customer: Customer) -> void:
 	if customer == timed_out_customer:
 		var rating_loss: float = Stats.current.machine_customer_timed_out_rating_loss_each_day[Global.day]
 		if Global.lucky_charm_check():
-			Events.alert_posted.emit("Customer not served order, left...", UI.AlertIconType.RATING, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
+			Events.alert_posted.emit("Customer left!", UI.AlertType.CUSTOMER_NOT_SERVED, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
 			#Events.alert_posted.emit("Lucky! Rating loss prevented!", UI.AlertIconType.RATING, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_NEUTRAL)
 		else:
-			Events.alert_posted.emit("-%s Customer not served order, left..." % rating_loss, UI.AlertIconType.RATING, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
+			Events.alert_posted.emit("Customer left!", UI.AlertType.CUSTOMER_NOT_SERVED, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED, -rating_loss)
 			Global.employee_rating -= rating_loss
 			rating_vfx.play_anim_then_hide(Machine3DPopupVfx.VfxType.MINUS_RATING)
 		customer.leave_store()
@@ -624,7 +638,7 @@ func _calculate_drink_diff(correct_drink: Drink, made_drink: Drink) -> int:
 func spill() -> void:
 	spill_interactable.show()
 	spill_sound.play()
-	Events.alert_posted.emit("A machine spilled!", UI.AlertIconType.MACHINE, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
+	Events.alert_posted.emit("Machine spilled!", UI.AlertType.MACHINE_SPILLED, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_RED)
 	Global.spills_this_shift += 1
 	spill_on_floor = true
 
@@ -711,7 +725,7 @@ func fix_machine(hammer: bool = false) -> void:
 func consume_ingredients() -> void:
 	ingredients -= Stats.current.ingredients_per_order
 	if ingredients < Stats.current.ingredients_per_order:
-		Events.alert_posted.emit("A machine ran out of ingredients!", UI.AlertIconType.MACHINE)
+		Events.alert_posted.emit("Machine out of ingredients!", UI.AlertType.MACHINE_RAN_OUT_OF_INGREDIENTS)
 		no_ingredients_sound.play()
 
 
@@ -722,9 +736,11 @@ func clean_up_spill() -> void:
 	spill_on_floor = false
 	spill_clean_sound.play()
 	spill_clean_particles.restart()
+	if is_instance_valid(customer):
+		customer.hide_spill_dissatisfaction_vfx()
 
 	var rating_gained: float = Stats.current.spill_cleaned_rating_gain_each_day[Global.day]
-	Events.alert_posted.emit("+%s⭐ Spill cleaned!" % rating_gained, UI.AlertIconType.RATING, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_GREEN)
+	Events.alert_posted.emit("Spill cleaned!", UI.AlertType.SPILL_CLEANED, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_GREEN, rating_gained)
 	Global.employee_rating += rating_gained
 
 	Global.tutorial_day_3_spill_cleaned = true
@@ -736,33 +752,6 @@ func refill() -> void:
 	Events.minigame_active.emit(REFILL_MINIGAME)
 
 	await Events.minigame_end
-
-	var ingredient_multiplier: float = 1.0
-	for item in Global.owned_items:
-		if item.item_id == "nice_spoon":
-			if item.item_level == 1:
-				ingredient_multiplier = 2.0
-			elif item.item_level == 2:
-				ingredient_multiplier = 3.0
-
-	var ingredients_to_add: float = (
-			Stats.current.ingredients_per_bag
-			* Global.refill_minigame_accuracy
-			* ingredient_multiplier
-	)
-
-	var refill_prints_enabled := false
-	if refill_prints_enabled:
-		print("----------")
-		print("we're adding %s ingredients" % ingredients_to_add)
-		print(
-				"(%s (the amount per bag) x %s (our minigame accuracy) x %s (the multiplier from items))"
-				% [Stats.current.ingredients_per_bag, Global.refill_minigame_accuracy, ingredient_multiplier]
-		)
-		print("----------")
-
-	ingredients += roundi(ingredients_to_add)
-
 	# TODO: separate this out ? its not explicit its doing this when we just call
 	# 'refill()'
 	if (
@@ -810,19 +799,20 @@ func accept_order(did_remake_drink: bool) -> void:
 
 	if did_remake_drink or order.star_rating_loss_for_accept == 0.0:
 		Events.alert_posted.emit(
-			"+%.1f Customer happy with drink!" % Stats.current.drink_correct_star_rating_gain_each_day[Global.day],
-			UI.AlertIconType.RATING,
+			"Correct drink!",
+			UI.AlertType.RATING_UP_DRINK,
 			4.0,
-			UI.ALERT_COLOR_GREEN
+			UI.ALERT_COLOR_GREEN,
+			Stats.current.drink_correct_star_rating_gain_each_day[Global.day]
 		)
 		Global.employee_rating += Stats.current.drink_correct_star_rating_gain_each_day[Global.day]
 		rating_vfx.play_anim_then_hide(Machine3DPopupVfx.VfxType.PLUS_RATING)
 	else:
 		if Global.lucky_charm_check():
-			Events.alert_posted.emit("Customer unhappy with drink...", UI.AlertIconType.RATING, 4.0, UI.ALERT_COLOR_RED)
+			Events.alert_posted.emit("Wrong drink!", UI.AlertType.RATING_DOWN_DRINK, 4.0, UI.ALERT_COLOR_RED)
 			#Events.alert_posted.emit("Lucky! Rating loss prevented!", UI.AlertIconType.RATING, UI.ALERT_DEFAULT_DURATION, UI.ALERT_COLOR_NEUTRAL)
 		else:
-			Events.alert_posted.emit("-%.1f Customer unhappy with drink..." % order.star_rating_loss_for_accept, UI.AlertIconType.RATING, 4.0, UI.ALERT_COLOR_RED)
+			Events.alert_posted.emit("Wrong drink!", UI.AlertType.RATING_DOWN_DRINK, 4.0, UI.ALERT_COLOR_RED, -order.star_rating_loss_for_accept)
 			Global.employee_rating -= order.star_rating_loss_for_accept
 			rating_vfx.play_anim_then_hide(Machine3DPopupVfx.VfxType.MINUS_RATING)
 
@@ -834,7 +824,7 @@ func accept_order(did_remake_drink: bool) -> void:
 
 	Events.alert_posted.emit(
 		"+%s Drink sold!" % Global.float_to_price(order.final_order_price),
-		UI.AlertIconType.MONEY,
+		UI.AlertType.DRINK_SOLD,
 		4.0,
 		UI.ALERT_COLOR_MONEY
 	)
@@ -876,8 +866,8 @@ func break_down(specific_repair_minigame_name: String="") -> void:
 	fix_machine_button.show()
 	breakdown_sound.play()
 	Events.alert_posted.emit(
-			"A machine has broken down!",
-			UI.AlertIconType.MACHINE,
+			"Machine broke!",
+			UI.AlertType.MACHINE_BROKE_DOWN,
 			UI.ALERT_DEFAULT_DURATION,
 			UI.ALERT_COLOR_RED
 	)
@@ -1021,35 +1011,17 @@ func _on_remade_drink() -> void:
 
 	accept_order(true)
 
-	for item in Global.owned_items:
-		if item.item_id == "barista_guide":
-			Global.pitch_shift_all_audio(1.0)
-			Engine.time_scale = 1.0
-			print("time scale returned to: %s" % Engine.time_scale)
-
 
 func _cancel_remake_minigame() -> void:
 	Events.minigame_end.disconnect(_on_remade_drink)
 	Events.minigame_cancelled.disconnect(_cancel_remake_minigame)
 	Events.force_close_minigame.disconnect(_on_force_close_remake_minigame)
 
-	for item in Global.owned_items:
-		if item.item_id == "barista_guide":
-			Global.pitch_shift_all_audio(1.0)
-			Engine.time_scale = 1.0
-			print("time scale returned to: %s" % Engine.time_scale)
-
 
 func _on_force_close_remake_minigame() -> void:
 	Events.minigame_end.disconnect(_on_remade_drink)
 	Events.minigame_cancelled.disconnect(_cancel_remake_minigame)
 	Events.force_close_minigame.disconnect(_on_force_close_remake_minigame)
-
-	for item in Global.owned_items:
-		if item.item_id == "barista_guide":
-			Global.pitch_shift_all_audio(1.0)
-			Engine.time_scale = 1.0
-			print("time scale returned to: %s" % Engine.time_scale)
 
 
 class OrderData:

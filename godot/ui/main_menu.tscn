@@ -3,91 +3,433 @@
 [ext_resource type="Script" uid="uid://btqpw8yhbjges" path="res://ui/main_menu.gd" id="1_t7e0r"]
 [ext_resource type="PackedScene" uid="uid://u0mxb00igfni" path="res://ui/options_menu/options_menu.tscn" id="2_0dkrt"]
 [ext_resource type="Texture2D" uid="uid://d30bqsmjkmds3" path="res://Assets/main_menu/MAIN MENU.png" id="3_rmr83"]
-[ext_resource type="Texture2D" uid="uid://bet57jtil2hrv" path="res://Assets/main_menu/MAINMENU-SETTINGS.png" id="3_wk0pr"]
+[ext_resource type="Texture2D" uid="uid://ciyebacnrb04h" path="res://sprites/main_menu/background.png" id="3_sb7pk"]
 [ext_resource type="Texture2D" uid="uid://bwoocyv7tuqy3" path="res://Assets/main_menu/BG.png" id="4_0nobx"]
-[ext_resource type="Texture2D" uid="uid://bjx7p7r8lm7aj" path="res://Assets/main_menu/MAINMENU-CONTINUE.png" id="4_8uxxo"]
+[ext_resource type="Texture2D" uid="uid://c3ju350ikuhyb" path="res://sprites/main_menu/background_shard_1.png" id="4_cqdjn"]
 [ext_resource type="Texture2D" uid="uid://d3hkkncg06tgt" path="res://Assets/main_menu/Chest.png" id="5_iyrh0"]
+[ext_resource type="Texture2D" uid="uid://d0oj8awhu5ede" path="res://sprites/main_menu/background_shard_2.png" id="5_xn8ny"]
+[ext_resource type="Texture2D" uid="uid://c7lg20lbncq3h" path="res://sprites/main_menu/background_shard_3.png" id="6_7uao1"]
 [ext_resource type="Texture2D" uid="uid://32em3wf511p2" path="res://Assets/main_menu/Hair.png" id="6_8jgmr"]
-[ext_resource type="Texture2D" uid="uid://cd64ew2letnkt" path="res://Assets/main_menu/MAINMENU-EXIT.png" id="6_ei257"]
 [ext_resource type="Texture2D" uid="uid://dx7x22k7t8v1w" path="res://Assets/main_menu/Head.png" id="7_q75kt"]
+[ext_resource type="Texture2D" uid="uid://brlub47h6vbhr" path="res://sprites/main_menu/background_shard_4.png" id="7_wnksh"]
 [ext_resource type="Texture2D" uid="uid://3amfmhcfnft4" path="res://Assets/main_menu/Arm.png" id="8_0i0gl"]
+[ext_resource type="Texture2D" uid="uid://bvlehs07y2wnb" path="res://sprites/main_menu/background_shard_5.png" id="8_aklg3"]
 [ext_resource type="Texture2D" uid="uid://djomcocgho7s4" path="res://Assets/main_menu/ForeArm.png" id="9_jqly5"]
+[ext_resource type="Texture2D" uid="uid://c5mq7q3w5hsr8" path="res://sprites/main_menu/background_shard_6.png" id="9_mvkdo"]
+[ext_resource type="Texture2D" uid="uid://kicir2j0fmtq" path="res://sprites/main_menu/background_shard_7.png" id="10_8qegi"]
 [ext_resource type="Texture2D" uid="uid://d4kckk2ei1dtp" path="res://Assets/main_menu/Handle.png" id="10_pbm0j"]
+[ext_resource type="Texture2D" uid="uid://btow0bcnpra7f" path="res://sprites/main_menu/background_shard_8.png" id="11_fv4oi"]
 [ext_resource type="Texture2D" uid="uid://b3e7ml41l5vg2" path="res://Assets/main_menu/Tippy.png" id="11_sb7pk"]
-[ext_resource type="Texture2D" uid="uid://dpsgki75nuglk" path="res://sprites/menu_anim/frame_001.PNG" id="16_sb7pk"]
-[ext_resource type="Texture2D" uid="uid://du6bq5ypvqadk" path="res://sprites/menu_anim/frame_002.PNG" id="17_s1050"]
-[ext_resource type="Texture2D" uid="uid://c51loj1ki0h4r" path="res://sprites/menu_anim/frame_003.PNG" id="18_i5ydv"]
-[ext_resource type="Texture2D" uid="uid://c057tndf4hyr0" path="res://sprites/menu_anim/frame_004.PNG" id="19_racxt"]
-[ext_resource type="Texture2D" uid="uid://dcaghfqxjhmep" path="res://sprites/menu_anim/frame_005.PNG" id="20_dooca"]
-[ext_resource type="Texture2D" uid="uid://3bsekxukog0r" path="res://sprites/menu_anim/frame_006.PNG" id="21_rqnt3"]
-[ext_resource type="Texture2D" uid="uid://bs6lrleala300" path="res://Assets/main_menu/MAINMENU-NEWGAME.png" id="21_s1050"]
-[ext_resource type="Texture2D" uid="uid://4nqhps4rtxcv" path="res://sprites/menu_anim/frame_007.PNG" id="22_dbfs1"]
+[ext_resource type="Texture2D" uid="uid://dcrb8jc5w01ce" path="res://sprites/main_menu/background_shard_9.png" id="12_ekvbc"]
+[ext_resource type="Texture2D" uid="uid://b4bvcse2e2ms6" path="res://sprites/main_menu/reference.png" id="13_r51iq"]
+[ext_resource type="Texture2D" uid="uid://by5hdo8w8mhpk" path="res://sprites/main_menu/new_game.png" id="15_dooca"]
+[ext_resource type="Texture2D" uid="uid://cjkd5igli7ihl" path="res://sprites/main_menu/continue.png" id="15_s1050"]
+[ext_resource type="Texture2D" uid="uid://lt00qjp08eag" path="res://sprites/main_menu/continue_hovered.png" id="16_i5ydv"]
+[ext_resource type="Texture2D" uid="uid://cs84rgjyemrx7" path="res://sprites/main_menu/new_game_hovered.png" id="16_rqnt3"]
+[ext_resource type="Texture2D" uid="uid://b7yifiipg36hs" path="res://sprites/main_menu/settings.png" id="19_dbfs1"]
+[ext_resource type="Texture2D" uid="uid://2n53ivkuxo1m" path="res://sprites/main_menu/settings_hovered.png" id="20_mxs5a"]
+[ext_resource type="Texture2D" uid="uid://dnpursqpq3shx" path="res://sprites/main_menu/credits.png" id="21_0c1wp"]
+[ext_resource type="Texture2D" uid="uid://drgafdycca7ys" path="res://sprites/main_menu/exit.png" id="22_l4cq4"]
+[ext_resource type="Texture2D" uid="uid://bwg8q37gkgx1t" path="res://sprites/main_menu/logo.png" id="22_racxt"]
 [ext_resource type="Texture2D" uid="uid://bdxk885j0moav" path="res://Assets/main_menu/Discord-Symbol-Blurple.png" id="23_i5ydv"]
+[ext_resource type="Texture2D" uid="uid://epgucf7aay6m" path="res://sprites/main_menu/credits_hovered.png" id="23_mxs5a"]
 [ext_resource type="Texture2D" uid="uid://dqx0vd8ck62wt" path="res://Assets/main_menu/Instagram_Glyph_Gradient.png" id="24_racxt"]
+[ext_resource type="Texture2D" uid="uid://b00xfgy7o02o1" path="res://sprites/main_menu/exit_hovered.png" id="25_0c1wp"]
 [ext_resource type="AudioStream" uid="uid://dmgrvt3x32wyh" path="res://audio/main_menu_shards.wav" id="25_racxt"]
-[ext_resource type="FontFile" uid="uid://ca062kigheqxq" path="res://fonts/action_man/Action_Man_Bold.ttf" id="26_dooca"]
 [ext_resource type="AudioStream" uid="uid://bj6fx53b17p82" path="res://audio/ui_focus_change_generic.ogg" id="27_dbfs1"]
 [ext_resource type="AudioStream" uid="uid://1uljr8m1b8m6" path="res://audio/ui_click_generic.wav" id="28_mxs5a"]
+[ext_resource type="Texture2D" uid="uid://cctrd7f6qqeir" path="res://sprites/main_menu/characters.png" id="29_mxs5a"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_o0xaf"]
-animations = [{
-"frames": [],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 0.5,
-"texture": ExtResource("16_sb7pk")
-}, {
-"duration": 1.0,
-"texture": ExtResource("17_s1050")
-}, {
-"duration": 1.0,
-"texture": ExtResource("18_i5ydv")
-}, {
-"duration": 1.0,
-"texture": ExtResource("19_racxt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("20_dooca")
-}, {
-"duration": 1.0,
-"texture": ExtResource("21_rqnt3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("22_dbfs1")
-}],
-"loop": 0,
-"name": &"menu_start",
-"speed": 3.0
-}]
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8dww"]
+atlas = ExtResource("15_dooca")
+region = Rect2(75, 456, 564, 223)
 
-[sub_resource type="BitMap" id="BitMap_ei257"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5342"]
+atlas = ExtResource("16_rqnt3")
+region = Rect2(75, 456, 564, 223)
 
-[node name="MainMenu" type="CanvasLayer" unique_id=2062662636 node_paths=PackedStringArray("_background_sprite", "_buttons_parent_node", "_new_game_button", "_continue_button", "_quit_button", "_options_button", "_discord_button", "_instagram_button", "_hover_sound", "_click_sound")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vn1tu"]
+atlas = ExtResource("15_s1050")
+region = Rect2(75, 661, 667, 299)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rb8fj"]
+atlas = ExtResource("16_i5ydv")
+region = Rect2(75, 661, 667, 299)
+
+[sub_resource type="BitMap" id="BitMap_rqnt3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta1ti"]
+atlas = ExtResource("19_dbfs1")
+region = Rect2(75, 749, 670, 303)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48kir"]
+atlas = ExtResource("20_mxs5a")
+region = Rect2(75, 749, 670, 303)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjix0"]
+atlas = ExtResource("21_0c1wp")
+region = Rect2(519, 772, 276, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxs5a"]
+atlas = ExtResource("23_mxs5a")
+region = Rect2(519, 772, 276, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd0y5"]
+atlas = ExtResource("22_l4cq4")
+region = Rect2(754, 797, 124, 255)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0c1wp"]
+atlas = ExtResource("25_0c1wp")
+region = Rect2(754, 797, 124, 255)
+
+[sub_resource type="Animation" id="Animation_cqdjn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundShards/BackgroundShard1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundShards/BackgroundShard2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BackgroundShards/BackgroundShard3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackgroundShards/BackgroundShard4:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BackgroundShards/BackgroundShard5:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Characters:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -25)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Logo:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xn8ny"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundShards/BackgroundShard1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundShards/BackgroundShard2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BackgroundShards/BackgroundShard3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackgroundShards/BackgroundShard4:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BackgroundShards/BackgroundShard5:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BackgroundShards/BackgroundShard6:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BackgroundShards/BackgroundShard7:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.59999996, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BackgroundShards/BackgroundShard8:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BackgroundShards/BackgroundShard9:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.79999995, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Characters:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1500, 0), Vector2(1500, 0), Vector2(-100, 0), Vector2(0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Logo:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1e-05, 1e-05), Vector2(1.25, 1.25), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7uao1"]
+_data = {
+&"RESET": SubResource("Animation_cqdjn"),
+&"start": SubResource("Animation_xn8ny")
+}
+
+[node name="MainMenu" type="CanvasLayer" unique_id=2062662636 node_paths=PackedStringArray("_buttons_parent_node", "_new_game_button", "_continue_button", "_quit_button", "_options_button", "_discord_button", "_instagram_button", "_hover_sound", "_click_sound")]
 script = ExtResource("1_t7e0r")
-_background_sprite = NodePath("Background")
 _buttons_parent_node = NodePath("Buttons")
 _new_game_button = NodePath("Buttons/NewGame")
 _continue_button = NodePath("Buttons/Continue")
-_quit_button = NodePath("Buttons/Quit")
-_options_button = NodePath("Buttons/Options")
+_quit_button = NodePath("Buttons/Exit")
+_options_button = NodePath("Buttons/Settings")
 _options_menu_packed_scene = ExtResource("2_0dkrt")
-_discord_button = NodePath("MarginContainer/HBoxContainer/Discord")
-_instagram_button = NodePath("MarginContainer/HBoxContainer/Instagram")
+_discord_button = NodePath("Socials/HBoxContainer/Discord")
+_instagram_button = NodePath("Socials/HBoxContainer/Instagram")
 _hover_sound = NodePath("HoverSound")
 _click_sound = NodePath("ClickSound")
 _save_file_path = "user://save_data.tres"
-metadata/_edit_vertical_guides_ = [1921.0, -40.0]
 
 [node name="GlobalCursor" type="Node" parent="." unique_id=716050075]
 
-[node name="Background" type="AnimatedSprite2D" parent="." unique_id=2006666443]
-position = Vector2(967, 539)
-sprite_frames = SubResource("SpriteFrames_o0xaf")
-animation = &"menu_start"
-speed_scale = 3.0
+[node name="Background" type="TextureRect" parent="." unique_id=1127292311]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_sb7pk")
+
+[node name="BackgroundShards" type="Control" parent="." unique_id=860870739]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackgroundShard1" type="TextureRect" parent="BackgroundShards" unique_id=771638394]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 50.0
+offset_right = 515.0
+offset_bottom = 349.0
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("4_cqdjn")
+
+[node name="BackgroundShard2" type="TextureRect" parent="BackgroundShards" unique_id=1235148725]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 684.0
+offset_right = 516.0
+offset_bottom = 869.0
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("5_xn8ny")
+
+[node name="BackgroundShard3" type="TextureRect" parent="BackgroundShards" unique_id=967540811]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 728.0
+offset_right = 994.0
+offset_bottom = 1001.0
+scale = Vector2(1.3752978, 1.3752978)
+texture = ExtResource("6_7uao1")
+
+[node name="BackgroundShard4" type="TextureRect" parent="BackgroundShards" unique_id=515718119]
+layout_mode = 0
+offset_left = 1089.0001
+offset_top = 735.0
+offset_right = 1601.0001
+offset_bottom = 1241.0
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("7_wnksh")
+
+[node name="BackgroundShard5" type="TextureRect" parent="BackgroundShards" unique_id=540239298]
+layout_mode = 0
+offset_left = 1225.0
+offset_top = 725.0
+offset_right = 1737.0
+offset_bottom = 1003.0
+scale = Vector2(1.3523222, 1.3523222)
+texture = ExtResource("8_aklg3")
+
+[node name="BackgroundShard6" type="TextureRect" parent="BackgroundShards" unique_id=351549202]
+layout_mode = 0
+offset_left = 1220.0
+offset_top = 380.99997
+offset_right = 1732.0
+offset_bottom = 710.0
+scale = Vector2(1.3601189, 1.3601189)
+texture = ExtResource("9_mvkdo")
+
+[node name="BackgroundShard7" type="TextureRect" parent="BackgroundShards" unique_id=1194408376]
+layout_mode = 0
+offset_left = 1241.0
+offset_top = -7.999999
+offset_right = 1731.0
+offset_bottom = 504.0
+scale = Vector2(1.3749644, 1.3749644)
+texture = ExtResource("10_8qegi")
+
+[node name="BackgroundShard8" type="TextureRect" parent="BackgroundShards" unique_id=213617082]
+layout_mode = 0
+offset_left = 1038.0001
+offset_top = -25.0
+offset_right = 1485.0001
+offset_bottom = 487.0
+scale = Vector2(1.4261065, 1.4261065)
+texture = ExtResource("11_fv4oi")
+
+[node name="BackgroundShard9" type="TextureRect" parent="BackgroundShards" unique_id=1142768764]
+layout_mode = 0
+offset_left = 109.0
+offset_top = -18.0
+offset_right = 621.0
+offset_bottom = 315.0
+scale = Vector2(2.102043, 2.102043)
+texture = ExtResource("12_ekvbc")
+
+[node name="Ref" type="TextureRect" parent="." unique_id=1935685157]
+visible = false
+modulate = Color(1, 1, 1, 0.39215687)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_r51iq")
 
 [node name="SatoAndTippy" type="Node2D" parent="." unique_id=1887683021]
 visible = false
@@ -136,34 +478,6 @@ texture = ExtResource("10_pbm0j")
 position = Vector2(1047.5, 533)
 texture = ExtResource("11_sb7pk")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1247319873]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1787102497]
-custom_maximum_size = Vector2(-1, 100)
-layout_mode = 2
-size_flags_vertical = 8
-alignment = 2
-
-[node name="Discord" type="Button" parent="MarginContainer/HBoxContainer" unique_id=565715139]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-icon = ExtResource("23_i5ydv")
-icon_alignment = 1
-expand_icon = true
-
-[node name="Instagram" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1986136711]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-icon = ExtResource("24_racxt")
-expand_icon = true
-
 [node name="Buttons" type="Control" parent="." unique_id=732320545]
 layout_mode = 3
 anchors_preset = 0
@@ -173,70 +487,114 @@ offset_right = 1130.0
 offset_bottom = 1132.0
 size_flags_vertical = 3
 
-[node name="Continue" type="TextureButton" parent="Buttons" unique_id=1358047692]
-layout_mode = 0
-offset_left = 594.0
-offset_top = 189.0
-offset_right = 1153.0
-offset_bottom = 465.0
-scale = Vector2(1.2, 1.2)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture_normal = ExtResource("4_8uxxo")
-texture_click_mask = SubResource("BitMap_ei257")
-
 [node name="NewGame" type="TextureButton" parent="Buttons" unique_id=1239137299]
 layout_mode = 0
 offset_left = 589.0
-offset_top = -64.0
-offset_right = 1148.0
-offset_bottom = 212.0
+offset_top = -84.0
+offset_right = 1153.0
+offset_bottom = 139.32
 scale = Vector2(1.2, 1.2)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture_normal = ExtResource("21_s1050")
-texture_click_mask = SubResource("BitMap_ei257")
+texture_normal = SubResource("AtlasTexture_l8dww")
+texture_hover = SubResource("AtlasTexture_l5342")
 
-[node name="Options" type="TextureButton" parent="Buttons" unique_id=1503516788]
+[node name="Continue" type="TextureButton" parent="Buttons" unique_id=1358047692]
 layout_mode = 0
 offset_left = 589.0
-offset_top = 295.0
-offset_right = 1130.0
-offset_bottom = 581.0
+offset_top = 169.0
+offset_right = 1256.0
+offset_bottom = 468.0
 scale = Vector2(1.2, 1.2)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture_normal = ExtResource("3_wk0pr")
+texture_normal = SubResource("AtlasTexture_vn1tu")
+texture_hover = SubResource("AtlasTexture_rb8fj")
+texture_click_mask = SubResource("BitMap_rqnt3")
 
-[node name="Quit" type="TextureButton" parent="Buttons" unique_id=604226931]
+[node name="Settings" type="TextureButton" parent="Buttons" unique_id=1503516788]
 layout_mode = 0
-offset_left = 1228.0
-offset_top = 349.0
-offset_right = 1390.0
-offset_bottom = 589.0
+offset_left = 590.0
+offset_top = 275.0
+offset_right = 1260.0
+offset_bottom = 578.0
 scale = Vector2(1.2, 1.2)
 size_flags_horizontal = 4
-texture_normal = ExtResource("6_ei257")
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_ta1ti")
+texture_hover = SubResource("AtlasTexture_48kir")
 
-[node name="Title" type="Label" parent="." unique_id=2090391620]
+[node name="Credits" type="TextureButton" parent="Buttons" unique_id=776937485]
+layout_mode = 0
+offset_left = 1130.0
+offset_top = 325.0
+offset_right = 1406.0
+offset_bottom = 605.0
+scale = Vector2(1.1200333, 1.1200333)
+texture_normal = SubResource("AtlasTexture_mjix0")
+texture_hover = SubResource("AtlasTexture_mxs5a")
+
+[node name="Exit" type="TextureButton" parent="Buttons" unique_id=604226931]
+layout_mode = 0
+offset_left = 1397.0
+offset_top = 348.00006
+offset_right = 1559.0
+offset_bottom = 603.00006
+scale = Vector2(1.1428753, 1.1428753)
+size_flags_horizontal = 4
+texture_normal = SubResource("AtlasTexture_xd0y5")
+texture_hover = SubResource("AtlasTexture_0c1wp")
+
+[node name="Characters" type="TextureRect" parent="." unique_id=1850867314]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 294.0
-offset_top = 24.0
-offset_right = -10.0
-offset_bottom = -378.0
+offset_top = -25.0
+offset_right = 0.0031738281
+offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
-rotation = -0.031222688
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 48
-theme_override_fonts/font = ExtResource("26_dooca")
-theme_override_font_sizes/font_size = 256
-text = "Tippy's
-Café"
-horizontal_alignment = 1
-vertical_alignment = 1
+mouse_filter = 2
+texture = ExtResource("29_mxs5a")
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1661336326]
+offset_left = 45.0
+offset_top = -5.0
+offset_right = 557.0
+offset_bottom = 452.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("22_racxt")
+
+[node name="Socials" type="MarginContainer" parent="." unique_id=1247319873]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Socials" unique_id=1787102497]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+alignment = 2
+
+[node name="Discord" type="Button" parent="Socials/HBoxContainer" unique_id=565715139]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+icon = ExtResource("23_i5ydv")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Instagram" type="Button" parent="Socials/HBoxContainer" unique_id=1986136711]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+icon = ExtResource("24_racxt")
+expand_icon = true
 
 [node name="Shards" type="AudioStreamPlayer" parent="." unique_id=1210991955]
 stream = ExtResource("25_racxt")
@@ -253,3 +611,7 @@ bus = &"Sfx"
 stream = ExtResource("28_mxs5a")
 volume_db = -10.0
 bus = &"Sfx"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1391307127]
+libraries/ = SubResource("AnimationLibrary_7uao1")
+autoplay = &"start"

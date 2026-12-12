@@ -57,12 +57,12 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [node name="TabletUI2D" type="Control" unique_id=1774289997 node_paths=PackedStringArray("money_made_label", "money_bar", "item_icons", "rating_meter_stars", "rating_meter_needle")]
-custom_maximum_size = Vector2(631, 863)
+custom_maximum_size = Vector2(631, 950)
 propagate_maximum_size = true
 layout_mode = 3
 anchors_preset = 0
 offset_right = 631.0
-offset_bottom = 863.0
+offset_bottom = 925.46
 script = ExtResource("2_bv3d6")
 money_made_label = NodePath("MarginContainer/Screen/Money/HBoxContainer/VBoxContainer/MoneyLabel")
 money_bar = NodePath("MarginContainer/Screen/Money/HBoxContainer/VBoxContainer/MoneyBar")
@@ -81,7 +81,7 @@ grow_vertical = 2
 texture = SubResource("AtlasTexture_vn1tu")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1455846849]
-custom_maximum_size = Vector2(631, 863)
+custom_maximum_size = Vector2(631, 950)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -94,6 +94,7 @@ theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
 [node name="Screen" type="VBoxContainer" parent="MarginContainer" unique_id=1854976775]
+custom_maximum_size = Vector2(631, 950)
 layout_mode = 2
 
 [node name="TopBar" type="PanelContainer" parent="MarginContainer/Screen" unique_id=62084678]
@@ -267,6 +268,7 @@ size_flags_vertical = 3
 alignment = 1
 
 [node name="ShowMousePrompt" type="HBoxContainer" parent="MarginContainer/Screen/ItemUI" unique_id=469603555]
+visible = false
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 0
@@ -289,7 +291,7 @@ stretch_mode = 4
 
 [node name="ItemIcons" type="GridContainer" parent="MarginContainer/Screen/ItemUI" unique_id=266679496]
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 6
 size_flags_vertical = 4
 columns = 3
 

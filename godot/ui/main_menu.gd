@@ -4,7 +4,6 @@ extends CanvasLayer
 const DISCORD_URL := "https://discord.com/invite/WqhGAnZWCq"
 const INSTAGRAM_URL := "https://www.instagram.com/sundaystudiosgames/"
 
-@export var _background_sprite: AnimatedSprite2D
 @export var _buttons_parent_node: Control
 @export var _new_game_button: TextureButton
 @export var _continue_button: TextureButton
@@ -21,13 +20,6 @@ const INSTAGRAM_URL := "https://www.instagram.com/sundaystudiosgames/"
 
 func _ready() -> void:
 	Global.in_main_menu = true
-
-	if FileAccess.file_exists(_save_file_path):
-		_new_game_button.visible = false
-		_continue_button.visible = true
-	else:
-		_new_game_button.visible = true
-		_continue_button.visible = false
 
 	_new_game_button.pressed.connect(
 		func():
@@ -51,8 +43,6 @@ func _ready() -> void:
 	setup_button_sounds()
 
 	_buttons_parent_node.modulate.a = 0.0
-	_background_sprite.play("menu_start")
-	await _background_sprite.animation_finished
 	await get_tree().create_timer(0.2).timeout
 	var tween: Tween = create_tween()
 	tween.tween_property(_buttons_parent_node, "modulate:a", 1.0, 1.0)
