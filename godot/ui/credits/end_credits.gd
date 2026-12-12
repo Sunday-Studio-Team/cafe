@@ -10,13 +10,13 @@ func exit_game() -> void:
 # add optional logic for when the credits finish
 # for example, couuld display end screen message with buttons
 func _end_reached() -> void:
-	exit_game()
+	Events.scene_switch_requested.emit(SceneSwitcher.GameScene.MAIN_MENU)
 
 
 func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_released("pause"):
-		exit_game()
+		Events.scene_switch_requested.emit(SceneSwitcher.GameScene.MAIN_MENU)
 
 
 func _on_exit_button_pressed():
-	exit_game()
+	Events.scene_switch_requested.emit(SceneSwitcher.GameScene.MAIN_MENU)
