@@ -298,20 +298,6 @@ func handle_footstep_sounds() -> void:
 
 	pos_last_physics_frame = global_position
 
-#func update_items_visibility() -> void:
-#	#print("Global.in_ui : ", Global.in_ui)
-#	#print("Global.holding_ingredients : ", Global.holding_ingredients)
-#	#print("has_xl_bag_item : ", has_xl_bag_item)
-#	
-#	if not Global.in_ui:
-#		customer_trash.visible = Global.holding_trash
-#		
-#		ingredients_bag.visible = Global.holding_ingredients
-#		default_ingredients_bag_model.visible = not has_xl_bag_item
-#		large_ingredients_bag_model.visible = has_xl_bag_item
-#	else:
-#		turn_off_items()
-
 func _on_play_viewmodel_animation(_animation_name: String) -> void:
 	items_visible(false)
 
