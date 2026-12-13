@@ -128,6 +128,10 @@ func _physics_process(_delta: float) -> void:
 	if visible:
 		handle_item_hover_tooltip()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if (event.is_action_pressed(&"pause") or event.is_action_pressed(&"interact")) and visible:
+		confirm_and_hide_menu()
+		get_viewport().set_input_as_handled()
 
 func _on_available_item_pressed(item_button: LoadoutMenuElement) -> void:
 	var item_to_equip: Item = item_button.item
@@ -205,7 +209,8 @@ func confirm_and_hide_menu() -> void:
 	t.tween_property(root, "offset_transform_scale", Vector2.ZERO, 0.1)
 	t.tween_property(root, "offset_transform_position_ratio:y", 0.25, 0.1)
 	await t.finished
-	hide()
+	
+	visible = false
 
 
 func handle_item_hover_tooltip() -> void:
