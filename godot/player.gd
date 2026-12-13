@@ -47,6 +47,7 @@ var dist_travelled_since_last_step: float
 
 var holding_interactable: bool = false
 var has_xl_bag_item: bool = false
+var has_roller_skates: bool = false
 
 var fake_vel_follow_speed: float = 1.25
 var fake_velocity: Vector3
@@ -138,20 +139,8 @@ func _physics_process(delta: float) -> void:
 	handle_hovered_interactable()
 	handle_sprint(delta)
 	handle_movement(delta)
-
-	# TODO: move this
-	var has_roller_skates: bool = false
-	for item in Global.owned_items:
-		if item.item_id == "roller_skates":
-			has_roller_skates = true
-			break
-	fake_velocity = fake_velocity.move_toward(velocity, fake_vel_follow_speed)
-	if has_roller_skates:
-		roller_skates_dust_particles.emitting = velocity.length() > 2.5
-		camera.camera_effects.fov = lerp(90, 150, clampf((fake_velocity.length()) / _current_move_speed, 0, 1))
-	else:
-		roller_skates_dust_particles.emitting = false
-		camera.camera_effects.fov = lerp(90, 100, clampf((fake_velocity.length() - _walk_move_speed) / _walk_move_speed, 0, 2))
+	
+	roller_skates_vfx()
 
 	handle_gravity(delta)
 	handle_footstep_sounds()
@@ -262,12 +251,6 @@ func handle_hovered_interactable() -> void:
 
 
 func handle_sprint(_delta: float) -> void:
-	var has_roller_skates: bool = false
-	for item in Global.owned_items:
-		if item.item_id == "roller_skates":
-			has_roller_skates = true
-			break
-
 	if Input.is_action_pressed("sprint") and !has_roller_skates:
 		_is_sprinting = true
 		_current_move_speed = _sprint_move_speed
@@ -299,6 +282,15 @@ func handle_footstep_sounds() -> void:
 		dist_travelled_since_last_step = 0
 
 	pos_last_physics_frame = global_position
+
+func roller_skates_vfx() -> void:
+	fake_velocity = fake_velocity.move_toward(velocity, fake_vel_follow_speed)
+	if has_roller_skates:
+		roller_skates_dust_particles.emitting = velocity.length() > 2.5
+		camera.camera_effects.fov = lerp(90, 150, clampf((fake_velocity.length()) / _current_move_speed, 0, 1))
+	else:
+		roller_skates_dust_particles.emitting = false
+		camera.camera_effects.fov = lerp(90, 100, clampf((fake_velocity.length() - _walk_move_speed) / _walk_move_speed, 0, 2))
 
 func _on_play_viewmodel_animation(_animation_name: String) -> void:
 	items_visible(false)
@@ -353,11 +345,9 @@ func drop_trash() -> void:
 func _on_items_updated() -> void:
 	player_status_effects.recalculate_status_effects()
 
-	has_xl_bag_item = false
-	for item: Item in Global.owned_items:
-		if item.item_id == "nice_spoon":
-			has_xl_bag_item = true
-			break
+	has_xl_bag_item = Global.is_equipped_item("nice_spoon")
+	has_roller_skates = Global.is_equipped_item("roller_skates")
+	
 
 
 func flash_red():
