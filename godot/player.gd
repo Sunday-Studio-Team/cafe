@@ -64,6 +64,8 @@ func _ready() -> void:
 	Global.player = self
 	player_status_effects = PlayerStatusEffects.new(self)
 	Events.items_updated.connect(_on_items_updated)
+	Events.play_viewmodel_animation.connect(_on_play_viewmodel_animation)
+	Events.viewmodel_animation_finished.connect(_viewmodel_animation_finished)
 	_on_items_updated()
 
 	free_cam_visualizer.visible = false
@@ -83,6 +85,8 @@ func _ready() -> void:
 				bag_pickup_sound.play()
 
 				await Events.viewmodel_animation_finished
+				
+				items_visible(true)
 
 				var t := create_tween().set_parallel()
 				t.tween_property(ingredients_bag, "scale", Vector3.ONE, 0.25)
@@ -99,6 +103,9 @@ func _ready() -> void:
 			func():
 				bag_pickup_sound.play()
 				await Events.viewmodel_animation_finished
+				
+				items_visible(true)
+				
 				var t := create_tween().set_parallel()
 				t.tween_property(customer_trash, "scale", Vector3.ONE, 0.25)
 	)
@@ -107,6 +114,7 @@ func _ready() -> void:
 			drop_trash()
 			# scuffed 'animation' of trash appearing when we grab it
 			await Events.viewmodel_animation_finished
+			
 			var t := create_tween().set_parallel()
 			t.tween_property(customer_trash, "scale", Vector3.ONE, 0.25)
 	)
@@ -121,7 +129,6 @@ func _ready() -> void:
 
 		global_transform = main_room_spawn_point.global_transform
 		reset_physics_interpolation()
-
 
 func _physics_process(delta: float) -> void:
 	player_status_effects.process_status_effects(delta)
@@ -146,12 +153,25 @@ func _physics_process(delta: float) -> void:
 
 	handle_gravity(delta)
 	handle_footstep_sounds()
-	handle_ingredients_bag()
 	handle_keychain_swing_animation()
-	handle_customer_trash()
 	handle_floating_cursor()
 	move_and_slide()
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"drop") and not Global.in_ui:
+		if Global.holding_trash:
+			Global.holding_trash = false
+			Events.play_viewmodel_animation.emit("throw_trash")
+		
+		if Global.holding_ingredients:
+			Global.holding_ingredients = false
+			
+			var bag_to_drop: RigidBody3D = ingredients_bag_scene.instantiate()
+			Global.main_scene.add_child(bag_to_drop)
+			bag_to_drop.global_position = camera.global_position + transform.basis * Vector3.FORWARD / 2
+			bag_to_drop.apply_impulse(transform.basis * Vector3.FORWARD * 2)
+		
+		items_visible(false)
 
 func override_position_rotation(override_position: Vector3, override_rotation: Vector3) -> void:
 	global_position = override_position
@@ -278,33 +298,45 @@ func handle_footstep_sounds() -> void:
 
 	pos_last_physics_frame = global_position
 
+#func update_items_visibility() -> void:
+#	#print("Global.in_ui : ", Global.in_ui)
+#	#print("Global.holding_ingredients : ", Global.holding_ingredients)
+#	#print("has_xl_bag_item : ", has_xl_bag_item)
+#	
+#	if not Global.in_ui:
+#		customer_trash.visible = Global.holding_trash
+#		
+#		ingredients_bag.visible = Global.holding_ingredients
+#		default_ingredients_bag_model.visible = not has_xl_bag_item
+#		large_ingredients_bag_model.visible = has_xl_bag_item
+#	else:
+#		turn_off_items()
+
+func _on_play_viewmodel_animation(_animation_name: String) -> void:
+	items_visible(false)
+
+func _viewmodel_animation_finished() -> void:
+	items_visible(true)
+
+func items_visible(is_true: bool = true) -> void:
+	if is_true:
+		customer_trash.visible = Global.holding_trash
+		
+		ingredients_bag.visible = Global.holding_ingredients
+		default_ingredients_bag_model.visible = not has_xl_bag_item
+		large_ingredients_bag_model.visible = has_xl_bag_item
+	else:
+		#print("items should be turned off")
+		customer_trash.visible = false
+			
+		default_ingredients_bag_model.visible = false
+		large_ingredients_bag_model.visible = false
 
 func tilt_camera() -> void:
 	const TILT_AMOUNT := 0.25
 
 	var local_velocity: Vector3 = basis.transposed() * velocity
 	camera.rotation_degrees.z = - local_velocity.x * TILT_AMOUNT
-
-
-func handle_ingredients_bag() -> void:
-	if (Input.is_action_just_pressed("drop") and Global.holding_ingredients and not Global.in_ui):
-		Global.holding_ingredients = false
-		var bag_to_drop: RigidBody3D = ingredients_bag_scene.instantiate()
-		Global.main_scene.add_child(bag_to_drop)
-		bag_to_drop.global_position = camera.global_position + transform.basis * Vector3.FORWARD / 2
-		bag_to_drop.apply_impulse(transform.basis * Vector3.FORWARD * 2)
-
-	ingredients_bag.visible = Global.holding_ingredients
-
-	default_ingredients_bag_model.visible = not has_xl_bag_item
-	large_ingredients_bag_model.visible = has_xl_bag_item
-
-
-func handle_customer_trash() -> void:
-	if (Input.is_action_just_pressed("drop") and Global.holding_trash and not Global.in_ui):
-		Global.holding_trash = false
-		Events.play_viewmodel_animation.emit("throw_trash")
-	customer_trash.visible = Global.holding_trash and not Global.in_ui
 
 
 func drop_trash() -> void:
@@ -321,6 +353,7 @@ func drop_trash() -> void:
 		if customer_trash != trash_models[Global.trash_in_hand]:
 			customer_trash.visible = false
 			customer_trash = trash_models[Global.trash_in_hand]
+			return
 		customer_trash.visible = true
 	else:
 		customer_trash.visible = false
