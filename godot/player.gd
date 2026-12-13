@@ -66,6 +66,8 @@ func _ready() -> void:
 	Events.items_updated.connect(_on_items_updated)
 	Events.play_viewmodel_animation.connect(_on_play_viewmodel_animation)
 	Events.viewmodel_animation_finished.connect(_viewmodel_animation_finished)
+	Events.ingredients_bag_consumed.connect(_ingredients_bag_consumed)
+	
 	_on_items_updated()
 
 	free_cam_visualizer.visible = false
@@ -302,6 +304,9 @@ func _on_play_viewmodel_animation(_animation_name: String) -> void:
 	items_visible(false)
 
 func _viewmodel_animation_finished() -> void:
+	items_visible(true)
+
+func _ingredients_bag_consumed() -> void:
 	items_visible(true)
 
 func items_visible(is_true: bool = true) -> void:
