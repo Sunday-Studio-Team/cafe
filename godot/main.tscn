@@ -336,6 +336,7 @@
 [ext_resource type="FontFile" uid="uid://ca062kigheqxq" path="res://fonts/action_man/Action_Man_Bold.ttf" id="312_tdfff"]
 [ext_resource type="PackedScene" uid="uid://w26hgj0og5x5" path="res://ui/lucky_charm_ui.tscn" id="313_1h7wj"]
 [ext_resource type="Material" uid="uid://bx5wxwjyspk8n" path="res://customer_material.tres" id="325_pbe4p"]
+[ext_resource type="PackedScene" uid="uid://dd4h85qwk70x3" path="res://boss_jumpscare_test.tscn" id="326_8ldsf"]
 [ext_resource type="Shader" uid="uid://ciblwtr8jp6n3" path="res://shaders/comic_book_shader.gdshader" id="328_nckbc"]
 [ext_resource type="Script" uid="uid://da1jmpjk72as8" path="res://comic_book_shader_controller.gd" id="329_043in"]
 [ext_resource type="PackedScene" uid="uid://tv2v3glvo0hk" path="res://Assets/signs/order here.tscn" id="337_lyu6w"]
@@ -2693,6 +2694,31 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.00
 [node name="CustomerMaterialInitializerSprite3D" type="Sprite3D" parent="." unique_id=1153710459]
 material_override = ExtResource("325_pbe4p")
 
+[node name="BossJumpscare" parent="." unique_id=756804760 instance=ExtResource("326_8ldsf")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -7.9668884, 0, -5.600937)
+
+[node name="CharacterBody3D" parent="BossJumpscare" index="0" unique_id=432158034 node_paths=PackedStringArray("locations")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.06845188, 0, -1.4305115e-06)
+jumpscareMax = 1
+tippyMoveSpeed = 1
+staringPosition = 2
+locations = [NodePath("../tjs_marker_1"), NodePath("../tjs_marker_2"), NodePath("../tjs_marker_3"), NodePath("../tjs_marker_4"), NodePath("../tjs_marker_end")]
+
+[node name="tjs_marker_end" parent="BossJumpscare" index="1" unique_id=1783500792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06845188, 0, -1.4305115e-06)
+
+[node name="tjs_marker_1" parent="BossJumpscare" index="2" unique_id=920459404]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -2.7610588, 0, 4.156359)
+
+[node name="tjs_marker_2" type="Marker3D" parent="BossJumpscare" unique_id=1286195602]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -12.897999, 0, 2.3425379)
+
+[node name="tjs_marker_3" type="Marker3D" parent="BossJumpscare" unique_id=1101785806]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -9.911739, 2.3841858e-06, -0.91585445)
+
+[node name="tjs_marker_4" type="Marker3D" parent="BossJumpscare" unique_id=1382723746]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -8.328932, 0, 2.3275208)
+
 [node name="ComicBookShader" type="Node" parent="." unique_id=1262814567]
 
 [node name="ComicBookShader_CanvasLayer" type="CanvasLayer" parent="ComicBookShader" unique_id=2041061376]
@@ -2777,3 +2803,4 @@ comic_shader_color_rect = NodePath("../ComicBookShader_CanvasLayer/ComicBookShad
 [editable path="CafeEnvironment/BreakRoom/PCRoom/CeilingFan2"]
 [editable path="CafeEnvironment/BreakRoom/Sad Plants2"]
 [editable path="CafeEnvironment/BreakRoom/Sad Plants3"]
+[editable path="BossJumpscare"]
