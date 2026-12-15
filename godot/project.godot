@@ -599,6 +599,10 @@ common/physics_interpolation=true
 
 [rendering]
 
+textures/streaming/enabled=true
+textures/streaming/memory_budget_enabled=true
+textures/streaming/memory_budget_mb=32
+textures/streaming/max_lod=8
 textures/vram_compression/import_etc2_astc=true
 global_illumination/gi/use_half_resolution=true
 anti_aliasing/quality/use_debanding=true

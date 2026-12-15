@@ -115,7 +115,6 @@
 [ext_resource type="Texture2D" uid="uid://pr38ldmsqrtg" path="res://Assets/Street/cone_2.png" id="87_tx4o1"]
 [ext_resource type="Texture2D" uid="uid://1e3evbya2fdx" path="res://Assets/Street/fire_hydrant.png" id="88_li8ef"]
 [ext_resource type="Texture2D" uid="uid://crgc6iohnh5ot" path="res://Assets/Street/mailbox.png" id="88_ljlh3"]
-[ext_resource type="Script" uid="uid://kiwocj0xcfqq" path="res://back_room.gd" id="88_on62l"]
 [ext_resource type="Texture2D" uid="uid://bn8mi8oocskaq" path="res://Assets/Street/hotdog_sign.png" id="88_uftqg"]
 [ext_resource type="Texture2D" uid="uid://cajnyvi7pua8d" path="res://Assets/Street/pizza_box.png" id="89_edv2q"]
 [ext_resource type="PackedScene" uid="uid://dmuumticci3nh" path="res://Assets/old coffee machine/old_coffee_machine.tscn" id="93_0cjwk"]
@@ -185,7 +184,7 @@
 [ext_resource type="Texture2D" uid="uid://ew1aivavbvbq" path="res://Assets/Posters/Tippys_Watching_You_Shading_Test_Big_Big_Eyes_Text.png" id="184_w0uga"]
 [ext_resource type="Texture2D" uid="uid://brxk2p8vh1ajm" path="res://Assets/Archways/Cardboard Tippy door frame_tippycardboard_standardSurface1_Metallic-tippycardboard_standardSurface1_Roughness_6.png" id="185_twa5i"]
 [ext_resource type="Texture2D" uid="uid://dou7kpqy1hium" path="res://Assets/Archways/Cardboard Tippy door frame_cardboardback.jpg" id="186_4iebn"]
-[ext_resource type="Texture2D" uid="uid://bnvw0oe47vmod" path="res://Assets/Posters/no text].png" id="186_5upnq"]
+[ext_resource type="Texture2D" uid="uid://bnvw0oe47vmod" path="res://Assets/Posters/no text.png" id="186_5upnq"]
 
 [sub_resource type="Shader" id="Shader_a3sl0"]
 code = "shader_type spatial;
@@ -2191,7 +2190,7 @@ path_follow = NodePath("PathFollow3D")
 car_textures = Array[Texture]([ExtResource("54_02vyw"), ExtResource("55_vn30m"), ExtResource("49_0jw1j")])
 
 [node name="PathFollow3D" type="PathFollow3D" parent="ExteriorStreet/CarSpawner" unique_id=1082367862]
-transform = Transform3D(0.0005700935, -0.00016215755, -0.9999283, 1.0259823e-07, 1, -0.00016214592, 0.9999283, -1.01539825e-08, 0.0005700935, -4.11582, -1.4201379, 0.23234849)
+transform = Transform3D(0.00057009346, -0.00016215755, -0.9999282, 1.02598214e-07, 1, -0.00016214591, 0.9999282, -1.01539825e-08, 0.00057009346, -4.11582, -1.4201379, 0.23234849)
 progress = 138.29292
 
 [node name="Car" type="Sprite3D" parent="ExteriorStreet/CarSpawner" unique_id=1089029611]
@@ -2773,7 +2772,6 @@ navigation_mesh = SubResource("NavigationMesh_edv2q")
 
 [node name="EmployeeArea" type="Node3D" parent="EmployeeAreaNavigationRegion3D" unique_id=305847678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
-script = ExtResource("88_on62l")
 
 [node name="ceiling light3" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=2125586524 instance=ExtResource("32_6txgl")]
 transform = Transform3D(-1.3946975e-07, 0, -1.3, 3.6125252e-15, 1.3, 0, 1.3, -3.6125252e-15, -1.3946975e-07, -5.0159454, -0.25965, -2.0887823)
@@ -2786,31 +2784,6 @@ transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -10.896235, -0.25965, -
 
 [node name="ceiling light" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=2047214698 instance=ExtResource("32_6txgl")]
 transform = Transform3D(-1.3946975e-07, 0, -1.3, 3.6125252e-15, 1.3, 0, 1.3, -3.6125252e-15, -1.3946975e-07, 2.09759, -0.25965, -2.0887823)
-
-[node name="poster1_type1" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=791708533]
-transform = Transform3D(0.24999435, -0.0016795021, 0, 0.0016795021, 0.24999435, 0, 0, 0, 0.25, -2.6981406, 1.6392398, -4.7883887)
-pixel_size = 0.0125
-shaded = true
-
-[node name="poster2_type1" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=725593213]
-transform = Transform3D(-0.24996217, 0.004349367, -3.774895e-08, 0.004349367, 0.24996217, 3.802337e-10, 3.7749853e-08, -2.7656005e-10, -0.25, -3.0505679, 1.4923304, 0.96424294)
-pixel_size = 0.0125
-shaded = true
-
-[node name="poster4_type2" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=180610258]
-transform = Transform3D(-0.2499777, -0.0033395884, -3.774895e-08, -0.0033395884, 0.2499777, -2.919561e-10, 3.7749484e-08, 2.1233382e-10, -0.25, 2.0290675, 1.450106, 0.96424294)
-pixel_size = 0.0125
-shaded = true
-
-[node name="poster7_type3" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=1642206506]
-transform = Transform3D(0.24999762, 0.0010903178, 0, -0.0010903178, 0.24999762, 0, 0, 0, 0.25, 5.5, 1.584, -4.795)
-pixel_size = 0.0125
-shaded = true
-
-[node name="poster8_type3" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=2114589717]
-transform = Transform3D(-0.24992816, 0.005993128, -3.774895e-08, 0.005993128, 0.24992816, 2.8878538e-10, 3.774503e-08, -6.1623473e-10, -0.25, 4.603283, 1.457395, 0.90505695)
-pixel_size = 0.0125
-shaded = true
 
 [node name="stain" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=714646856]
 transform = Transform3D(-0.14048192, 0, -1.228132e-08, 0, 0.13468817, 0, 1.228132e-08, 0, -0.14048192, 2.2398763, 1.5644994, 0.9870186)
@@ -2832,31 +2805,6 @@ material_override = SubResource("StandardMaterial3D_yjja3")
 pixel_size = 0.0195
 shaded = true
 texture = ExtResource("39_5utbh")
-
-[node name="poster9_type3" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=1417879894]
-transform = Transform3D(-1.0928122e-08, -1.9428903e-15, -0.25, -0.0017725535, 0.24999371, 7.7480786e-11, 0.24999371, 0.0017725535, -1.0927847e-08, -7.2233624, 1.3688644, -6.326212)
-pixel_size = 0.0125
-shaded = true
-
-[node name="poster6_type2" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=367825827]
-transform = Transform3D(0.24999708, -0.001208216, 0, 0.001208216, 0.24999708, 0, 0, 0, 0.25, -5.991908, 1.4720756, -4.785888)
-pixel_size = 0.0125
-shaded = true
-
-[node name="poster5_type2" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=1301248795]
-transform = Transform3D(-1.0928213e-08, 2.9976022e-15, 0.25, 0.0020456035, 0.24999163, 8.941617e-11, -0.24999163, 0.0020456035, -1.0927847e-08, -12.7878065, 1.4753662, -1.8746128)
-pixel_size = 0.0125
-shaded = true
-
-[node name="poster5_type3" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=2133829673]
-transform = Transform3D(-0.0119709475, 9.795462e-05, -0.14989318, 0.0012303937, 0.15036544, 6.8678396e-11, 0.14988816, -0.0012264883, -0.011971349, -10.803814, 0.9798747, -0.38339275)
-pixel_size = 0.0125
-shaded = true
-
-[node name="poster3_type1" type="Sprite3D" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=1372115444]
-transform = Transform3D(0.24999481, -0.0016105773, 0, 0.0016105773, 0.24999481, 0, 0, 0, 0.25, -10.095466, 1.4840565, -12.98291)
-pixel_size = 0.0125
-shaded = true
 
 [node name="WallPieceLong2" parent="EmployeeAreaNavigationRegion3D/EmployeeArea" unique_id=1928730076 instance=ExtResource("8_qboto")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.446703, 0, 1.0000005)
@@ -4148,6 +4096,7 @@ mesh = SubResource("ArrayMesh_becmu")
 
 [node name="Customer Area archway" parent="." unique_id=1188952128 instance=ExtResource("165_rayvh")]
 transform = Transform3D(1.1721218, 0, 0, 0, 1.1721218, 0, 0, 0, 1.1721218, 8.991309, -0.043909132, -0.090357065)
+
 [node name="PosterDecoration_day0" type="Node3D" parent="." unique_id=158042842]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 0)
 
