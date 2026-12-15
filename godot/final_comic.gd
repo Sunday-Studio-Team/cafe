@@ -4,8 +4,11 @@ extends Node2D
 @export var comic_panel_2d_sprite_renderer: Sprite2D
 @export var next_panel_button: TextureButton
 @export var anim_player: AnimationPlayer
+@export var camera: Camera2D
 
 var current_panel_index: int = 0
+var shake_strength: float = 0.0
+var DECAY_RATE: float = 5.0
 
 
 # Called when the node enters the scene tree for the first time.
@@ -24,6 +27,10 @@ func _ready() -> void:
 		elif anim_player.assigned_animation == "Page 5":
 			anim_player.play()
 			await  anim_player.animation_finished
+			anim_player.play("Page 6")
+		elif anim_player.assigned_animation == "Page 6":
+			anim_player.play()
+			await anim_player.animation_finished
 			anim_player.play("Page 9")
 		elif anim_player.assigned_animation == "Page 9":
 			anim_player.play()
@@ -47,9 +54,21 @@ func _ready() -> void:
 	)
 	#_update_comic_panel_image()
 	
+func _process(delta) -> void:
+	shake_strength = lerp(shake_strength, 0.0, DECAY_RATE * delta)
+	camera.offset = get_random_offset()
+	
+func apply_shake() -> void:
+	shake_strength = 10
+	
 func pause() -> void:
 	anim_player.pause()
 
+func get_random_offset() -> Vector2:
+	return Vector2(
+		randf_range(-shake_strength, shake_strength),
+		randf_range(-shake_strength, shake_strength)
+	)
 
 func _exit_tree() -> void:
 	Global.in_ending_comic = false
