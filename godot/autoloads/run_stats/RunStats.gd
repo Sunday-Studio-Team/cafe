@@ -1,6 +1,5 @@
-## Everything recorded about one played day ("run").
-## Only raw facts are recorded during play; totals and averages are
-## derived in finalize() so they can never disagree with the raw numbers.
+## Everything recorded about one played day/run.
+## Only raw facts are recorded during play, calcs in finalize()
 class_name RunStats
 extends Resource
 
@@ -14,7 +13,7 @@ enum Outcome {
 	ABANDONED,   ## left mid-shift
 }
 
-## ## Minigame relevant stats tracked
+## ## Minigame relevant stats tracked -- which minigames count towards which stats
 const MINIGAME_CATEGORIES := {
 	"remake": ["Captcha"],
 	"fix": ["Arrows", "Colors"],
@@ -37,6 +36,14 @@ const MINIGAME_CATEGORIES := {
 @export var money_goal: float = 0.0
 @export var met_money_goal: bool = false
 @export var final_rating: float = 0.0
+
+@export_group("Summary")
+@export var outcome_name: String = ""
+@export var served_rate: float = 0.0
+@export var timeout_rate: float = 0.0
+@export var remake_rate: float = 0.0
+@export var help_desk_helped_rate: float = 0.0
+@export var sprint_share: float = 0.0
 
 @export_group("Help desk")
 @export var help_desk_customers_queued: int = 0
@@ -92,7 +99,7 @@ func minigame(minigame_name: String) -> MinigameRunStats:
 		minigames[minigame_name] = MinigameRunStats.new()
 	return minigames[minigame_name]
 	
-	## Computes every derived field. Call once, right before saving.
+## Computes every derived field
 func finalize() -> void:
 	machine_totals.clear()
 	_sum_int_fields(machines.values(), machine_totals)
@@ -113,6 +120,21 @@ func finalize() -> void:
 	emails_read_count = emails_read.size()
 
 
+	outcome_name = Outcome.keys()[outcome]
+	var queued: int = machine_totals.get("customers_queued", 0)
+	var served: int = machine_totals.get("customers_served", 0)
+	served_rate = _ratio(served, queued)
+	timeout_rate = _ratio(machine_totals.get("customers_timed_out", 0), queued)
+	remake_rate = _ratio(machine_totals.get("drinks_remade", 0), served)
+	help_desk_helped_rate = _ratio(help_desk_customers_helped, help_desk_customers_queued)
+	sprint_share = _ratio(seconds_sprinting, seconds_walking + seconds_sprinting)
+	money_earned = snappedf(money_earned, 0.01)
+	final_rating = snappedf(final_rating, 0.01)
+	seconds_walking = snappedf(seconds_walking, 0.1)
+	seconds_sprinting = snappedf(seconds_sprinting, 0.1)
+	for category: String in minigame_category_averages:
+		minigame_category_averages[category] = snappedf(minigame_category_averages[category], 0.01)
+
 static func _sum_int_fields(entries: Array, totals: Dictionary[String, int]) -> void:
 	for entry: Resource in entries:
 		for property in entry.get_property_list():
@@ -120,3 +142,9 @@ static func _sum_int_fields(entries: Array, totals: Dictionary[String, int]) -> 
 			if is_script_var and property.type == TYPE_INT:
 				var key: String = property.name
 				totals[key] = totals.get(key, 0) + entry.get(key)
+
+
+
+
+static func _ratio(part: float, whole: float) -> float:
+	return snappedf(part / whole, 0.01) if whole > 0.0 else 0.0

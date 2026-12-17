@@ -5,20 +5,20 @@ extends Node
 
 const RUN_HISTORY_DIR: String = "user://run_history"
 
-## It's pretty important that the result is never null, as a result
-## handlers need no guards. Between runs this holds a scratch
+## The result is never null, as a result handlers need no guards. 
+##Between runs this holds a scratch
 ## resource that is replaced on the next main_scene_ready and never saved.
 var _run: RunStats = RunStats.new()
 var _recording: bool = false
 var _shift_started: bool = false
-## Real seconds of unpaused play. Unaffected by Engine.time_scale, which the
-## barista guide lowers during the remake minigame.
+## Real seconds of unpaused play. Unaffected by Engine.time_scale, 
+## needed bc the barista guide lowers during the remake minigame.
 var _clock: float = 0.0
 var _open_minigame: String = ""
 var _open_minigame_started_at: float = 0.0
 var _tutorial_stage_started_at: Dictionary[String, float] = {}
-## Customer instance id -> name of the machine they queued at, so the
-## existing order_* signals (which only carry the customer) can be attributed.
+## Customer instance id -> name of the machine they queued at, 
+## so the existing order_* signals (which only carry the customer) can be attributed.
 var _customer_machine: Dictionary[int, String] = {}
 var _emails_read_at_start: int = 0
 
@@ -54,7 +54,7 @@ func _ready() -> void:
 	Events.camera_caught_player.connect(_on_camera_caught_player)
 	Events.camera_disabled.connect(_on_camera_disabled)
 
-	# Minigames: one stopwatch for all of them
+	# Minigames
 	Events.minigame_active.connect(_on_minigame_opened)
 	Events.minigame_end.connect(_on_minigame_finished)
 	Events.minigame_cancelled.connect(_on_minigame_abandoned)

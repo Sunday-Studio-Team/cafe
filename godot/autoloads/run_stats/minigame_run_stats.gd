@@ -9,11 +9,11 @@ extends Resource
 
 
 func record(seconds: float) -> void:
-	completion_times.append(seconds)
+	completion_times.append(snappedf(seconds, 0.01))
 
 
 func finalize() -> void:
-	average_time = average(completion_times)
+	average_time = snappedf(average(completion_times), 0.01)
 
 
 static func average(times: PackedFloat32Array) -> float:
