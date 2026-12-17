@@ -33,6 +33,7 @@ const REFILL_MINIGAME := "Refill"
 @export var accept_button: TextureButton
 @export var make_drink_button: TextureButton
 @export var refill_button: TextureButton
+@export var refill_button_empty: TextureButton
 @export var ordered_drink_name_label: Label
 @export var ingredients_bar: TextureProgressBar
 @export var ing_too_low_label: Label3D
@@ -182,6 +183,11 @@ func _ready() -> void:
 				await get_tree().create_timer(1, false).timeout
 				get_ingredients_prompt_refill_button_press.hide()
 	)
+	refill_button_empty.pressed.connect(
+		func():
+			if Global.holding_ingredients:
+				refill()
+	)
 	fix_machine_button.interacted.connect(_on_fix_machine_button_pressed)
 	fix_machine_button.requested_use_active_item.connect(_on_requested_use_active_item_fix_machine)
 	gui_3d.interactable.requested_use_active_item.connect(_on_requested_use_active_item_machine)
@@ -243,8 +249,6 @@ func _physics_process(delta: float) -> void:
 	if ingredients < Stats.current.ingredients_per_order:
 		ing_too_low_label.show()
 		get_ingredients_prompt.show()
-		if Global.holding_ingredients:
-			get_ingredients_prompt.hide()
 	else:
 		ing_too_low_label.hide()
 		get_ingredients_prompt.hide()

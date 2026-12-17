@@ -18,6 +18,7 @@ rim = 0.2
 rim_tint = 0.8
 clearcoat_roughness = 0.0
 billboard_mode = 2
+billboard_keep_scale = true
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_frhio"]
 viewport_path = NodePath("WaitingIndicator/SubViewport")
@@ -25,7 +26,91 @@ viewport_path = NodePath("WaitingIndicator/SubViewport")
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vn1tu"]
 radius = 0.4
 
-[node name="Customer" type="Node3D" unique_id=1802589934 node_paths=PackedStringArray("full_body_sprite", "waiting_indicator", "waiting_bar", "timer", "spawn_sound", "customer_dissatisfaction_vfx") groups=["customer"]]
+[sub_resource type="Animation" id="Animation_0rcyg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_frhio"]
+resource_name = "shocked"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:scale")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.25, 0.5833333, 0.8333333, 1),
+"transitions": PackedFloat32Array(0.2588163, 0.32987702, 1, 1.9318726, 0.16493855, 0.34150997),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.15, 0.75, 1), Vector3(1, 1.1, 1), Vector3(1, 1.1, 1), Vector3(1.2, 0.7, 1), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:position:y")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.25, 0.41666666, 0.75),
+"transitions": PackedFloat32Array(1, 0.3789293, 1, 1.7411014, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.25, 0.25, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D:rotation")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.083333336, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333, 0.75),
+"transitions": PackedFloat32Array(1, 2.0705304, 0.42044824, 0.42044824, 0.42044824, 0.42044824, 0.42044824),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, -0.08726646), Vector3(0, 0, 0.08726646), Vector3(0, 0, -0.08726646), Vector3(0, 0, 0.08726646), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_551dw"]
+_data = {
+&"RESET": SubResource("Animation_0rcyg"),
+&"shocked": SubResource("Animation_frhio")
+}
+
+[node name="Customer" type="Node3D" unique_id=1802589934 node_paths=PackedStringArray("full_body_sprite", "waiting_indicator", "waiting_bar", "timer", "spawn_sound", "customer_dissatisfaction_vfx", "animation_player") groups=["customer"]]
 script = ExtResource("1_7tiyv")
 full_body_sprite = NodePath("Sprite3D")
 waiting_indicator = NodePath("WaitingIndicator")
@@ -35,6 +120,7 @@ spawn_sound = NodePath("SpawnSound")
 sprites_folder = "res://sprites/customers"
 typing_minigame_portraits_folder = "res://sprites/customers/typing_minigame_portraits"
 customer_dissatisfaction_vfx = NodePath("CustomerDissatisfactionVFX")
+animation_player = NodePath("AnimationPlayer")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1992884224]
 material_override = SubResource("StandardMaterial3D_evg2n")
@@ -92,3 +178,6 @@ no_depth_test = true
 sprite_frames = ExtResource("7_0rcyg")
 frame = 24
 frame_progress = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1152368280]
+libraries/ = SubResource("AnimationLibrary_551dw")

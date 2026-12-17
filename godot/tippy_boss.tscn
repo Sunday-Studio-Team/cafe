@@ -100,7 +100,7 @@ vertical_alignment = 1
 [node name="Model" parent="." unique_id=976610498 instance=ExtResource("3_un3jd")]
 transform = Transform3D(-2.4041263e-08, 0, 0.55, 0, 0.55, 0, -0.55, 0, -2.4041263e-08, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Model/TippyMaster" parent_id_path=PackedInt32Array(976610498, 1678543004) index="0" unique_id=913784206]
+[node name="Skeleton3D" parent="Model/TippyMaster" parent_id_path=PackedInt32Array(976610498, 415650371) index="0" unique_id=1023844117]
 bones/0/position = Vector3(-0.026554594, 0.97975427, -0.7149428)
 bones/0/rotation = Quaternion(-0.7043316, 0.7097939, 0.009592567, 0.0041939877)
 bones/1/position = Vector3(-0.036646616, 0.9192413, 0.7072074)
@@ -189,23 +189,5 @@ bones/55/position = Vector3(-0.034408942, 0.40221462, 0.1912744)
 bones/55/rotation = Quaternion(0.71330166, -0.70031625, -0.018779017, -0.020134991)
 bones/56/position = Vector3(-0.033621065, 0.40221456, -0.1810416)
 bones/56/rotation = Quaternion(0.7135438, -0.69939727, 0.0026267606, -0.04113381)
-
-[node name="Foot_L" parent="Model/TippyMaster/Skeleton3D" index="0" unique_id=1552837470]
-transform = Transform3D(0.02167383, -0.997885, 0.061286025, -0.9983171, -0.018303702, 0.055026706, -0.053788535, -0.062375527, -0.9966022, 3.4458917e-08, 0.0330702, -0.18104155)
-
-[node name="Foot_Controller_R" parent="Model/TippyMaster/Skeleton3D" index="1" unique_id=1524605715]
-transform = Transform3D(0.011957171, -0.99598247, -0.08874651, -0.9985256, -0.01659218, 0.05167487, -0.05293974, 0.08799784, -0.9947129, -0.001167438, 0.033034764, 0.19147299)
-
-[node name="faceBase" parent="Model/TippyMaster/Skeleton3D" index="2" unique_id=868701801]
-transform = Transform3D(-0.040281907, -0.99918896, 0.00096082885, -0.99900246, 0.0402557, -0.019328821, 0.019274445, -0.0017384724, -0.99981284, -0.16064686, 1.2309151, 0.0045099985)
-
-[node name="money_003" parent="Model/TippyMaster/Skeleton3D" index="3" unique_id=1499604857]
-transform = Transform3D(0.8170364, 0.530168, -0.2266563, -0.56457394, 0.655791, -0.5011914, -0.11707637, 0.5374561, 0.8351245, 0.060269307, 2.3041806, 0.16800389)
-
-[node name="cuphead" parent="Model/TippyMaster/Skeleton3D" index="4" unique_id=1055722500]
-transform = Transform3D(0.99994934, -0.010062804, -1.7863519e-07, 0.010062804, 0.9999493, 2.7493847e-05, -9.803902e-08, -2.7494249e-05, 1.0000001, -0.0005984175, 1.3483608, -0.00019979173)
-
-[node name="Hip_Controller" parent="Model/TippyMaster/Skeleton3D" index="5" unique_id=203464427]
-transform = Transform3D(0.9999999, -0.00045963508, 2.43287e-07, 0.00045963508, 0.9999999, 1.7169624e-08, -2.4329483e-07, -1.7057799e-08, 1, 3.5710582e-05, 0.75340754, -0.00019978166)
 
 [editable path="Model"]

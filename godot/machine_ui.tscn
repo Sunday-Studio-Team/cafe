@@ -751,37 +751,58 @@ texture = ExtResource("33_il7ix")
 expand_mode = 5
 stretch_mode = 5
 
+[node name="ButtonContainerRefillPrompt" type="MarginContainer" parent="GetIngredientsPrompt" unique_id=807483555]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -45)
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="RefillButtonPrompt" type="TextureButton" parent="GetIngredientsPrompt/ButtonContainerRefillPrompt" unique_id=1290508541]
+layout_mode = 2
+size_flags_horizontal = 6
+offset_transform_visual_only = false
+theme = SubResource("Theme_ywufb")
+texture_normal = ExtResource("16_10yj4")
+texture_pressed = ExtResource("31_wb2t4")
+texture_hover = ExtResource("32_il7ix")
+texture_disabled = ExtResource("31_wb2t4")
+
 [node name="GetIngredientsPromptRefillButtonPress" type="MarginContainer" parent="." unique_id=2095156513]
 visible = false
 layout_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="GetIngredientsPromptRefillButtonPress" unique_id=830588669]
+visible = false
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(1.5, 1.5)
 color = Color(0, 0, 0, 0.5568628)
 
 [node name="Label" type="TextureRect" parent="GetIngredientsPromptRefillButtonPress" unique_id=1029707579]
+visible = false
 layout_mode = 2
 texture = ExtResource("33_il7ix")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="GetIngredientsPromptRefillButtonPress" type="MarginContainer" parent="." unique_id=2095156513]
-visible = false
-layout_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="GetIngredientsPromptRefillButtonPress" unique_id=830588669]
+[node name="ColorRect2" type="ColorRect" parent="GetIngredientsPromptRefillButtonPress" unique_id=254799228]
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(1.5, 1.5)
 color = Color(0, 0, 0, 0.5568628)
 
-[node name="Label" type="TextureRect" parent="GetIngredientsPromptRefillButtonPress" unique_id=1029707579]
+[node name="Label2" type="TextureRect" parent="GetIngredientsPromptRefillButtonPress" unique_id=1547536884]
 layout_mode = 2
 texture = ExtResource("33_il7ix")
 expand_mode = 5
 stretch_mode = 5
+
+[node name="GetIngredientsPromptRefillButtonPress2" type="MarginContainer" parent="." unique_id=1553964693]
+visible = false
+layout_mode = 2
 
 [node name="BlueScreen" type="TextureRect" parent="." unique_id=2105802720]
 visible = false
