@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode unshaded;
 
 uniform vec3 full_color : source_color;
 uniform vec3 empty_color : source_color;
@@ -7,9 +8,9 @@ uniform float progress : hint_range(0.0, 1.0);
 
 void fragment() {
 	// Called for every pixel the material is visible on.
-    vec2 centered = UV - 0.5;
+	vec2 centered = UV - 0.5;
 	if (length(centered) > radius) {
-	        discard;
+			discard;
 	}
 	
 	float angle = fract(atan(centered.x, -centered.y) / TAU);
