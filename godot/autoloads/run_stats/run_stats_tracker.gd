@@ -1,16 +1,16 @@
 ## Autoload (registered as "RunStatsTracker").
 ## Listens to gameplay events on the Events bus and records them into a
-## RunStats resource, saved to user://run_history/run_###.tres when the run ends.
+## RunStats resource: Each run is saved as a JSON file in user://run_history/,
+## and each shift also adds a row to runs_v#.csv there.
 extends Node
 
 const RUN_HISTORY_DIR: String = "user://run_history"
 
-## The result is never null, as a result handlers need no guards. 
-##Between runs this holds a scratch
 ## resource that is replaced on the next main_scene_ready and never saved.
 var _run: RunStats = RunStats.new()
 var _recording: bool = false
 var _shift_started: bool = false
+var _shift_started_at: float = 0.0
 ## Real seconds of unpaused play. Unaffected by Engine.time_scale, 
 ## needed bc the barista guide lowers during the remake minigame.
 var _clock: float = 0.0
@@ -100,7 +100,7 @@ func _begin_run() -> void:
 	_run = RunStats.new()
 	_run.day = Global.day
 	_run.was_tutorial = Global.playing_tutorial
-	_run.started_at = Time.get_datetime_string_from_system()
+	_run.started_at = Time.get_datetime_string_from_system(false, true)
 	_emails_read_at_start = Global.read_emails.size()
 	_customer_machine.clear()
 	_tutorial_stage_started_at.clear()
@@ -111,6 +111,7 @@ func _begin_run() -> void:
 
 func _on_shift_started() -> void:
 	_shift_started = true
+	_shift_started_at = _clock
 	# Snapshot here rather than at scene load: the loadout can change in the break room.
 	var item_ids := PackedStringArray()
 	for item: Item in Global.owned_items:
@@ -140,7 +141,8 @@ func _end_run(outcome: RunStats.Outcome) -> void:
 		_on_minigame_abandoned()
 
 	_run.outcome = outcome
-	_run.ended_at = Time.get_datetime_string_from_system()
+	_run.ended_at = Time.get_datetime_string_from_system(false, true)
+	_run.shift_seconds = _clock - _shift_started_at if _shift_started else 0.0
 	_run.money_earned = Global.daily_cafe_money
 	_run.money_goal = Stats.current.daily_profit_goals_each_day.get(Global.day, 0.0)
 	_run.met_money_goal = _run.money_earned >= _run.money_goal
@@ -160,23 +162,38 @@ func _save(run: RunStats) -> void:
 	if dir_error != OK:
 		push_error("RunStatsTracker: could not create %s (error %d)" % [RUN_HISTORY_DIR, dir_error])
 		return
-
-	run.run_number = _next_run_number()
-	var path: String = RUN_HISTORY_DIR.path_join("run_%03d.tres" % run.run_number)
-	var save_error: Error = ResourceSaver.save(run, path)
-	if save_error != OK:
-		push_error("RunStatsTracker: could not save %s (error %d)" % [path, save_error])
-	else:
-		print("RunStatsTracker: saved %s" % path)
+	_write_json(run)
+	if run.outcome != RunStats.Outcome.TUTORIAL:
+		_append_csv_row(run)
 
 
-## Highest existing run number + 1, so deleting old files never causes overwrites.
-func _next_run_number() -> int:
-	var highest: int = 0
-	for file_name: String in DirAccess.get_files_at(RUN_HISTORY_DIR):
-		if file_name.begins_with("run_") and file_name.ends_with(".tres"):
-			highest = maxi(highest, file_name.trim_prefix("run_").trim_suffix(".tres").to_int())
-	return highest + 1
+## Named like 2026-12-05_19-51-54_day4_tutorial.json: sorts by date and says what it is when shared.
+## Happy to change this to something else, but I thought I'd get pedantic
+func _write_json(run: RunStats) -> void:
+	var file_name: String = "%s_day%d_%s.json" % [
+		run.started_at.replace(":", "-").replace(" ", "_"), run.day, run.outcome_name()]
+	var path: String = RUN_HISTORY_DIR.path_join(file_name)
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("RunStatsTracker: could not write %s (%s)" % [path, error_string(FileAccess.get_open_error())])
+		return
+	file.store_string(JSON.stringify(run.to_dict(), "\t", false))
+	print("RunStatsTracker: saved %s" % path)
+
+
+## One row per shift. A new schema version starts a new file, so a file's rows should (god I hope) always match its header.
+func _append_csv_row(run: RunStats) -> void:
+	var path: String = RUN_HISTORY_DIR.path_join("runs_v%d.csv" % RunStats.SCHEMA_VERSION)
+	var is_new_file: bool = not FileAccess.file_exists(path)
+	var file := FileAccess.open(path, FileAccess.WRITE if is_new_file else FileAccess.READ_WRITE)
+	if file == null:
+		push_error("RunStatsTracker: could not write %s (%s)" % [path, error_string(FileAccess.get_open_error())])
+		return
+	var row: Dictionary = run.to_csv_row()
+	file.seek_end()
+	if is_new_file:
+		file.store_csv_line(PackedStringArray(row.keys()))
+	file.store_csv_line(PackedStringArray(row.values().map(func(value): return str(value))))
 	
 	
 # --- Machines ---
