@@ -7,8 +7,9 @@ const INSTAGRAM_URL := "https://www.instagram.com/sundaystudiosgames/"
 @export var _buttons_parent_node: Control
 @export var _new_game_button: TextureButton
 @export var _continue_button: TextureButton
-@export var _quit_button: TextureButton
 @export var _options_button: TextureButton
+@export var _credits_button: TextureButton
+@export var _quit_button: TextureButton
 @export var _options_menu_packed_scene: PackedScene
 @export var _discord_button: Button
 @export var _instagram_button: Button
@@ -32,6 +33,11 @@ func _ready() -> void:
 			Events.scene_switch_requested.emit(SceneSwitcher.GameScene.LEVEL_SELECT)
 	)
 	_options_button.pressed.connect(_on_options_button_pressed)
+	_credits_button.pressed.connect(
+		func():
+			Global.in_main_menu = false
+			Events.scene_switch_requested.emit(SceneSwitcher.GameScene.CREDITS)
+	)
 	_quit_button.pressed.connect(
 		func():
 			Events.quit_game_requested.emit(),
