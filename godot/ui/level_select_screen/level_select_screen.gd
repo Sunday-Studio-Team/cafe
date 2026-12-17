@@ -80,6 +80,9 @@ func _on_play_button_pressed() -> void:
 	press_play_sound.play()
 	_camera_animation_player.play(_camera_animation_name_zoom_in)
 	await _camera_animation_player.animation_finished
+	
+	# Hold on the zoomed-in splash for a bit!
+	await get_tree().create_timer(1.5).timeout
 
 	Global.in_level_select_menu = false
 	Global.day = _day
