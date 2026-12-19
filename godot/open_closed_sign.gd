@@ -10,8 +10,7 @@ func _ready() -> void:
 	interactable.interacted.connect(_on_sign_flipped)
 	Events.finished_movement_tutorial.connect(_finished_movement_tutorial)
 	
-	interactable.visible = SaveDataManager.save_data.is_finished_movement_tutorial
-	notice_particles.emitting = interactable.visible
+	notice_particles.emitting = SaveDataManager.save_data.is_finished_movement_tutorial
 	
 
 func set_enabled(enabled: bool) -> void:
@@ -19,7 +18,7 @@ func set_enabled(enabled: bool) -> void:
 
 
 func _on_sign_flipped() -> void:
-	if not interactable.visible: 
+	if not notice_particles.emitting: 
 		return
 	
 	Events.flipped_open_sign.emit()
