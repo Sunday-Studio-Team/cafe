@@ -23,9 +23,11 @@ expand_margin_top = 24.0
 expand_margin_right = 24.0
 expand_margin_bottom = 24.0
 
-[node name="BasicControlsPrompt" type="CanvasLayer" unique_id=1663647158 node_paths=PackedStringArray("control_root")]
+[node name="BasicControlsPrompt" type="CanvasLayer" unique_id=1663647158 node_paths=PackedStringArray("control_root", "move_prompt", "sprint_prompt")]
 script = ExtResource("1_vskvq")
 control_root = NodePath("MarginContainer")
+move_prompt = NodePath("MarginContainer/PanelContainer/VBoxContainer/MovePrompt")
+sprint_prompt = NodePath("MarginContainer/PanelContainer/VBoxContainer/SprintPrompt")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1136523773]
 anchors_preset = 15
@@ -40,40 +42,47 @@ mouse_behavior_recursive = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vn1tu")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" unique_id=925978817]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
 
 [node name="MovePrompt" type="HBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1027935466]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 0
 alignment = 1
 
 [node name="W" type="TextureRect" parent="MarginContainer/PanelContainer/VBoxContainer/MovePrompt" unique_id=1094279786]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("2_5dv4o")
 expand_mode = 2
 stretch_mode = 5
 
 [node name="A" type="TextureRect" parent="MarginContainer/PanelContainer/VBoxContainer/MovePrompt" unique_id=478903390]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("3_ix0fd")
 expand_mode = 2
 stretch_mode = 5
 
 [node name="S" type="TextureRect" parent="MarginContainer/PanelContainer/VBoxContainer/MovePrompt" unique_id=1457987314]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("4_k7ieq")
 expand_mode = 2
 stretch_mode = 5
 
 [node name="D" type="TextureRect" parent="MarginContainer/PanelContainer/VBoxContainer/MovePrompt" unique_id=1827906935]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("5_k3mpt")
 expand_mode = 2
 stretch_mode = 5
@@ -86,11 +95,13 @@ text = "MOVE"
 
 [node name="SprintPrompt" type="HBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1740926709]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 0
 alignment = 1
 
 [node name="Shift" type="TextureRect" parent="MarginContainer/PanelContainer/VBoxContainer/SprintPrompt" unique_id=512943260]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("6_0yfva")
 expand_mode = 3
 stretch_mode = 5
@@ -100,3 +111,5 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("6_5dv4o")
 theme_override_font_sizes/font_size = 64
 text = "SPRINT"
+
+[node name="Timer" type="Timer" parent="." unique_id=832905023]
