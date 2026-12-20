@@ -1,0 +1,259 @@
+[gd_scene format=3 uid="uid://bmkx28uhbmkha"]
+
+[ext_resource type="Texture2D" uid="uid://8asjs5hsblmy" path="res://sprites/endshift_ui/second_part/rating_phone.png" id="1_i506r"]
+[ext_resource type="FontFile" uid="uid://ci61xd65omflw" path="res://fonts/action_man/Action_Man.ttf" id="2_s8fm1"]
+[ext_resource type="Texture2D" uid="uid://bokqxjmqqvj8x" path="res://sprites/endshift_ui/second_part/stars_greyed.png" id="3_36gtm"]
+[ext_resource type="Texture2D" uid="uid://2rm8v77lejbi" path="res://sprites/endshift_ui/second_part/stars_fill.png" id="4_kmh0a"]
+[ext_resource type="Texture2D" uid="uid://cy3s03ha65huu" path="res://sprites/endshift_ui/second_part/rating_reward.png" id="5_8ulh5"]
+[ext_resource type="Texture2D" uid="uid://ddb2lvi5auue4" path="res://sprites/items/scrubber.png" id="6_bpcqv"]
+[ext_resource type="Texture2D" uid="uid://7hdw8mrd46ud" path="res://sprites/endshift_ui/second_part/rating_rewardlocked.png" id="7_yefo6"]
+[ext_resource type="Texture2D" uid="uid://boomq8jce46kw" path="res://sprites/endshift_ui/second_part/rating_lock.png" id="8_odk5h"]
+[ext_resource type="Texture2D" uid="uid://dbxgwm0dd437s" path="res://sprites/endshift_ui/second_part/star.png" id="9_tw3pd"]
+[ext_resource type="Texture2D" uid="uid://0yrx4wxp4vex" path="res://sprites/endshift_ui/second_part/rating_phonecat.png" id="10_o7xic"]
+[ext_resource type="Script" uid="uid://ctfgneyfpaifs" path="res://scenes/testingscenes/rating phone/rating_phonecat.gd" id="11_16cbr"]
+[ext_resource type="Texture2D" uid="uid://dk2mgca6q6oe8" path="res://sprites/endshift_ui/second_part/sato_handL.png" id="12_y2qh4"]
+[ext_resource type="Texture2D" uid="uid://dp3wm37kwvm1q" path="res://sprites/endshift_ui/second_part/sato_handR.png" id="13_qtk2n"]
+[ext_resource type="Texture2D" uid="uid://c3yhicdlivlkj" path="res://sprites/endshift_ui/second_part/rating_sato.png" id="14_o6u61"]
+
+[node name="RatingPhoneTester" type="Node2D" unique_id=1802604606]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=117566947]
+
+[node name="SecondPartContainer" type="Control" parent="CanvasLayer" unique_id=1077283829]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PhoneContainer" type="Control" parent="CanvasLayer/SecondPartContainer" unique_id=1834659665]
+anchors_preset = 0
+offset_left = 428.99997
+offset_top = -192.0
+offset_right = 469.0
+offset_bottom = -152.0
+rotation = 0.21204309
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1200)
+offset_transform_visual_only = false
+mouse_behavior_recursive = 2
+
+[node name="RatingPhone" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer" unique_id=1584244319]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 372.64203
+offset_top = -1138.8163
+offset_right = 1025.6421
+offset_bottom = -58.816284
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_i506r")
+
+[node name="DayLabel" type="RichTextLabel" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone" unique_id=1613459983]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 345.5
+offset_top = 347.0
+offset_right = -68.5
+offset_bottom = 377.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_s8fm1")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[right]Monday"
+fit_content = true
+scroll_active = false
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone" unique_id=327568102]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 366
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 160
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer" unique_id=1928323277]
+layout_mode = 2
+
+[node name="StarBar" type="TextureProgressBar" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer" unique_id=1044767377]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture_under = ExtResource("3_36gtm")
+texture_progress = ExtResource("4_kmh0a")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer" unique_id=1705356894]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 80
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer" unique_id=995638259]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1872961834]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 24
+
+[node name="RatingReward" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=279718686]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_8ulh5")
+stretch_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/RatingReward" unique_id=374003798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="GuaranteedItemRarityColorRect" type="ColorRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/RatingReward/MarginContainer" unique_id=2068743295]
+layout_mode = 2
+
+[node name="GuaranteedItem" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/RatingReward/MarginContainer" unique_id=278985843]
+layout_mode = 2
+texture = ExtResource("6_bpcqv")
+expand_mode = 2
+
+[node name="CondDef" type="RichTextLabel" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1222237503]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_s8fm1")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[center]clear day nUM"
+fit_content = true
+scroll_active = false
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=188622492]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 24
+
+[node name="RatingLocked" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=981100531]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("7_yefo6")
+stretch_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/RatingLocked" unique_id=532855391]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="BonusItemRarityColorRect" type="ColorRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/RatingLocked/MarginContainer" unique_id=375900470]
+layout_mode = 2
+
+[node name="BonusItem" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/RatingLocked/MarginContainer" unique_id=945273874]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+texture = ExtResource("6_bpcqv")
+expand_mode = 2
+
+[node name="Lock" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/RatingLocked/MarginContainer" unique_id=1570970831]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_odk5h")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=922013989]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="CondBonus" type="RichTextLabel" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=164601858]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_s8fm1")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[right]get NUM"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Star" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1271280569]
+layout_mode = 2
+size_flags_horizontal = 6
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -4)
+offset_transform_visual_only = false
+texture = ExtResource("9_tw3pd")
+stretch_mode = 2
+
+[node name="RatingPhonecat" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer/RatingPhone" unique_id=27461707]
+layout_mode = 0
+offset_left = 591.07745
+offset_top = 167.01901
+offset_right = 841.07745
+offset_bottom = 423.019
+pivot_offset = Vector2(45.20764, 6.7938995)
+offset_transform_enabled = true
+texture = ExtResource("10_o7xic")
+stretch_mode = 2
+script = ExtResource("11_16cbr")
+
+[node name="SatoHandL" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer" unique_id=895669261]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 394.0
+offset_right = 696.0
+offset_bottom = 1337.0
+rotation = -0.17075253
+texture = ExtResource("12_y2qh4")
+
+[node name="SatoHandR" type="TextureRect" parent="CanvasLayer/SecondPartContainer/PhoneContainer" unique_id=1257319845]
+layout_mode = 0
+offset_left = 1139.0
+offset_top = 445.0
+offset_right = 1807.0
+offset_bottom = 1228.0
+rotation = -0.17075253
+texture = ExtResource("13_qtk2n")
+
+[node name="RatingSato" type="TextureRect" parent="CanvasLayer/SecondPartContainer" unique_id=1010143715]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -870.0
+offset_top = -534.0
+offset_right = -303.99994
+offset_bottom = 534.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_o6u61")
