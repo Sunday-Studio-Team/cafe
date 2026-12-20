@@ -16,7 +16,9 @@ func _ready() -> void:
 	accept_rect.modulate.a = 0
 	control_root.modulate.a = 0
 	create_tween().tween_property(control_root, ^"modulate:a", 1.0, 0.5)
-	print("SaveDataManager.save_data.is_finished_movement_tutorial = ", SaveDataManager.save_data.is_finished_movement_tutorial)
+	
+	SaveDataManager.save_data.is_finished_movement_tutorial = false
+	#print("SaveDataManager.save_data.is_finished_movement_tutorial = ", SaveDataManager.save_data.is_finished_movement_tutorial)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -45,9 +47,9 @@ func _physics_process(_delta: float) -> void:
 			if Input.is_action_pressed(&"sprint"):
 				await fade_canvas(accept_rect, 1.0, 0.25)
 				
-				await fade_canvas(control_root, 0.0)
 				current_state = State.END
 		State.END:
+			await fade_canvas(control_root, 0.0)
 			Events.finished_movement_tutorial.emit()
 			
 			queue_free()
