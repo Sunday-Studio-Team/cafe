@@ -8,6 +8,7 @@ extends CanvasLayer
 enum State {START, MOVE, SPRINT, END}
 
 var current_state : State = State.START
+var tween: Tween = null
 
 func _ready() -> void:
 	move_prompt.visible = true
@@ -15,9 +16,10 @@ func _ready() -> void:
 	
 	accept_rect.modulate.a = 0
 	control_root.modulate.a = 0
-	create_tween().tween_property(control_root, ^"modulate:a", 1.0, 0.5)
 	
-	SaveDataManager.save_data.is_finished_movement_tutorial = false
+	fade_canvas(control_root, 1.0, 0.5)
+	
+
 	#print("SaveDataManager.save_data.is_finished_movement_tutorial = ", SaveDataManager.save_data.is_finished_movement_tutorial)
 
 
@@ -28,7 +30,10 @@ func _physics_process(_delta: float) -> void:
 		return
 	else:
 		visible = true
-
+	
+	if tween.is_running():
+		return
+	
 	match current_state:
 		State.START:
 			await fade_canvas(control_root, 1.0)
@@ -39,12 +44,12 @@ func _physics_process(_delta: float) -> void:
 				
 				await fade_canvas(control_root, 0.0)
 				accept_rect.modulate.a = 0
-				await get_tree().create_timer(0.5, false).timeout
 				sprint_prompt.visible = true
+				
 				await fade_canvas(control_root, 1.0)
 				current_state = State.SPRINT
 		State.SPRINT:
-			if Input.is_action_pressed(&"sprint"):
+			if Global.player.velocity.length() > 0.2 and Input.is_action_pressed(&"sprint"):
 				await fade_canvas(accept_rect, 1.0, 0.25)
 				
 				current_state = State.END
@@ -55,6 +60,9 @@ func _physics_process(_delta: float) -> void:
 			queue_free()
 
 func fade_canvas(canvas_node: CanvasItem, alpha: float = 0.0, time: float = 1.0) -> void:
-	var t: Tween = create_tween()
-	t.tween_property(canvas_node, ^"modulate:a", alpha, time)
-	await t.finished
+	if tween:
+		tween.kill()
+	
+	tween = create_tween()
+	tween.tween_property(canvas_node, ^"modulate:a", alpha, time)
+	await tween.finished

@@ -6,15 +6,17 @@ extends Node3D
 @export var shift_start_triggered_sound: AudioStreamPlayer3D
 @export var notice_particles: GPUParticles3D
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	interactable.interacted.connect(_on_sign_flipped)
 	Events.finished_movement_tutorial.connect(_finished_movement_tutorial)
 	
+	#print(name, " SaveDataManager.save_data.is_finished_movement_tutorial = ", SaveDataManager.save_data.is_finished_movement_tutorial)
 	notice_particles.emitting = SaveDataManager.save_data.is_finished_movement_tutorial
-	
 
 func set_enabled(enabled: bool) -> void:
 	interactable.visible = enabled
+	notice_particles.emitting = SaveDataManager.save_data.is_finished_movement_tutorial
+	#print(name, " SaveDataManager.save_data.is_finished_movement_tutorial = ", SaveDataManager.save_data.is_finished_movement_tutorial)
 
 
 func _on_sign_flipped() -> void:
