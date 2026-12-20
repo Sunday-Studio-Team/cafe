@@ -2672,8 +2672,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.225, -0.09, 7.026)
 [node name="CafeEnvironment" parent="." unique_id=672806017 instance=ExtResource("44_h6isl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0091028, -0.1386095, 3.9566064)
 
+[node name="OmniLight3D4" parent="CafeEnvironment/Lights" parent_id_path=PackedInt32Array(672806017, 213268664) index="2" unique_id=1808637393]
+light_energy = 0.5
+
+[node name="OmniLight3D5" parent="CafeEnvironment/Lights" parent_id_path=PackedInt32Array(672806017, 213268664) index="3" unique_id=1499016451]
+light_energy = 0.5
+
+[node name="OmniLight3D2" parent="CafeEnvironment/Lights" parent_id_path=PackedInt32Array(672806017, 213268664) index="4" unique_id=1038520584]
+light_energy = 0.5
+
 [node name="PathFollow3D" parent="CafeEnvironment/ExteriorStreet/CarSpawner" parent_id_path=PackedInt32Array(672806017, 1294804828) index="0" unique_id=1082367862]
-transform = Transform3D(0.0005700905, -0.00016215755, -0.999923, 1.0259769e-07, 1, -0.00016214506, 0.999923, -1.01539825e-08, 0.0005700905, -4.11582, -1.4201379, 0.23234849)
+transform = Transform3D(0.00057009043, -0.00016215755, -0.9999229, 1.02597674e-07, 1, -0.00016214505, 0.9999229, -1.01539825e-08, 0.00057009043, -4.11582, -1.4201379, 0.23234849)
 
 [node name="OpenCloseSign" parent="." unique_id=1966668690 instance=ExtResource("227_kmrid")]
 transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, 2.1, 1.0067635, -3.6999998)
