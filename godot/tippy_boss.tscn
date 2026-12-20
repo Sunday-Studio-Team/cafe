@@ -9,6 +9,10 @@ size = Vector3(12, 1, 8)
 [sub_resource type="ViewportTexture" id="ViewportTexture_vn1tu"]
 viewport_path = NodePath("StaminaBar/SubViewport")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_fvcbq"]
+margin = 3.0
+size = Vector3(4, 6.512, 4)
+
 [node name="TippyBoss" type="CharacterBody3D" unique_id=1434069880 node_paths=PackedStringArray("customer_area", "jumpscare_fade_rect", "nav_agent", "tired_indicator", "tired_timer", "sleep_timer", "stun_timer", "stamina_progress_bar", "animation_player")]
 script = ExtResource("1_fvcbq")
 customer_area = NodePath("CustomerArea")
@@ -100,7 +104,7 @@ vertical_alignment = 1
 [node name="Model" parent="." unique_id=976610498 instance=ExtResource("3_un3jd")]
 transform = Transform3D(-2.4041263e-08, 0, 0.55, 0, 0.55, 0, -0.55, 0, -2.4041263e-08, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Model/TippyMaster" parent_id_path=PackedInt32Array(976610498, 415650371) index="0" unique_id=1023844117]
+[node name="Skeleton3D" parent="Model/TippyMaster" parent_id_path=PackedInt32Array(976610498, 1388172944) index="0" unique_id=323461604]
 bones/0/position = Vector3(-0.026554594, 0.97975427, -0.7149428)
 bones/0/rotation = Quaternion(-0.7043316, 0.7097939, 0.009592567, 0.0041939877)
 bones/1/position = Vector3(-0.036646616, 0.9192413, 0.7072074)
@@ -189,5 +193,11 @@ bones/55/position = Vector3(-0.034408942, 0.40221462, 0.1912744)
 bones/55/rotation = Quaternion(0.71330166, -0.70031625, -0.018779017, -0.020134991)
 bones/56/position = Vector3(-0.033621065, 0.40221456, -0.1810416)
 bones/56/rotation = Quaternion(0.7135438, -0.69939727, 0.0026267606, -0.04113381)
+
+[node name="TippyRunningDetectingLights" type="Area3D" parent="." unique_id=110333653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.101263, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TippyRunningDetectingLights" unique_id=1699828445]
+shape = SubResource("BoxShape3D_fvcbq")
 
 [editable path="Model"]

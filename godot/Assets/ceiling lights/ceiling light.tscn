@@ -20,10 +20,14 @@ height = 64
 noise = SubResource("FastNoiseLite_262c5")
 color_ramp = SubResource("Gradient_64i6v")
 
-[node name="ceiling light" unique_id=2125586524 node_paths=PackedStringArray("area_light", "spot_light", "light_surface_meshes", "flicker_timer") instance=ExtResource("1_f51q5")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_64i6v"]
+size = Vector3(2, 0.176, 1)
+
+[node name="ceiling light" unique_id=2125586524 node_paths=PackedStringArray("area_light", "spot_light", "omni_light", "light_surface_meshes", "flicker_timer") instance=ExtResource("1_f51q5")]
 script = ExtResource("2_02gaa")
 area_light = NodePath("AreaLight3D")
 spot_light = NodePath("SpotLight3D")
+omni_light = NodePath("OmniLight3D")
 shared_light_surface_material = ExtResource("4_64i6v")
 noise_texture = SubResource("NoiseTexture2D_64i6v")
 light_surface_meshes = [NodePath("Ceiling Lamp2/Light"), NodePath("Ceiling Lamp2/Light_001")]
@@ -32,13 +36,13 @@ flicker_timer = NodePath("FlickerTimer")
 [node name="Ceiling Lamp2" parent="." index="0" unique_id=1115879587 instance=ExtResource("2_gpieq")]
 transform = Transform3D(0.9999996, 0, 0, 0, 0.9999996, 0, 0, 0, 0.9999996, 0.0032960027, -0.42652225, -1.4951688)
 
-[node name="Light" parent="Ceiling Lamp2" index="1" unique_id=652626068]
+[node name="Light" parent="Ceiling Lamp2" index="1" unique_id=927432517]
 surface_material_override/0 = ExtResource("4_64i6v")
 
-[node name="Light_001" parent="Ceiling Lamp2" index="2" unique_id=1830311604]
+[node name="Light_001" parent="Ceiling Lamp2" index="2" unique_id=1553293116]
 surface_material_override/0 = ExtResource("4_64i6v")
 
-[node name="Sketchfab_model" parent="." index="1" unique_id=1787920508]
+[node name="Sketchfab_model" parent="." index="1" unique_id=1129795809]
 visible = false
 
 [node name="HumSound" type="AudioStreamPlayer3D" parent="." index="2" unique_id=443624158]
@@ -66,7 +70,23 @@ light_volumetric_fog_energy = 2.5
 shadow_enabled = true
 spot_angle = 85.0
 
-[node name="FlickerTimer" type="Timer" parent="." index="5" unique_id=1541118718]
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="5" unique_id=2005390329]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.6115296, 0)
+layers = 9
+light_color = Color(0.53333336, 0.7490196, 0.6745098, 1)
+light_energy = 0.3
+omni_range = 16.497
+
+[node name="FlickerTimer" type="Timer" parent="." index="6" unique_id=1541118718]
 wait_time = 10.0
+
+[node name="LightsDetectingTippy" type="Area3D" parent="." index="7" unique_id=1490914401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2618256, -0.07023871)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightsDetectingTippy" index="0" unique_id=781573794]
+shape = SubResource("BoxShape3D_64i6v")
+
+[connection signal="area_entered" from="LightsDetectingTippy" to="." method="_on_lights_detecting_tippy_area_entered"]
+[connection signal="area_exited" from="LightsDetectingTippy" to="." method="_on_lights_detecting_tippy_area_exited"]
 
 [editable path="Ceiling Lamp2"]
