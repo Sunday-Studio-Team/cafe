@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://b0d6426lkqv6k" path="res://teleporter.gd" id="1_eumkw"]
 [ext_resource type="AudioStream" uid="uid://cosuq17hxsua5" path="res://audio/use_teleport.wav" id="2_tuehi"]
-[ext_resource type="PackedScene" uid="uid://dxadsyvtrisi1" path="res://resources/items/comic_teleporter.glb" id="3_kk6yu"]
+[ext_resource type="PackedScene" uid="uid://b34inx2p00a86" path="res://resources/items/TeleportBook-Anims.glb" id="3_cpfq8"]
+[ext_resource type="PackedScene" uid="uid://4w0bcv1wee52" path="res://teleporter_vfx.tscn" id="5_cpfq8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_punm7"]
 
-[node name="Teleporter" type="Area3D" unique_id=419540253 node_paths=PackedStringArray("destination", "use_sound")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_laavw"]
+size = Vector3(5, 1, 5)
+
+[node name="Teleporter" type="Area3D" unique_id=419540253 node_paths=PackedStringArray("destination", "use_sound", "teleporter_vfx", "teleporter_animator")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 collision_layer = 7
 collision_mask = 15
@@ -14,6 +18,8 @@ monitoring = false
 script = ExtResource("1_eumkw")
 destination = NodePath("Destination")
 use_sound = NodePath("UseSound")
+teleporter_vfx = NodePath("VFXAnchor/TeleporterVfx")
+teleporter_animator = NodePath("TeleportBook-Anims/AnimationPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1596996897]
 shape = SubResource("BoxShape3D_punm7")
@@ -30,11 +36,68 @@ stream = ExtResource("2_tuehi")
 volume_db = -5.0
 bus = &"Sfx"
 
-[node name="comic_teleporter" parent="." unique_id=1387026680 instance=ExtResource("3_kk6yu")]
-transform = Transform3D(-9.3140734e-08, 0, 2.1308117, 0, 2.1308117, 0, -2.1308117, 0, -9.3140734e-08, 0.013880968, 0.01652816, -0.0045432453)
+[node name="TeleportBook-Anims" parent="." unique_id=848591024 instance=ExtResource("3_cpfq8")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, -0.015, 0, 0.005)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="comic_teleporter" unique_id=745740299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23210952, 0)
+[node name="Skeleton3D" parent="TeleportBook-Anims/Armature" parent_id_path=PackedInt32Array(848591024, 795967298) index="0" unique_id=1395881576]
+bones/0/position = Vector3(-0.86469245, -0.024366809, 3.6933205e-09)
+bones/0/rotation = Quaternion(0.00467423, 0.09958959, 0.04664971, 0.9939235)
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/rotation = Quaternion(-0.10001338, -0.0045708963, -0.00043231327, 0.9949755)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/rotation = Quaternion(0.5021099, -0.49855945, -0.50134814, -0.4979701)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/rotation = Quaternion(0.174143, 0.000108789245, 0.00062976853, 0.98472023)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/rotation = Quaternion(-0.18091536, -6.4150775e-08, -3.939779e-08, 0.9834987)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/rotation = Quaternion(0.39285472, 0.002192225, 0.0021468594, 0.9195955)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/rotation = Quaternion(-0.35707656, 0.0051760753, 0.0013270872, 0.93405986)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/rotation = Quaternion(0.31777236, 0.00020082956, 0.0006071493, 0.9481669)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/rotation = Quaternion(-0.3212967, 7.25086e-08, 1.4963713e-07, 0.9469787)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/rotation = Quaternion(0.26920468, 0.00016961084, 0.00061634486, 0.9630828)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/rotation = Quaternion(-0.28084671, -9.889544e-08, -3.7077434e-09, 0.9597526)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/rotation = Quaternion(0.26657215, 0.00016793044, 0.00061668886, 0.96381485)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/rotation = Quaternion(-0.28255418, 1.8147075e-07, 9.264437e-08, 0.9592514)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/rotation = Quaternion(0.21710232, 0.00013624571, 0.0006243368, 0.9761487)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/rotation = Quaternion(-0.28135955, 1.7939904e-07, 7.084094e-08, 0.9596025)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/rotation = Quaternion(-7.25562e-05, 0.10953213, 0.99398315, -0.00063504436)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/rotation = Quaternion(-0.19532615, -5.350958e-08, -1.11174066e-08, 0.9807384)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/rotation = Quaternion(-3.5506724e-05, 0.05152554, 0.9986715, -0.00063811115)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/rotation = Quaternion(-0.14809482, 1.0778041e-08, -2.2703363e-08, 0.9889732)
+bones/19/skin_scale = Vector3(1, 1, 1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=745740299]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.013880968, 0.5111098, -0.0045432453)
 light_color = Color(0.5137255, 1, 1, 1)
 shadow_enabled = true
 omni_range = 1.004
+
+[node name="ProximityArea" type="Area3D" parent="." unique_id=424482273]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=238711061]
+shape = SubResource("BoxShape3D_laavw")
+debug_color = Color(0, 0.69411767, 0.11372549, 0.41960785)
+
+[node name="VFXAnchor" type="Node3D" parent="." unique_id=203664955]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 1.3, 0)
+
+[node name="TeleporterVfx" parent="VFXAnchor" unique_id=2002949965 instance=ExtResource("5_cpfq8")]
+
+[editable path="TeleportBook-Anims"]
