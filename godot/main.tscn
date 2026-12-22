@@ -341,26 +341,7 @@
 [ext_resource type="Script" uid="uid://da1jmpjk72as8" path="res://comic_book_shader_controller.gd" id="329_043in"]
 [ext_resource type="PackedScene" uid="uid://tv2v3glvo0hk" path="res://Assets/signs/order here.tscn" id="337_lyu6w"]
 [ext_resource type="AudioStream" uid="uid://cipner2ec0gg1" path="res://audio/shift_start_countdown.wav" id="337_wr7jj"]
-[ext_resource type="Texture2D" uid="uid://dl5cavs5te8yp" path="res://Assets/Posters/WELCOME_baileysuggs_ss_cafe_poster_V4_v005.png" id="339_3try8"]
-[ext_resource type="Texture2D" uid="uid://dwhqifa1l6g55" path="res://Assets/Posters/day1_good_clean.jpg" id="340_3c47a"]
-[ext_resource type="Texture2D" uid="uid://bkh648adxdjvg" path="res://Assets/Posters/GETSTARTED_baileysuggs_cafe_ss_poster_V3_v005.png" id="341_wvadq"]
-[ext_resource type="Texture2D" uid="uid://dxf6mpurdbwcg" path="res://Assets/Posters/YOU_baileysuggs_ss_cafe_poster_V2_v005.png" id="342_g3g33"]
-[ext_resource type="Texture2D" uid="uid://cld0m0qko47ub" path="res://Assets/Posters/best coffee in town.png" id="343_o86rh"]
-[ext_resource type="Texture2D" uid="uid://ch4wiwtv8penr" path="res://Assets/Posters/DONTRUN.png" id="344_rh1eg"]
-[ext_resource type="Texture2D" uid="uid://ddxadwafk3ta1" path="res://Assets/Posters/day2_poster1.png" id="345_5i5n0"]
-[ext_resource type="Texture2D" uid="uid://cxhfd7sqnip4p" path="res://Assets/Posters/JUSTACCEPT.png" id="346_yeist"]
-[ext_resource type="Texture2D" uid="uid://c6jjnidhxasdh" path="res://Assets/Posters/day2_poster3.png" id="347_jfyx3"]
 [ext_resource type="PackedScene" uid="uid://lbvthxlp62hx" path="res://teleporter.tscn" id="348_bty7c"]
-[ext_resource type="Texture2D" uid="uid://dfq3xdcsnq0ws" path="res://Assets/Posters/go_work.png" id="348_weuxt"]
-[ext_resource type="Texture2D" uid="uid://dilxat75wjql0" path="res://Assets/Posters/Fillup.png" id="349_6ttiy"]
-[ext_resource type="Texture2D" uid="uid://cm4tau3xrlkhb" path="res://Assets/Posters/FASTER_baileysuggs_ss_cafe_poster_V1_005.png" id="350_2cfd8"]
-[ext_resource type="Texture2D" uid="uid://qx8ycmaqgjef" path="res://Assets/Posters/how_about_work.png" id="351_64ppg"]
-[ext_resource type="Texture2D" uid="uid://df81opqc0hh81" path="res://Assets/Posters/1.png" id="352_scdfc"]
-[ext_resource type="Texture2D" uid="uid://d2ghgkh2d88nc" path="res://Assets/Posters/Untitled-4.jpg" id="353_jyvw0"]
-[ext_resource type="Texture2D" uid="uid://b45hyra8inrm3" path="res://Assets/Posters/Tippy_watching.png" id="354_23ygw"]
-[ext_resource type="Texture2D" uid="uid://02ibi7t31fj3" path="res://Assets/Posters/Time_is_Money.png" id="355_mj5jr"]
-[ext_resource type="Texture2D" uid="uid://ew1aivavbvbq" path="res://Assets/Posters/Tippys_Watching_You_Shading_Test_Big_Big_Eyes_Text.png" id="356_gdxi3"]
-[ext_resource type="Texture2D" uid="uid://bnvw0oe47vmod" path="res://Assets/Posters/no text.png" id="357_u1kx1"]
 [ext_resource type="PackedScene" uid="uid://bafb7qrb0fiif" path="res://air_freshener.tscn" id="358_lyu6w"]
 [ext_resource type="PackedScene" uid="uid://b7a88k1j6gt32" path="res://environment/tippy_clock.tscn" id="374_weuxt"]
 [ext_resource type="PackedScene" uid="uid://b1h38lx2btyla" path="res://customer_area_music_player.tscn" id="404_mfcn2"]
@@ -1353,7 +1334,7 @@ shader_parameter/Speed = 0.8
 shader_parameter/LineColor = Color(1, 1, 1, 1)
 shader_parameter/Radius = 3.14000014915
 
-[node name="Main" type="Node3D" unique_id=1806237155 node_paths=PackedStringArray("_emails_manager", "_voice_line_system", "_tutorial_manager", "_world_environment", "_left_area_camera", "_middle_camera", "_right_area_camera", "_hallway_camera", "menu", "_right_area_left_machine", "_right_area_right_machine", "_left_area_left_machine", "_left_area_middle_machine", "_left_area_right_machine", "customer_help_desk", "customer_trash_spawn_timer", "spot_for_customer_entry", "customer_leaving_spot", "cafe_front_roller_shutters", "game_timer", "ui", "_trash_can", "_shift_end_screen_container", "_main_scene_loading_overlay", "_player_shift_start_position", "_shift_start_sequence_label", "_shift_start_countdown_sound", "_desk_container", "_whiteboard_container", "_locker_container", "_item_loadout_menu_container", "default_trash_spawn_spot", "day_containers_boxes", "day_containers_posters")]
+[node name="Main" type="Node3D" unique_id=1806237155 node_paths=PackedStringArray("_emails_manager", "_voice_line_system", "_tutorial_manager", "_world_environment", "_left_area_camera", "_middle_camera", "_right_area_camera", "_hallway_camera", "menu", "_right_area_left_machine", "_right_area_right_machine", "_left_area_left_machine", "_left_area_middle_machine", "_left_area_right_machine", "customer_help_desk", "customer_trash_spawn_timer", "spot_for_customer_entry", "customer_leaving_spot", "locker_minigame_marker", "cafe_front_roller_shutters", "game_timer", "ui", "_trash_can", "_shift_end_screen_container", "_main_scene_loading_overlay", "_player_shift_start_position", "_shift_start_sequence_label", "_shift_start_countdown_sound", "_desk_container", "_whiteboard_container", "_locker_container", "_item_loadout_menu_container", "default_trash_spawn_spot", "day_containers_boxes", "day_containers_posters")]
 process_mode = 1
 script = ExtResource("1_ig7tw")
 _emails_manager = NodePath("EmailsManager")
@@ -1376,6 +1357,7 @@ customer_scene = ExtResource("3_h2yge")
 customer_trash_scenes = Array[PackedScene]([ExtResource("3_1yv1y"), ExtResource("3_xf6cw"), ExtResource("4_abbrq"), ExtResource("5_omtq3")])
 spot_for_customer_entry = NodePath("CustomerEntrySpot")
 customer_leaving_spot = NodePath("CustomerLeavingSpot")
+locker_minigame_marker = NodePath("LockerMinigameMarker")
 cafe_front_roller_shutters = NodePath("CafeFrontRollerShutters")
 game_timer = NodePath("GameTimer")
 ui = NodePath("PlayerUiSubViewportContainer/SubViewport/UI")
@@ -2694,313 +2676,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.225, -0.09, 7.026)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0091028, -0.1386095, 3.9566064)
 
 [node name="PathFollow3D" parent="CafeEnvironment/ExteriorStreet/CarSpawner" parent_id_path=PackedInt32Array(672806017, 1294804828) index="0" unique_id=1082367862]
-transform = Transform3D(0.00057009124, -0.00016215755, -0.99992424, 1.0259782e-07, 1, -0.00016214527, 0.99992424, -1.01539825e-08, 0.00057009124, -4.11582, -1.4201379, 0.23234849)
+transform = Transform3D(0.0005700912, -0.00016215755, -0.9999242, 1.0259781e-07, 1, -0.00016214525, 0.9999242, -1.01539825e-08, 0.0005700912, -4.11582, -1.4201379, 0.23234849)
 
 [node name="PosterDecoration_day0" parent="CafeEnvironment" index="24" unique_id=158042842]
 visible = false
 
-[node name="welcome to" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="0" unique_id=1585969700]
-texture = ExtResource("339_3try8")
-
-[node name="good, clean" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="1" unique_id=544951542]
-texture = ExtResource("340_3c47a")
-
-[node name="good, clean2" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="2" unique_id=1666472004]
-texture = ExtResource("340_3c47a")
-
-[node name="welcome to2" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="3" unique_id=527315001]
-texture = ExtResource("339_3try8")
-
-[node name="get started" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="4" unique_id=1662737068]
-texture = ExtResource("341_wvadq")
-
-[node name="get started3" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="5" unique_id=1575622774]
-texture = ExtResource("341_wvadq")
-
-[node name="get started2" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="6" unique_id=282894865]
-texture = ExtResource("341_wvadq")
-
-[node name="you can handle" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="7" unique_id=584034143]
-texture = ExtResource("342_g3g33")
-
-[node name="you can handle2" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="8" unique_id=885646239]
-texture = ExtResource("342_g3g33")
-
-[node name="best coffee" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="9" unique_id=1748281812]
-texture = ExtResource("343_o86rh")
-
-[node name="best coffee2" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="10" unique_id=958636652]
-texture = ExtResource("343_o86rh")
-
-[node name="best coffee3" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="11" unique_id=414929737]
-texture = ExtResource("343_o86rh")
-
-[node name="dont run" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="12" unique_id=1314594926]
-texture = ExtResource("344_rh1eg")
-
-[node name="dont run3" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="13" unique_id=861431469]
-texture = ExtResource("344_rh1eg")
-
-[node name="dont run2" parent="CafeEnvironment/PosterDecoration_day1" parent_id_path=PackedInt32Array(672806017, 2037924109) index="14" unique_id=1795594222]
-texture = ExtResource("344_rh1eg")
-
-[node name="get started4" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="0" unique_id=602910992]
-texture = ExtResource("341_wvadq")
-
-[node name="get started5" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="1" unique_id=393803908]
-texture = ExtResource("345_5i5n0")
-
-[node name="just accept" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="2" unique_id=2065459322]
-texture = ExtResource("346_yeist")
-
-[node name="just accept3" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="3" unique_id=1127504492]
-texture = ExtResource("346_yeist")
-
-[node name="just accept2" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="4" unique_id=1678590557]
-texture = ExtResource("346_yeist")
-
-[node name="time is money" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="5" unique_id=1526444794]
-texture = ExtResource("347_jfyx3")
-
-[node name="time is money2" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="6" unique_id=939493458]
-texture = ExtResource("347_jfyx3")
-
-[node name="ai progress" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="7" unique_id=1668434535]
-texture = ExtResource("345_5i5n0")
-
-[node name="ai progress2" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="8" unique_id=1427827122]
-texture = ExtResource("345_5i5n0")
-
-[node name="dont run4" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="9" unique_id=1685806253]
-texture = ExtResource("344_rh1eg")
-
-[node name="dont run5" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="10" unique_id=565813949]
-texture = ExtResource("344_rh1eg")
-
-[node name="go work" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="11" unique_id=1498811448]
-texture = ExtResource("348_weuxt")
-
-[node name="go to work" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="12" unique_id=837985775]
-texture = ExtResource("348_weuxt")
-
-[node name="go to wokr" parent="CafeEnvironment/PosterDecoration_day2" parent_id_path=PackedInt32Array(672806017, 1823150766) index="13" unique_id=1009957874]
-texture = ExtResource("348_weuxt")
-
-[node name="ai progress3" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="0" unique_id=1639229926]
-texture = ExtResource("345_5i5n0")
-
-[node name="good, clean3" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="1" unique_id=196739282]
-texture = ExtResource("340_3c47a")
-
-[node name="just accept4" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="2" unique_id=1398549665]
-texture = ExtResource("346_yeist")
-
-[node name="time is money3" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="3" unique_id=1664726343]
-texture = ExtResource("347_jfyx3")
-
-[node name="time is money4" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="4" unique_id=767741153]
-texture = ExtResource("347_jfyx3")
-
-[node name="fill up" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="5" unique_id=1316385820]
-texture = ExtResource("349_6ttiy")
-
-[node name="fill up2" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="6" unique_id=294427116]
-texture = ExtResource("349_6ttiy")
-
-[node name="faster" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="7" unique_id=360625952]
-texture = ExtResource("350_2cfd8")
-
-[node name="faster4" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="8" unique_id=1014875429]
-texture = ExtResource("350_2cfd8")
-
-[node name="faster2" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="9" unique_id=816216553]
-texture = ExtResource("350_2cfd8")
-
-[node name="faster3" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="10" unique_id=477936321]
-texture = ExtResource("350_2cfd8")
-
-[node name="how bout work" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="11" unique_id=1392489849]
-texture = ExtResource("351_64ppg")
-
-[node name="how bout work3" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="12" unique_id=1212683617]
-texture = ExtResource("351_64ppg")
-
-[node name="how bout work2" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="13" unique_id=278177095]
-texture = ExtResource("351_64ppg")
-
-[node name="every second" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="14" unique_id=2019413706]
-texture = ExtResource("352_scdfc")
-
-[node name="every second2" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="15" unique_id=94832893]
-texture = ExtResource("352_scdfc")
-
-[node name="every second3" parent="CafeEnvironment/PosterDecoration_day3" parent_id_path=PackedInt32Array(672806017, 1693427382) index="16" unique_id=2065717288]
-texture = ExtResource("352_scdfc")
-
-[node name="times ticking" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="0" unique_id=893983881]
-texture = ExtResource("353_jyvw0")
-
-[node name="times ticking5" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="1" unique_id=1360876175]
-texture = ExtResource("353_jyvw0")
-
-[node name="ai progress" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="2" unique_id=1701819692]
-texture = ExtResource("345_5i5n0")
-
-[node name="ai progress2" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="3" unique_id=1764952126]
-texture = ExtResource("345_5i5n0")
-
-[node name="every second" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="4" unique_id=54566320]
-texture = ExtResource("352_scdfc")
-
-[node name="time money" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="5" unique_id=548900617]
-texture = ExtResource("354_23ygw")
-
-[node name="time money7" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="6" unique_id=1762741811]
-texture = ExtResource("354_23ygw")
-
-[node name="time money5" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="7" unique_id=1483504780]
-texture = ExtResource("354_23ygw")
-
-[node name="time money2" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="8" unique_id=157894997]
-texture = ExtResource("354_23ygw")
-
-[node name="time money6" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="9" unique_id=545130347]
-texture = ExtResource("354_23ygw")
-
-[node name="time money3" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="10" unique_id=1007446346]
-texture = ExtResource("355_mj5jr")
-
-[node name="time money4" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="11" unique_id=1430008296]
-texture = ExtResource("355_mj5jr")
-
-[node name="times ticking2" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="12" unique_id=959560007]
-texture = ExtResource("354_23ygw")
-
-[node name="times ticking3" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="13" unique_id=568173523]
-texture = ExtResource("353_jyvw0")
-
-[node name="times ticking4" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="14" unique_id=1850906908]
-texture = ExtResource("353_jyvw0")
-
-[node name="tippys watching" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="15" unique_id=1669676305]
-texture = ExtResource("354_23ygw")
-
-[node name="tippys watching2" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="16" unique_id=1757356659]
-texture = ExtResource("355_mj5jr")
-
-[node name="just accept" parent="CafeEnvironment/PosterDecoration_day4" parent_id_path=PackedInt32Array(672806017, 979789210) index="17" unique_id=1939759875]
-texture = ExtResource("346_yeist")
-
 [node name="PosterDecoration_day5" parent="CafeEnvironment" index="29" unique_id=1674942894]
 visible = false
-
-[node name="tippys watching d5" parent="CafeEnvironment/PosterDecoration_day5" index="19" unique_id=1834327077]
-texture = ExtResource("356_gdxi3")
-
-[node name="tippys watching d11" parent="CafeEnvironment/PosterDecoration_day5" index="20" unique_id=2110031867]
-texture = ExtResource("356_gdxi3")
-
-[node name="tippys watching d7" parent="CafeEnvironment/PosterDecoration_day5" index="21" unique_id=674720690]
-texture = ExtResource("356_gdxi3")
-
-[node name="tippys watching d8" parent="CafeEnvironment/PosterDecoration_day5" index="22" unique_id=1585553169]
-texture = ExtResource("356_gdxi3")
-
-[node name="tippys watching d9" parent="CafeEnvironment/PosterDecoration_day5" index="23" unique_id=1184481978]
-texture = ExtResource("356_gdxi3")
-
-[node name="tippys watching d10" parent="CafeEnvironment/PosterDecoration_day5" index="24" unique_id=307980951]
-texture = ExtResource("356_gdxi3")
-
-[node name="tippys watching d6" parent="CafeEnvironment/PosterDecoration_day5" index="25" unique_id=1106386101]
-texture = ExtResource("356_gdxi3")
-
-[node name="no text" parent="CafeEnvironment/PosterDecoration_day5" index="26" unique_id=445966900]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text11" parent="CafeEnvironment/PosterDecoration_day5" index="27" unique_id=1024809650]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text12" parent="CafeEnvironment/PosterDecoration_day5" index="28" unique_id=1901323454]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text13" parent="CafeEnvironment/PosterDecoration_day5" index="29" unique_id=1060431382]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text14" parent="CafeEnvironment/PosterDecoration_day5" index="30" unique_id=630328153]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text15" parent="CafeEnvironment/PosterDecoration_day5" index="31" unique_id=1248074502]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text16" parent="CafeEnvironment/PosterDecoration_day5" index="32" unique_id=956097446]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text17" parent="CafeEnvironment/PosterDecoration_day5" index="33" unique_id=1016832555]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text18" parent="CafeEnvironment/PosterDecoration_day5" index="34" unique_id=1483913697]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text19" parent="CafeEnvironment/PosterDecoration_day5" index="35" unique_id=2013186202]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text20" parent="CafeEnvironment/PosterDecoration_day5" index="36" unique_id=1163500566]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text21" parent="CafeEnvironment/PosterDecoration_day5" index="37" unique_id=1134312491]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text22" parent="CafeEnvironment/PosterDecoration_day5" index="38" unique_id=771526960]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text3" parent="CafeEnvironment/PosterDecoration_day5" index="39" unique_id=988473475]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text4" parent="CafeEnvironment/PosterDecoration_day5" index="40" unique_id=179054227]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text5" parent="CafeEnvironment/PosterDecoration_day5" index="41" unique_id=1978679924]
-texture = ExtResource("357_u1kx1")
-
-[node name="red tippy watching" parent="CafeEnvironment/PosterDecoration_day5" index="42" unique_id=1564579243]
-texture = ExtResource("354_23ygw")
-
-[node name="red tippy watching2" parent="CafeEnvironment/PosterDecoration_day5" index="43" unique_id=894017746]
-texture = ExtResource("354_23ygw")
-
-[node name="red tippy watching5" parent="CafeEnvironment/PosterDecoration_day5" index="44" unique_id=440893997]
-texture = ExtResource("354_23ygw")
-
-[node name="red tippy watching3" parent="CafeEnvironment/PosterDecoration_day5" index="45" unique_id=1561564799]
-texture = ExtResource("354_23ygw")
-
-[node name="red tippy watching7" parent="CafeEnvironment/PosterDecoration_day5" index="46" unique_id=282748442]
-texture = ExtResource("354_23ygw")
-
-[node name="red tippy watching6" parent="CafeEnvironment/PosterDecoration_day5" index="47" unique_id=1944851646]
-texture = ExtResource("354_23ygw")
-
-[node name="red tippy watching4" parent="CafeEnvironment/PosterDecoration_day5" index="48" unique_id=1092725437]
-texture = ExtResource("354_23ygw")
-
-[node name="no text2" parent="CafeEnvironment/PosterDecoration_day5" index="49" unique_id=2081079887]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text6" parent="CafeEnvironment/PosterDecoration_day5" index="50" unique_id=912498628]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text10" parent="CafeEnvironment/PosterDecoration_day5" index="51" unique_id=1915279159]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text7" parent="CafeEnvironment/PosterDecoration_day5" index="52" unique_id=1312445282]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text8" parent="CafeEnvironment/PosterDecoration_day5" index="53" unique_id=1558600309]
-texture = ExtResource("357_u1kx1")
-
-[node name="no text9" parent="CafeEnvironment/PosterDecoration_day5" index="54" unique_id=1779006234]
-texture = ExtResource("357_u1kx1")
 
 [node name="OpenCloseSign" parent="." unique_id=1966668690 instance=ExtResource("227_kmrid")]
 transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, 2.1, 1.0067635, -3.6999998)
@@ -3058,6 +2740,9 @@ mouse_filter = 2
 [node name="ComicBookShaderController" type="Node" parent="ComicBookShader" unique_id=122771125 node_paths=PackedStringArray("comic_shader_color_rect")]
 script = ExtResource("329_043in")
 comic_shader_color_rect = NodePath("../ComicBookShader_CanvasLayer/ComicBookShader-ColorRect")
+
+[node name="LockerMinigameMarker" type="Marker3D" parent="." unique_id=1800209025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6047658, 0, 9.4789505)
 
 [editable path="SecurityCams/LeftAreaSecurityCam"]
 [editable path="SecurityCams/LeftAreaSecurityCam/CameraAimerModel/Model/camera"]

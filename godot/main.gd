@@ -21,6 +21,7 @@ extends Node3D
 @export var customer_trash_scenes: Array[PackedScene]
 @export var spot_for_customer_entry: Marker3D
 @export var customer_leaving_spot: Marker3D
+@export var locker_minigame_marker: Marker3D
 @export var cafe_front_roller_shutters: CafeFrontRollerShutters
 @export var game_timer: Timer
 @export var ui: CanvasLayer
