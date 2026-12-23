@@ -463,6 +463,7 @@ scale = Vector2(2.102043, 2.102043)
 texture = ExtResource("12_ekvbc")
 
 [node name="Ref" type="TextureRect" parent="." unique_id=1935685157]
+visible = false
 modulate = Color(1, 1, 1, 0.39215687)
 anchors_preset = 15
 anchor_right = 1.0
@@ -596,70 +597,8 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Sato" type="Node2D" parent="Characters" unique_id=1252578262]
-position = Vector2(936, 575)
+position = Vector2(938, 565.00006)
 scale = Vector2(0.385, 0.385)
-
-[node name="Sato_Arm_L" type="Sprite2D" parent="Characters/Sato" unique_id=862681032]
-texture = ExtResource("33_4s6de")
-
-[node name="Sato_ForeArm_L" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L" unique_id=341898729]
-texture = ExtResource("34_880g6")
-
-[node name="Sato Thumb" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L" unique_id=1728943392]
-texture = ExtResource("35_bulys")
-
-[node name="Tippy" type="Node2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb" unique_id=244943367]
-
-[node name="Coin 1" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=686941746]
-texture = ExtResource("34_b0j0c")
-
-[node name="Coin 2" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=2024527089]
-texture = ExtResource("35_02cp7")
-
-[node name="Coin 3" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=2107171511]
-texture = ExtResource("36_1o4u6")
-
-[node name="Coin 4" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=1811122655]
-texture = ExtResource("37_loryx")
-
-[node name="Coin 5" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=702358092]
-texture = ExtResource("38_excpx")
-
-[node name="Coin 6" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=555717598]
-texture = ExtResource("42_k3fjj")
-
-[node name="Coin 7" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=927628863]
-texture = ExtResource("43_ehr10")
-
-[node name="Money 1" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=1165492978]
-texture = ExtResource("39_bm5m8")
-
-[node name="Money 2" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=521621515]
-texture = ExtResource("40_gwstt")
-
-[node name="Money 3" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=363662036]
-texture = ExtResource("46_oxfya")
-
-[node name="Money 4" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=2136779382]
-texture = ExtResource("47_4sh8n")
-
-[node name="Coin 8" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=722753824]
-texture = ExtResource("48_biyil")
-
-[node name="Tippy_Leg_L" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=336230186]
-texture = ExtResource("41_1odgi")
-
-[node name="Tippy_Leg_R" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=1562645700]
-texture = ExtResource("36_8qegi")
-
-[node name="Tippy_Hand_L" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=1258503124]
-texture = ExtResource("33_wnksh")
-
-[node name="Tippy_Body" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=646188214]
-texture = ExtResource("35_mvkdo")
-
-[node name="Tippy_Hand_R" type="Sprite2D" parent="Characters/Sato/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy" unique_id=1532887707]
-texture = ExtResource("34_aklg3")
 
 [node name="Sato_Chest_void" type="Sprite2D" parent="Characters/Sato" unique_id=953820139]
 
@@ -696,38 +635,145 @@ texture = ExtResource("62_you5t")
 [node name="Sato_Apron" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void" unique_id=907025573]
 texture = ExtResource("63_m2ux4")
 
-[node name="Sato_Bang6" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void" unique_id=160150509]
-texture = ExtResource("64_bn8oa")
-
-[node name="Sato_Bang5" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void" unique_id=1541182922]
-texture = ExtResource("65_l17vh")
-
 [node name="Sato_Collar_L" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void" unique_id=1635813369]
 texture = ExtResource("66_y403r")
 
 [node name="Sato_Collar_R" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void" unique_id=812663107]
 texture = ExtResource("67_iwhbb")
 
-[node name="Sato_Head" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void" unique_id=1216435427]
+[node name="Sato_Head_CTRL" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void" unique_id=1216435427]
+
+[node name="Sato_Bang6" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=160150509]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("64_bn8oa")
+
+[node name="Sato_Bang5" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=1541182922]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("65_l17vh")
+
+[node name="Sato_Head" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=1292115026]
+scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("53_k3fjj")
 
-[node name="Sato_Bang4" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head" unique_id=359289382]
+[node name="Sato_Bang4" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=359289382]
 texture = ExtResource("69_wlrea")
 
-[node name="Sato_Ear" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head" unique_id=285224006]
+[node name="Sato_Ear" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=285224006]
 texture = ExtResource("54_ehr10")
 
-[node name="Sato_Bang3" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head" unique_id=848510036]
+[node name="Sato_Bang3" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=848510036]
 texture = ExtResource("55_oxfya")
 
-[node name="Sato_Bang2" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head" unique_id=867964342]
+[node name="Sato_Bang2" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=867964342]
 texture = ExtResource("53_47tgq")
 
-[node name="Sato_Ahoge" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head" unique_id=2084967151]
+[node name="Sato_Ahoge" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=2084967151]
 texture = ExtResource("54_kqhjm")
 
-[node name="Sato_Bang1" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head" unique_id=174603832]
+[node name="Sato_Bang1" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Head_CTRL" unique_id=174603832]
 texture = ExtResource("55_g0slb")
+
+[node name="Sato_Arm_L" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void" unique_id=862681032]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("33_4s6de")
+
+[node name="Sato_ForeArm_L" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L" unique_id=341898729]
+texture = ExtResource("34_880g6")
+
+[node name="Sato Thumb" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L" unique_id=1728943392]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("35_bulys")
+
+[node name="Tippy_Ctrl" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb" unique_id=196411196]
+position = Vector2(-49.350586, -7.7921143)
+scale = Vector2(1.0000001, 1.0000001)
+offset = Vector2(340, -150)
+
+[node name="Coin 1" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=686941746]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("34_b0j0c")
+
+[node name="Coin 2" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=2024527089]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("35_02cp7")
+
+[node name="Coin 3" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=2107171511]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("36_1o4u6")
+
+[node name="Coin 4" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=1811122655]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("37_loryx")
+
+[node name="Coin 5" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=702358092]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("38_excpx")
+
+[node name="Coin 6" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=555717598]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("42_k3fjj")
+
+[node name="Coin 7" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=927628863]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("43_ehr10")
+
+[node name="Money 1" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=1165492978]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("39_bm5m8")
+
+[node name="Money 2" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=521621515]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("40_gwstt")
+
+[node name="Money 3" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=363662036]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("46_oxfya")
+
+[node name="Money 4" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=2136779382]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("47_4sh8n")
+
+[node name="Coin 8" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=722753824]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("48_biyil")
+
+[node name="Tippy_Leg_L" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=336230186]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("41_1odgi")
+
+[node name="Tippy_Leg_R" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=1562645700]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("36_8qegi")
+
+[node name="Tippy_Hand_L" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=1258503124]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("33_wnksh")
+
+[node name="Tippy_Body" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=646188214]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("35_mvkdo")
+
+[node name="Tippy_Hand_R" type="Sprite2D" parent="Characters/Sato/Sato_Chest_void/Sato_Arm_L/Sato_ForeArm_L/Sato Thumb/Tippy_Ctrl" unique_id=1532887707]
+position = Vector2(49.35083, 7.7921143)
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("34_aklg3")
 
 [node name="Logo" type="TextureRect" parent="." unique_id=1661336326]
 offset_left = 45.0
