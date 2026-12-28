@@ -50,9 +50,7 @@ func start_day() -> void:
 		# Hide the Tippy Tablet prop
 		_day_1_tippy_tablet_prop.visible = false
 
-		if Global.day == 1:
-			SaveDataManager.save_data.is_finished_movement_tutorial = false
-			
+		if Global.day == 1:			
 			# Enable the open sign
 			_open_closed_sign.set_enabled(true)
 

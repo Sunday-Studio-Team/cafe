@@ -14,5 +14,3 @@ extends Resource
 }
 
 @export var equipped_item_ids: Array[String] = []
-
-var is_finished_movement_tutorial: bool = false

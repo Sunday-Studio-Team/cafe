@@ -150,6 +150,7 @@ var ordered_drink_customer: Customer
 var hovered_item_icon: TabletItemIcon = null
 var hovered_loadout_menu_element: LoadoutMenuElement
 # Tutorial flags
+var tutorial_day_1_movement_tutorial_done: bool = false
 var tutorial_machine_used: bool = false
 var tutorial_drink_correct_accepted: bool = false
 var tutorial_drink_incorrect_accepted: bool = false

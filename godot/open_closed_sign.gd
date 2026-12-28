@@ -11,13 +11,19 @@ func _enter_tree() -> void:
 	Events.finished_movement_tutorial.connect(_finished_movement_tutorial)
 	
 	#print(name, " SaveDataManager.save_data.is_finished_movement_tutorial = ", SaveDataManager.save_data.is_finished_movement_tutorial)
-	notice_particles.emitting = SaveDataManager.save_data.is_finished_movement_tutorial
+	if Global.day == 1 and Global.playing_tutorial:
+		notice_particles.emitting = Global.tutorial_day_1_movement_tutorial_done
+	else:
+		notice_particles.emitting = true
 
 func set_enabled(enabled: bool) -> void:
 	interactable.visible = enabled
-	notice_particles.emitting = SaveDataManager.save_data.is_finished_movement_tutorial
+	
 	#print(name, " SaveDataManager.save_data.is_finished_movement_tutorial = ", SaveDataManager.save_data.is_finished_movement_tutorial)
-
+	if Global.day == 1 and Global.playing_tutorial:
+		notice_particles.emitting = Global.tutorial_day_1_movement_tutorial_done
+	else:
+		notice_particles.emitting = true
 
 func _on_sign_flipped() -> void:
 	if not notice_particles.emitting: 
@@ -33,7 +39,7 @@ func _on_sign_flipped() -> void:
 	Events.shift_start_requested.emit()
 
 func _finished_movement_tutorial() -> void:
-	SaveDataManager.save_data.is_finished_movement_tutorial = true
+	Global.tutorial_day_1_movement_tutorial_done = true
 	#print("SaveDataManager.save_data.is_finished_movement_tutorial = ", SaveDataManager.save_data.is_finished_movement_tutorial)
 	
 	interactable.visible = true
