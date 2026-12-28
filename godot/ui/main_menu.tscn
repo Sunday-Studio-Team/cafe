@@ -310,13 +310,14 @@ _data = {
 &"start": SubResource("Animation_xn8ny")
 }
 
-[node name="MainMenu" type="CanvasLayer" unique_id=2062662636 node_paths=PackedStringArray("_buttons_parent_node", "_new_game_button", "_continue_button", "_quit_button", "_options_button", "_discord_button", "_instagram_button", "_hover_sound", "_click_sound")]
+[node name="MainMenu" type="CanvasLayer" unique_id=2062662636 node_paths=PackedStringArray("_buttons_parent_node", "_new_game_button", "_continue_button", "_options_button", "_credits_button", "_quit_button", "_discord_button", "_instagram_button", "_hover_sound", "_click_sound")]
 script = ExtResource("1_t7e0r")
 _buttons_parent_node = NodePath("Buttons")
 _new_game_button = NodePath("Buttons/NewGame")
 _continue_button = NodePath("Buttons/Continue")
-_quit_button = NodePath("Buttons/Exit")
 _options_button = NodePath("Buttons/Settings")
+_credits_button = NodePath("Buttons/Credits")
+_quit_button = NodePath("Buttons/Exit")
 _options_menu_packed_scene = ExtResource("2_0dkrt")
 _discord_button = NodePath("Socials/HBoxContainer/Discord")
 _instagram_button = NodePath("Socials/HBoxContainer/Instagram")
