@@ -51,6 +51,8 @@ func start_day() -> void:
 		_day_1_tippy_tablet_prop.visible = false
 
 		if Global.day == 1:
+			SaveDataManager.save_data.is_finished_movement_tutorial = false
+			
 			# Enable the open sign
 			_open_closed_sign.set_enabled(true)
 
