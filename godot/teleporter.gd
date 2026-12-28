@@ -66,4 +66,4 @@ func _on_proximity_area_body_exited(body: Node3D) -> void:
 
 func _on_teleporter_animation_finished(animation_name: StringName) -> void:
 	if animation_name == open_animation:
-		teleporter_vfx.play_effect()
+		teleporter_vfx.play_effect("teleporter_comic_vfx")
