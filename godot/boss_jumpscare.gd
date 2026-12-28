@@ -22,7 +22,7 @@ func _ready() -> void:
 	footstep_speaker = $Footsteps
 	staring_speaker = $Staring
 	#_boss_begins_walking()
-	
+
 	# idk how to connect this, but it should trigger when the shift starts
 	Events.shift_start_requested.connect(_boss_begins_walking)
 
@@ -31,7 +31,7 @@ func _ready() -> void:
 func _boss_begins_walking():
 	if (number == -1):
 		cooldownTime = randi_range(cooldownRange[0], cooldownRange[1])
-		print ("cooldown time: ", cooldownTime)
+		# print ("cooldown time: ", cooldownTime)
 		await get_tree().create_timer(cooldownTime).timeout
 	_boss_walks_around()
 
@@ -42,18 +42,18 @@ func _boss_walks_around() -> void:
 		# sets next location in array to walk to
 		if number < (locations.size() - 1):
 			number += 1
-			print("target position ", number)
+			# print("target position ", number)
 		else:
 			# reset
 			number = -1
 			jumpscareCount += 1
-			print("jumpscare: ", jumpscareCount, " out of ", jumpscareMax)
+			print("BossJumpscare: jumpscare: ", jumpscareCount, " out of ", jumpscareMax)
 		targetPosition = locations[number].global_position
 		await move_to(targetPosition)
-		
+
 		# stands still at staring position, before going to next location
 		if number == staringPosition:
-			print("staring")
+			# print("staring")
 			staring_speaker.play()
 			await get_tree().create_timer(staringTime).timeout
 		_boss_begins_walking()
@@ -67,4 +67,3 @@ func move_to(loc: Vector3) -> void:
 	footstep_speaker.play()
 	await t.finished
 	footstep_speaker.stop()
-	
