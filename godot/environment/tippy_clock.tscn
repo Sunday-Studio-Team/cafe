@@ -8,8 +8,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hfhkj"]
 render_priority = 0
 shader = ExtResource("2_qwtqo")
-shader_parameter/full_color = Color(0, 0.87931615, 0.2510654, 1)
-shader_parameter/empty_color = Color(0.99999994, 0.03300749, 0.23885939, 1)
+shader_parameter/full_color = Color(2.0936877e-06, 0.62671876, 0.17012039, 1)
+shader_parameter/empty_color = Color(0.88446236, 0, 0.2031408, 1)
 shader_parameter/radius = 0.5
 shader_parameter/progress = 0.0
 
@@ -28,10 +28,10 @@ script = ExtResource("2_j2oq5")
 plane = NodePath("Wall_Clock/ANIMATED_PLANE")
 tick_sound = NodePath("TickSound")
 
-[node name="ANIMATED_PLANE" parent="Wall_Clock" parent_id_path=PackedInt32Array(1854160875) index="0" unique_id=1834293313]
+[node name="ANIMATED_PLANE" parent="Wall_Clock" parent_id_path=PackedInt32Array(857191606) index="0" unique_id=1818180895]
 surface_material_override/0 = SubResource("ShaderMaterial_hfhkj")
 
-[node name="FACE_PLANE" parent="Wall_Clock" parent_id_path=PackedInt32Array(1854160875) index="5" unique_id=991440755]
+[node name="FACE_PLANE" parent="Wall_Clock" parent_id_path=PackedInt32Array(857191606) index="5" unique_id=387560720]
 transform = Transform3D(1.6886691, 0, 0, 0, 1.6886688, -7.1054274e-15, 0, 0, 0.8767085, 0, -0.005531524, -0.14197628)
 
 [node name="TickSound" type="AudioStreamPlayer3D" parent="." index="2" unique_id=50997577]

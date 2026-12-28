@@ -42,12 +42,12 @@ func _ready():
 				exit_with_camera_tween(),
 	)
 
-func _unhandled_input(input_event: InputEvent):
+func _unhandled_input(event: InputEvent):
 	# Ignore if not allowing gui inputs
 	if not Global.cinematic_camera_allow_machine_gui_inputs:
 		return
 
-	if input_event.is_action_pressed("pause") and not Global.minigame_active and player_using_me:
+	if (event.is_action_pressed(&"pause") or (event.is_action_pressed(&"interact") and not  is_mouse_inside)) and not Global.minigame_active and player_using_me:
 		exit_with_camera_tween()
 		get_viewport().set_input_as_handled()
 		Global.player.camera.get_viewport().set_input_as_handled()
@@ -60,11 +60,11 @@ func _unhandled_input(input_event: InputEvent):
 			InputEventScreenDrag,
 			InputEventScreenTouch,
 		]:
-			if is_instance_of(input_event, mouse_event):
+			if is_instance_of(event, mouse_event):
 				# If the event is a mouse/touch event, then we can ignore it here, because it will be
 				# handled via Physics Picking.
 				return
-		node_viewport.push_input(input_event)
+		node_viewport.push_input(event)
 
 
 func enter_gui(update_player_reset_position: bool = true) -> void:

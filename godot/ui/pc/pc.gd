@@ -54,8 +54,8 @@ func _ready() -> void:
 		)
 
 
-func _unhandled_input(input_event: InputEvent) -> void:
-	if input_event.is_action_pressed("pause") and Global.in_pc_ui:
+func _unhandled_input(event: InputEvent) -> void:
+	if (event.is_action_pressed(&"pause") or event.is_action_pressed(&"interact")) and Global.in_pc_ui:
 		var in_app := false
 
 		for app in [email_app]:
