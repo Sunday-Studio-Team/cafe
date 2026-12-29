@@ -9,7 +9,7 @@ var _sprite_frames_token: ResourceBackgroundLoaderToken
 
 func _ready() -> void:
 	Events.items_updated.connect(_on_items_updated)
-	
+
 	anim.hide()
 	anim.animation_finished.connect(_on_burst_finished)
 
@@ -28,6 +28,9 @@ func stop_effect() -> void:
 	anim.stop()
 	anim.hide()
 	anim.set_frame_and_progress(0, 0.0)
+	if anim.sprite_frames != null:
+		anim.sprite_frames = null
+
 
 func _on_burst_finished() -> void:
 	anim.hide()
@@ -35,9 +38,17 @@ func _on_burst_finished() -> void:
 
 func _on_items_updated() -> void:
 	_uncache_resources()
-	
-	_sprite_frames_token = Global.resource_background_loader.cache_resource(_teleporter_vfx_animation_sprite_frames_uid)
+
+	# Cache the sprite frames if the teleporter's equipped.
+	for owned_item in Global.owned_items:
+		if owned_item.item_id == "teleporter":
+			_sprite_frames_token = Global.resource_background_loader.cache_resource(_teleporter_vfx_animation_sprite_frames_uid)
+			break
+
 
 func _uncache_resources() -> void:
 	Global.resource_background_loader.uncache_resource(_sprite_frames_token)
 	_sprite_frames_token = null
+
+	if anim.sprite_frames != null:
+		anim.sprite_frames = null
