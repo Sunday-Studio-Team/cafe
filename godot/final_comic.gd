@@ -19,6 +19,10 @@ func _ready() -> void:
 		if anim_player.assigned_animation == "Page 1 Panel 1":
 			anim_player.play()
 			await anim_player.animation_finished
+			anim_player.play("Page 3")
+		elif anim_player.assigned_animation == "Page 3":
+			anim_player.play()
+			await anim_player.animation_finished
 			anim_player.play("Page 4")
 		elif anim_player.assigned_animation == "Page 4":
 			anim_player.play()

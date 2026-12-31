@@ -61,6 +61,10 @@
 [ext_resource type="Texture2D" uid="uid://cq4imme5hmt4k" path="res://sprites/final_comic_panels/Comic Page 8 Panel 3 Sato.png" id="59_0h50g"]
 [ext_resource type="Texture2D" uid="uid://05ce8mem27bm" path="res://sprites/final_comic_panels/Comic Page 8 Panel 3 Table.png" id="60_6p5ih"]
 [ext_resource type="Texture2D" uid="uid://dvjnu5w2ivkxy" path="res://sprites/final_comic_panels/Comic Page 8 Background.png" id="61_vj012"]
+[ext_resource type="Texture2D" uid="uid://g0eg1v53fu13" path="res://sprites/final_comic_panels/Comic Page 3 Background.png" id="62_xpbii"]
+[ext_resource type="Texture2D" uid="uid://sqsqklvwdkv6" path="res://sprites/final_comic_panels/Comic Page 3 Glass.png" id="63_bvyj1"]
+[ext_resource type="Texture2D" uid="uid://chtsqgbtn2asb" path="res://sprites/final_comic_panels/Comic Page 3 Sato Punch Ready.png" id="64_kyjuy"]
+[ext_resource type="Texture2D" uid="uid://d1x43i302r7nd" path="res://sprites/final_comic_panels/Comic Page 3 Sato v Tippy.png" id="65_it315"]
 
 [sub_resource type="Animation" id="Animation_0ct3l"]
 resource_name = "Page 1 Panel 1"
@@ -811,6 +815,54 @@ tracks/61/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("Page 3/ComicPage3Background:visible")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("Page 3/ComicPage3Glass:visible")
+tracks/63/interp = 1
+tracks/63/loop_wrap = true
+tracks/63/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("Page 3/ComicPage3SatoPunchReady:visible")
+tracks/64/interp = 1
+tracks/64/loop_wrap = true
+tracks/64/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("Page 3/ComicPage3SatoVTippy:visible")
+tracks/65/interp = 1
+tracks/65/loop_wrap = true
+tracks/65/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_ecgiy"]
 resource_name = "Page 10"
@@ -886,6 +938,252 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(633, -15.622), Vector2(633, -15.622), Vector2(-16, -15.622)]
+}
+
+[sub_resource type="Animation" id="Animation_lfhfp"]
+resource_name = "Page 3"
+length = 16.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeTransition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 15, 16),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Page 3/ComicPage3Background:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Page 3/ComicPage3Glass:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Page 3/ComicPage3SatoPunchReady:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Page 3/ComicPage3SatoVTippy:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Page 1/ComicPage1Panel1:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Page 1/ComicPage1Panel2:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Page 1/ComicPage1Panel4:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Page 1/ComicPage1Panel5:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Page 1/ComicPage1Panel6:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Page 1/ComicPage1Panel3:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Page 1/ComicPage1SatoAndKitty:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Page 1/ComicPage1Panel8:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Page 1/ComicPage1Panel7:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Page 1/ComicPage1Backgorund:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Page 3/ComicPage3SatoPunchReady:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 12, 13),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-188, 651), Vector2(-188, 651), Vector2(999, 651)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Camera2D:zoom")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 2, 3, 4, 5, 6, 7.0280657, 8, 9, 10, 11),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(4.6, 4.6), Vector2(4.6, 4.6), Vector2(4.6, 4.6), Vector2(4.6, 4.6), Vector2(2.5, 2.5), Vector2(2.5, 2.5), Vector2(5, 5), Vector2(5, 5), Vector2(5, 5), Vector2(5, 5), Vector2(1.12, 1.12)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Camera2D:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 2, 3, 4, 5, 6, 7.0280657, 8, 9, 10, 11),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(910, 182.58028), Vector2(910, 182.58028), Vector2(1088, 360.27875), Vector2(1088, 360.27875), Vector2(1003, 279.24042), Vector2(1003, 279.24042), Vector2(1201, 548.7172), Vector2(1201, 548.7172), Vector2(816, 862.13043), Vector2(816, 862.13043), Vector2(1001, 519.4263)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("MarginContainer:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 14, 15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(633.00006, -15.621843), Vector2(633.00006, -15.621843), Vector2(-16, -15.622)]
+}
+tracks/19/type = "method"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath(".")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"pause"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_sjlnh"]
@@ -1084,6 +1382,54 @@ tracks/15/keys = {
 "args": [],
 "method": &"pause"
 }]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Page 3/ComicPage3Background:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Page 3/ComicPage3Glass:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Page 3/ComicPage3SatoPunchReady:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Page 3/ComicPage3SatoVTippy:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_yb1y1"]
@@ -4253,11 +4599,72 @@ tracks/101/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("Page 3/ComicPage3Background:visible")
+tracks/102/interp = 1
+tracks/102/loop_wrap = true
+tracks/102/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("Page 3/ComicPage3Glass:visible")
+tracks/103/interp = 1
+tracks/103/loop_wrap = true
+tracks/103/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("Page 3/ComicPage3SatoPunchReady:visible")
+tracks/104/interp = 1
+tracks/104/loop_wrap = true
+tracks/104/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("Page 3/ComicPage3SatoVTippy:visible")
+tracks/105/interp = 1
+tracks/105/loop_wrap = true
+tracks/105/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("Page 3/ComicPage3SatoPunchReady:position")
+tracks/106/interp = 1
+tracks/106/loop_wrap = true
+tracks/106/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(357, 651)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sjlnh"]
 _data = {
 &"Page 1 Panel 1": SubResource("Animation_0ct3l"),
 &"Page 10": SubResource("Animation_ecgiy"),
+&"Page 3": SubResource("Animation_lfhfp"),
 &"Page 4": SubResource("Animation_sjlnh"),
 &"Page 5": SubResource("Animation_yb1y1"),
 &"Page 6": SubResource("Animation_ueg84"),
@@ -4304,7 +4711,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 633.00006
 offset_top = -15.621843
-offset_right = 2552.99
+offset_right = 2552.988
 offset_bottom = 1064.3782
 grow_horizontal = 2
 grow_vertical = 2
@@ -4711,3 +5118,33 @@ z_index = -4
 position = Vector2(985.00006, 539)
 scale = Vector2(0.312, 0.319)
 texture = ExtResource("61_vj012")
+
+[node name="Page 3" type="Node" parent="." unique_id=1934857078]
+
+[node name="ComicPage3Background" type="Sprite2D" parent="Page 3" unique_id=1719403258]
+visible = false
+z_index = -4
+position = Vector2(999.00006, 531)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("62_xpbii")
+
+[node name="ComicPage3Glass" type="Sprite2D" parent="Page 3" unique_id=1650795055]
+visible = false
+z_index = -1
+position = Vector2(999.00006, 725)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("63_bvyj1")
+
+[node name="ComicPage3SatoPunchReady" type="Sprite2D" parent="Page 3" unique_id=1039757199]
+visible = false
+z_index = -3
+position = Vector2(357, 651)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("64_kyjuy")
+
+[node name="ComicPage3SatoVTippy" type="Sprite2D" parent="Page 3" unique_id=1368303564]
+visible = false
+z_index = -4
+position = Vector2(999.00006, 531)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("65_it315")
