@@ -147,9 +147,6 @@ var test_1: int = 0
 var test_2: int = 0
 var test_3: int = 0
 
-var hide_get_ingredients_ui_bool: bool = true
-
-
 func _ready() -> void:
 	get_stats()
 	ordered_drink_icon.hide()
@@ -248,7 +245,10 @@ func _physics_process(delta: float) -> void:
 	ingredients_bar.value = ingredients
 	if ingredients < Stats.current.ingredients_per_order:
 		ing_too_low_label.show()
-		get_ingredients_prompt.show()
+		if(!waiting_for_response || !customer):
+			get_ingredients_prompt.show()
+		else:
+			get_ingredients_prompt.hide()
 	else:
 		ing_too_low_label.hide()
 		get_ingredients_prompt.hide()
