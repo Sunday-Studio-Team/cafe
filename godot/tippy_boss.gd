@@ -16,6 +16,7 @@ const TIME_IN_JAIL: float = 10
 @export var stun_timer: Timer
 @export var stamina_progress_bar: ProgressBar
 @export var animation_player: AnimationPlayer
+@export var jail_marker: Marker3D
 
 enum State {
 	IDLE,
@@ -125,7 +126,7 @@ func _physics_process(delta: float) -> void:
 				Color.WHITE,
 				0.25
 			).finished
-			player.global_position = player.spawn_position
+			player.global_position = jail_marker.global_position
 			player.reset_physics_interpolation()
 			create_tween().tween_property(
 				jumpscare_fade_rect,
