@@ -68,8 +68,7 @@ var daily_rating_item_unlocks: Dictionary[int, Array] = {
 	1: ["nice_spoon"],
 	2: ["hammer"],
 	3: ["whipped_cream"],
-	4: ["teleporter"],
-	# 4: ["tippy_coin"],
+	4: ["teleporter","golden_coin"],
 	5: ["exploding_bomb"],
 }
 

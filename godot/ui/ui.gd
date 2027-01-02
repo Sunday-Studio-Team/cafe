@@ -53,6 +53,7 @@ const ALERT_QUEUE_SIZE := 5
 @export var exploding_bomb_ui: PanelContainer
 @export var throw_trash_ui: PanelContainer
 @export var throw_trash_ui_label: RichTextLabel
+@export var golden_coin_ui: PanelContainer
 @export var alert_icons: Array[Texture]
 
 var alert_queue: Array[HBoxContainer]
@@ -123,6 +124,7 @@ func _physics_process(_delta: float) -> void:
 		update_exploding_bomb_timer(_delta)
 
 	#update_throw_trash_ui()
+	update_golden_coin_ui()
 	update_day_indicator()
 	handle_exit_machine_button_visibility()
 	handle_drop_item_ui()
@@ -348,6 +350,18 @@ func update_throw_trash_ui() -> void:
 	else:
 		throw_trash_ui.hide()
 
+
+func update_golden_coin_ui()-> void:
+	var owned_golden_coin: Item = null
+
+	for owned_item in Global.owned_items:
+		if owned_item.item_id == "golden_coin":
+			owned_golden_coin = owned_item
+	
+	if (owned_golden_coin.can_be_used ==true):
+		golden_coin_ui.show()
+	else:
+		golden_coin_ui.hide()
 
 func _get_on_alert_tween_finished(alert_to_remove: HBoxContainer):
 	var _on_alert_tween_finished: Callable = func():

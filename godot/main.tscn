@@ -360,6 +360,17 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ga8x"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.19215687, 0.20392157, 0.19607843, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vn1tu"]
 bg_color = Color(0, 0, 0, 0.78431374)
 corner_radius_top_left = 96
@@ -1553,7 +1564,7 @@ sprite = NodePath("AnimatedSprite2D")
 position = Vector2(1642, 390)
 sprite_frames = ExtResource("215_tcxth")
 
-[node name="UI" type="CanvasLayer" parent="PlayerUiSubViewportContainer/SubViewport" unique_id=1922723680 node_paths=PackedStringArray("interactable_indicator", "interactable_label", "shift_starting_ending_label", "shit_starting_ending_panel", "money_sound", "gain_points_sound", "lose_points_sound", "low_time_sound", "alert_ui", "day_indicator", "drop_button", "exit_machine_button", "item_hover_tooltip", "item_hover_tooltip_name", "item_hover_tooltip_active_indicator", "item_hover_tooltip_cooldown_label", "item_hover_tooltip_passive_indicator", "item_hover_tooltip_description", "item_indicator", "item_text", "end_shift_guide", "exploding_bomb_ui", "throw_trash_ui", "throw_trash_ui_label")]
+[node name="UI" type="CanvasLayer" parent="PlayerUiSubViewportContainer/SubViewport" unique_id=1922723680 node_paths=PackedStringArray("interactable_indicator", "interactable_label", "shift_starting_ending_label", "shit_starting_ending_panel", "money_sound", "gain_points_sound", "lose_points_sound", "low_time_sound", "alert_ui", "day_indicator", "drop_button", "exit_machine_button", "item_hover_tooltip", "item_hover_tooltip_name", "item_hover_tooltip_active_indicator", "item_hover_tooltip_cooldown_label", "item_hover_tooltip_passive_indicator", "item_hover_tooltip_description", "item_indicator", "item_text", "end_shift_guide", "exploding_bomb_ui", "throw_trash_ui", "throw_trash_ui_label", "golden_coin_ui")]
 process_mode = 3
 script = ExtResource("5_lquwl")
 interactable_indicator = NodePath("Interactable")
@@ -1581,6 +1592,7 @@ _alert_packed_scene_uid = &"uid://j530u4ni603j"
 exploding_bomb_ui = NodePath("ExplodingBombUI")
 throw_trash_ui = NodePath("ThrowTrashUI")
 throw_trash_ui_label = NodePath("ThrowTrashUI/MarginContainer/RichTextLabel")
+golden_coin_ui = NodePath("GoldenCoinUI")
 alert_icons = Array[Texture]([ExtResource("279_nckbc"), ExtResource("280_043in"), ExtResource("281_r4j87"), ExtResource("282_mwre3"), ExtResource("283_qwf4s"), ExtResource("284_m5kst"), ExtResource("285_d8xcs"), ExtResource("286_2ixj2"), ExtResource("287_t6w6j"), ExtResource("288_itvpi"), ExtResource("289_4jpym"), ExtResource("290_j4mna"), ExtResource("291_vqns7"), ExtResource("292_ybd4b"), ExtResource("293_3pnxd"), ExtResource("294_wr7jj")])
 
 [node name="HoldingItemsCameraTextureRect" type="TextureRect" parent="PlayerUiSubViewportContainer/SubViewport/UI" unique_id=929551188]
@@ -1718,6 +1730,38 @@ theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "[Right Click]
 Throw Bomb"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldenCoinUI" type="PanelContainer" parent="PlayerUiSubViewportContainer/SubViewport/UI" unique_id=355704059]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -541.375
+offset_top = -262.0
+offset_right = -279.375
+offset_bottom = -141.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ga8x")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerUiSubViewportContainer/SubViewport/UI/GoldenCoinUI" unique_id=438215817]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PlayerUiSubViewportContainer/SubViewport/UI/GoldenCoinUI/MarginContainer" unique_id=555913293]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[R]
+Throw Coin"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
@@ -2673,7 +2717,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.225, -0.09, 7.026)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0091028, -0.1386095, 3.9566064)
 
 [node name="PathFollow3D" parent="CafeEnvironment/ExteriorStreet/CarSpawner" parent_id_path=PackedInt32Array(672806017, 1294804828) index="0" unique_id=1082367862]
-transform = Transform3D(0.0005700914, -0.00016215755, -0.9999246, 1.0259785e-07, 1, -0.00016214533, 0.9999246, -1.01539825e-08, 0.0005700914, -4.11582, -1.4201379, 0.23234849)
+transform = Transform3D(0.00057009136, -0.00016215755, -0.9999245, 1.0259784e-07, 1, -0.0001621453, 0.9999245, -1.01539825e-08, 0.00057009136, -4.11582, -1.4201379, 0.23234849)
 
 [node name="OpenCloseSign" parent="." unique_id=1966668690 instance=ExtResource("227_kmrid")]
 transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, 2.1, 1.0067635, -3.6999998)

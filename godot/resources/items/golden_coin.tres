@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d2crs8smy3p1o"]
+
+[ext_resource type="Texture2D" uid="uid://mmsnsxb2dc4v" path="res://resources/items/golden_coin_thumbnail.png" id="1_tq4ma"]
+[ext_resource type="Script" uid="uid://w8k3e1miec1a" path="res://resources/items/item.gd" id="2_dqb73"]
+
+[resource]
+script = ExtResource("2_dqb73")
+item_id = "golden_coin"
+name = "Tippy's Coin"
+rarity = 2
+description_at_levels = Dictionary[int, String]({
+1: "Press R to throw a coin.[br]Tippy likes this coin.[br]",
+2: "Press R to throw a coin.[br]Tippy likes this coin.[br]"
+})
+icon = ExtResource("1_tq4ma")
+price_at_levels = Dictionary[int, float]({
+0: 5.0,
+1: 5.0
+})
+sell_value_at_levels = Dictionary[int, float]({
+0: 5.0,
+1: 5.0
+})
+is_active_item = true
+active_item_cooldown_at_levels = Dictionary[int, float]({
+1: 15.0,
+2: 15.0
+})
+metadata/_custom_type_script = "uid://w8k3e1miec1a"

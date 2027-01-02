@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://2ktitit6p1yj"]
+
+[ext_resource type="Script" uid="uid://dt2yrh77bqcca" path="res://resources/items/golden_coin.gd" id="1_geh2p"]
+[ext_resource type="PackedScene" uid="uid://d2geqog1sipj0" path="res://resources/items/Final_Coin.glb" id="2_w800f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_geh2p"]
+size = Vector3(0.265, 0.04, 0.195)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_w800f"]
+radius = 0.4
+
+[node name="Coin" type="RigidBody3D" unique_id=974220464 node_paths=PackedStringArray("expire_timer", "area")]
+top_level = true
+collision_layer = 0
+gravity_scale = 0.75
+contact_monitor = true
+max_contacts_reported = 3
+angular_damp = 2.5
+script = ExtResource("1_geh2p")
+expire_timer = NodePath("ExpireTimer")
+area = NodePath("Area3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1072693879]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.174, 0.005)
+shape = SubResource("BoxShape3D_geh2p")
+
+[node name="Final_Coin" parent="." unique_id=1696583503 instance=ExtResource("2_w800f")]
+
+[node name="ExpireTimer" type="Timer" parent="." unique_id=307818024]
+wait_time = 8.0
+autostart = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1889206685]
+collision_layer = 31
+collision_mask = 31
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1466762564]
+shape = SubResource("SphereShape3D_w800f")

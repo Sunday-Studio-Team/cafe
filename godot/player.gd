@@ -31,6 +31,7 @@ const GARBAGE_UPWARD_VELOCITY := 2.0 # keep it small; ~2ish
 @export var tippy_tablet_normal_position_rotation: Node3D
 @export var tippy_tablet_up_front_position_rotation: Node3D
 @export var trash_models: Dictionary[String, Node3D]
+@export var golden_coin_scene: PackedScene
 
 var player_status_effects: PlayerStatusEffects
 
@@ -150,6 +151,7 @@ func _physics_process(delta: float) -> void:
 	handle_keychain_swing_animation()
 	handle_customer_trash()
 	handle_floating_cursor()
+	handle_spawn_coin()
 	move_and_slide()
 
 
@@ -346,3 +348,26 @@ func handle_keychain_swing_animation() -> void:
 			keychain_animation_player.play("KittyChainSwing")
 		else:
 			keychain_animation_player.play("IdleSway")
+
+
+func handle_spawn_coin() -> void:
+	if Input.is_action_pressed("use_coin"):
+		_use_active_item_throw_coin()
+
+func _use_active_item_throw_coin():
+	var coin: Item = null
+	for owned_item in Global.owned_items:
+		if owned_item.item_id == "golden_coin":
+			coin = owned_item
+			break
+
+	if coin == null or !coin.can_be_used:
+		return
+
+	Global.put_active_item_on_cooldown(coin)
+	var throw_direction: Vector3 = -camera.global_transform.basis.z
+	var coin_instance: GoldenCoin = golden_coin_scene.instantiate()
+	get_parent().add_child(coin_instance)
+	coin_instance.global_position = camera.global_position + throw_direction
+	coin_instance.apply_impulse(throw_direction * 6)
+	coin_instance.apply_torque_impulse(Vector3(randf_range(0,20),randf_range(0,20),randf_range(0,20)))
